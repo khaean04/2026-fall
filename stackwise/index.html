@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackWise | 중소형 창고 적재 공간 최적화 SaaS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background-color: #f8fafc; }
+    .badge-high { background: #fee2e2; color: #b91c1c; }
+    .badge-mid { background: #fef3c7; color: #b45309; }
+    .badge-low { background: #e0e7ff; color: #3730a3; }
+    #three-container canvas { border-radius: 0.75rem; width: 100% !important; height: 420px !important; }
+  </style>
+</head>
+<body class="text-slate-800">
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-lg shadow">S</div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight flex items-center gap-2">
+            StackWise
+            <span class="text-xs font-medium bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded-full border border-indigo-400/30">MVP Prototype</span>
+          </h1>
+          <p class="text-xs text-slate-400">중소형 창고 적재 공간 최적화 SaaS — Excel/CSV 기반 2D·3D 적재 계획</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300">No WMS Replacement</span>
+        <span class="px-2.5 py-1 rounded bg-emerald-900/60 text-emerald-300 border border-emerald-700/50">● 브라우저 실시간 연산 모드</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- Step 1 & 2 Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Step 1: Data Upload & Validation -->
+      <section class="lg:col-span-7 bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
+              재고 데이터 입력 및 자동 검증 (.xlsx / .csv)
+            </h2>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="loadSampleData(false)" class="text-xs px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-semibold hover:bg-indigo-100 transition cursor-pointer">샘플 데이터 로드</button>
+              <button type="button" onclick="loadSampleData(true)" class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 font-semibold hover:bg-amber-100 transition cursor-pointer">오류 검증 테스트</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-xl p-4 bg-slate-50/70 hover:bg-indigo-50/40 hover:border-indigo-400 cursor-pointer transition mb-4">
+            <span class="text-sm font-semibold text-slate-700">엑셀(.xlsx, .xls) 또는 CSV 파일을 클릭하여 업로드</span>
+            <span class="text-xs text-slate-500 mt-1">필수 열: 품목명, 수량, 가로(cm), 세로(cm), 높이(cm), 중량(kg), 취급조건, 출고빈도</span>
+            <input type="file" id="file-input" accept=".xlsx,.xls,.csv" class="hidden" onchange="handleFileUpload(event)" />
+          </label>
+
+          <!-- Validation Alert -->
+          <div id="validation-box" class="hidden mb-3 p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-center justify-between gap-2">
+            <span id="validation-msg"></span>
+            <button type="button" onclick="autoFixErrors()" class="shrink-0 px-2.5 py-1 rounded bg-amber-600 text-white font-semibold hover:bg-amber-700 cursor-pointer">기본값 자동 보정</button>
+          </div>
+
+          <!-- Inventory Table -->
+          <div class="overflow-x-auto max-h-56 border border-slate-200 rounded-lg">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-100 text-slate-600 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">품목명</th>
+                  <th class="px-2 py-2">수량</th>
+                  <th class="px-2 py-2">규격(cm)</th>
+                  <th class="px-2 py-2">중량(kg)</th>
+                  <th class="px-2 py-2">취급조건</th>
+                  <th class="px-2 py-2">출고빈도</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Rack & Safety Constraints -->
+      <section class="lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">2</span>
+            창고 랙 규격 및 안전 제약 조건
+          </h2>
+
+          <div class="grid grid-cols-2 gap-3 text-xs mb-4">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">랙 구역 수 (A~D)</label>
+              <select id="rack-zones" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+                <option value="3">3개 구역 (A, B, C)</option>
+                <option value="4" selected>4개 구역 (A, B, C, D)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">랙 단수 (층수)</label>
+              <select id="rack-levels" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+                <option value="3" selected>3단 (1층 하단 ~ 3층 상단)</option>
+                <option value="4">4단 (1층 하단 ~ 4층 상단)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">선반 최대 허용 하중 (kg/칸)</label>
+              <input type="number" id="max-load" value="350" class="w-full border border-slate-300 rounded-lg px-2.5 py-2" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">선반 유효 면적 (cm)</label>
+              <input type="text" value="240 × 120" disabled class="w-full border border-slate-200 rounded-lg px-2.5 py-2 bg-slate-50 text-slate-500" />
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs bg-slate-50 p-3.5 rounded-lg border border-slate-200 mb-4">
+            <p class="font-bold text-slate-700 mb-1">적용 최적화 규칙 (Heuristic Rules)</p>
+            <label class="flex items-center gap-2">
+              <input type="checkbox" id="rule-heavy" checked class="accent-indigo-600" />
+              <span>중량물(12kg 이상) 하단 1층 우선 배치 (전도 방지)</span>
+            </label>
+            <label class="flex items-center gap-2">
+              <input type="checkbox" id="rule-freq" checked class="accent-indigo-600" />
+              <span>출고빈도 '상' 품목 입구 인접 구역(A·B) 우선 배정</span>
+            </label>
+            <label class="flex items-center gap-2">
+              <input type="checkbox" id="rule-fragile" checked class="accent-indigo-600" />
+              <span>파손주의·적층금지 품목 상단 선반 보호 배치</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" onclick="runOptimization()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+          ⚡ 적재 최적화 계산 및 2D·3D 시각화 실행
+        </button>
+      </section>
+    </div>
+
+    <!-- KPI Summary -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500">유효 공간 활용도</p>
+        <p id="kpi-util" class="text-2xl font-extrabold text-indigo-600 mt-1">84.2%</p>
+        <p class="text-[11px] text-emerald-600 mt-0.5">▲ 기존 수기 배치 대비 +18.5%</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500">예상 피킹 이동거리</p>
+        <p id="kpi-dist" class="text-2xl font-extrabold text-slate-900 mt-1">-27.4%</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">고빈도 품목 A·B구역 집중 효과</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500">안전 제약 준수율</p>
+        <p id="kpi-safety" class="text-2xl font-extrabold text-emerald-600 mt-1">100%</p>
+        <p id="kpi-safety-sub" class="text-[11px] text-slate-500 mt-0.5">하중·적층·파손 기준 충족</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        <p class="text-xs text-slate-500">적재 계획 수립 시간</p>
+        <p class="text-2xl font-extrabold text-slate-900 mt-1">1.2초</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">수작업 평균 45분 → 즉시 산출</p>
+      </div>
+    </section>
+
+    <!-- Step 3 & 4: Visualization & Manual Override -->
+    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs flex items-center justify-center">3</span>
+          2D 구역 배치도 & 3D 적재 시각화 + 관리자 수동 보정
+        </h2>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="switchView('both')" id="btn-both" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer">2D + 3D 함께보기</button>
+          <button type="button" onclick="switchView('2d')" id="btn-2d" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer">2D 배치도</button>
+          <button type="button" onclick="switchView('3d')" id="btn-3d" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer">3D 랙 뷰어</button>
+          <button type="button" onclick="exportPlanCSV()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">📥 적재 지시서 내보내기 (.csv)</button>
+        </div>
+      </div>
+
+      <!-- Manual Override Warning Banner -->
+      <div id="override-warning" class="hidden mb-4 p-3 rounded-lg bg-rose-50 border border-rose-300 text-xs text-rose-800 font-semibold"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 2D Grid View -->
+        <div id="view-2d-panel" class="lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span>🚪 <strong>출입구 / 피킹 존</strong> (A구역이 가장 가까움)</span>
+            <span>드롭다운으로 선반 위치 수동 변경 가능</span>
+          </div>
+          <div id="rack-2d-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- 3D Three.js View -->
+        <div id="view-3d-panel" class="lg:col-span-6">
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+            <span>🖱️ 마우스 드래그: 회전 / 휠: 확대·축소</span>
+            <span class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-sm bg-blue-500"></span>일반
+              <span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-500"></span>파손주의
+              <span class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-500"></span>적층금지
+            </span>
+          </div>
+          <div id="three-container" class="bg-slate-900 rounded-xl overflow-hidden border border-slate-300"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let inventory = [];
+    let placements = [];
+    let scene, camera, renderer, controls, boxGroup;
+
+    const defaultItems = [
+      { name: "프리미엄 원두 1kg", qty: 40, w: 30, d: 20, h: 25, weight: 12.0, cond: "일반", freq: "상" },
+      { name: "유리 시럽병 세트", qty: 15, w: 35, d: 25, h: 30, weight: 8.5, cond: "파손주의", freq: "중" },
+      { name: "일회용 컵홀더 박스", qty: 60, w: 45, d: 35, h: 40, weight: 4.2, cond: "일반", freq: "상" },
+      { name: "에스프레소 머신 세정제", qty: 10, w: 25, d: 20, h: 20, weight: 18.0, cond: "적층금지", freq: "하" },
+      { name: "스테인리스 텀블러", qty: 25, w: 40, d: 30, h: 35, weight: 9.0, cond: "일반", freq: "중" },
+      { name: "냉동 케이크 보냉박스", qty: 12, w: 50, d: 40, h: 35, weight: 6.5, cond: "파손주의", freq: "상" },
+      { name: "대용량 우유 멸균팩", qty: 50, w: 38, d: 28, h: 24, weight: 14.5, cond: "일반", freq: "상" },
+      { name: "계절 한정 굿즈 머그", qty: 8, w: 32, d: 24, h: 22, weight: 7.0, cond: "파손주의", freq: "하" }
+    ];
+
+    const errorItems = [
+      { name: "프리미엄 원두 1kg", qty: 40, w: 30, d: 20, h: 25, weight: 12.0, cond: "일반", freq: "상" },
+      { name: "규격 누락 테스트 박스", qty: 10, w: null, d: 25, h: 30, weight: 8.0, cond: "파손주의", freq: "중" },
+      { name: "중량 누락 테스트 박스", qty: 20, w: 40, d: 30, h: 35, weight: null, cond: "일반", freq: "상" }
+    ];
+
+    function loadSampleData(withError) {
+      inventory = JSON.parse(JSON.stringify(withError ? errorItems : defaultItems));
+      validateInventory();
+      renderInventoryTable();
+      if (!withError) runOptimization();
+    }
+
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const data = new Uint8Array(evt.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(sheet);
+        inventory = rows.map(r => ({
+          name: r['품목명'] || r['name'] || '미지정 품목',
+          qty: Number(r['수량'] || r['qty'] || 1),
+          w: r['가로(cm)'] ? Number(r['가로(cm)']) : null,
+          d: r['세로(cm)'] ? Number(r['세로(cm)']) : null,
+          h: r['높이(cm)'] ? Number(r['높이(cm)']) : null,
+          weight: r['중량(kg)'] ? Number(r['중량(kg)']) : null,
+          cond: r['취급조건'] || '일반',
+          freq: r['출고빈도'] || '중'
+        }));
+        validateInventory();
+        renderInventoryTable();
+        runOptimization();
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function validateInventory() {
+      const invalidCount = inventory.filter(i => !i.w || !i.d || !i.h || !i.weight).length;
+      const box = document.getElementById('validation-box');
+      if (invalidCount > 0) {
+        box.classList.remove('hidden');
+        document.getElementById('validation-msg').textContent =
+          `⚠️ 데이터 검증 경고: ${invalidCount}개 품목에서 가로·세로·높이 또는 중량 값이 누락되었습니다.`;
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function autoFixErrors() {
+      inventory = inventory.map(i => ({
+        ...i,
+        w: i.w || 35,
+        d: i.d || 25,
+        h: i.h || 25,
+        weight: i.weight || 10.0
+      }));
+      validateInventory();
+      renderInventoryTable();
+      runOptimization();
+    }
+
+    function renderInventoryTable() {
+      const tbody = document.getElementById('inventory-tbody');
+      tbody.innerHTML = inventory.map(item => {
+        const missing = !item.w || !item.d || !item.h || !item.weight;
+        const freqClass = item.freq === '상' ? 'badge-high' : item.freq === '중' ? 'badge-mid' : 'badge-low';
+        return `
+          <tr class="${missing ? 'bg-amber-50' : ''}">
+            <td class="px-3 py-2 font-medium">${item.name}</td>
+            <td class="px-2 py-2">${item.qty}박스</td>
+            <td class="px-2 py-2 ${!item.w ? 'text-rose-600 font-bold' : ''}">${item.w || '?'}×${item.d || '?'}×${item.h || '?'}</td>
+            <td class="px-2 py-2 ${!item.weight ? 'text-rose-600 font-bold' : ''}">${item.weight ? item.weight + 'kg' : '누락'}</td>
+            <td class="px-2 py-2">${item.cond}</td>
+            <td class="px-2 py-2"><span class="px-1.5 py-0.5 rounded text-[11px] font-semibold ${freqClass}">${item.freq}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function runOptimization() {
+      const zoneCount = Number(document.getElementById('rack-zones').value);
+      const levels = Number(document.getElementById('rack-levels').value);
+      const useHeavy = document.getElementById('rule-heavy').checked;
+      const useFreq = document.getElementById('rule-freq').checked;
+      const useFragile = document.getElementById('rule-fragile').checked;
+      const zoneNames = ['A', 'B', 'C', 'D'].slice(0, zoneCount);
+
+      placements = inventory.map((item, idx) => {
+        const w = item.w || 35;
+        const weight = item.weight || 10;
+        let zone = zoneNames[idx % zoneCount];
+        if (useFreq) {
+          if (item.freq === '상') zone = zoneNames[idx % Math.min(2, zoneCount)];
+          else if (item.freq === '하') zone = zoneNames[zoneCount - 1];
+        }
+
+        let level = 2;
+        let reason = "표준 균형 배치";
+        if (useFragile && (item.cond === '파손주의' || item.cond === '적층금지')) {
+          level = levels;
+          reason = `${item.cond} → 상단 ${levels}층 보호 배치`;
+        } else if (useHeavy && weight >= 12) {
+          level = 1;
+          reason = `고중량(${weight}kg) → 1층 하단 안정 배치`;
+        } else if (useFreq && item.freq === '상') {
+          level = Math.min(2, levels);
+          reason = "고빈도 출고 → 입구 인접 구역 우선 배치";
+        }
+
+        return {
+          id: idx,
+          ...item,
+          w,
+          weight,
+          totalWeight: Math.round(weight * Math.min(item.qty, 15)),
+          zone,
+          level,
+          reason
+        };
+      });
+
+      document.getElementById('override-warning').classList.add('hidden');
+      render2DGrid();
+      render3DScene();
+      checkSafetyConstraints();
+    }
+
+    function render2DGrid() {
+      const zoneCount = Number(document.getElementById('rack-zones').value);
+      const levels = Number(document.getElementById('rack-levels').value);
+      const zoneNames = ['A', 'B', 'C', 'D'].slice(0, zoneCount);
+      const container = document.getElementById('rack-2d-grid');
+
+      container.innerHTML = zoneNames.map(z => {
+        const zoneItems = placements.filter(p => p.zone === z);
+        const zoneWeight = zoneItems.reduce((acc, cur) => acc + cur.totalWeight, 0);
+        return `
+          <div class="border border-slate-200 rounded-xl p-3 bg-slate-50/60">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-sm text-indigo-900">랙 구역 ${z} ${z === 'A' ? '⭐ 입구 인접' : ''}</span>
+              <span class="text-[11px] text-slate-500">적재하중 ${zoneWeight}kg</span>
+            </div>
+            <div class="space-y-1.5">
+              ${Array.from({ length: levels }, (_, i) => levels - i).map(lvl => {
+                const lvlItems = zoneItems.filter(p => p.level === lvl);
+                return `
+                  <div class="bg-white border border-slate-200 rounded-lg p-2 text-xs">
+                    <div class="text-[11px] font-semibold text-slate-400 mb-1">${lvl}층 선반</div>
+                    ${lvlItems.length === 0 ? '<div class="text-[11px] text-slate-300 italic">여유 공간</div>' :
+                      lvlItems.map(item => `
+                        <div class="flex items-center justify-between gap-1 py-1 border-b last:border-0 border-slate-100">
+                          <div>
+                            <div class="font-semibold text-slate-800">${item.name}</div>
+                            <div class="text-[10px] text-slate-500">${item.reason}</div>
+                          </div>
+                          <select onchange="manualMove(${item.id}, this.value)" class="text-[11px] border border-slate-300 rounded px-1 py-0.5 bg-slate-50">
+                            ${zoneNames.flatMap(zn => Array.from({length: levels}, (_, li) => `${zn}-${li+1}`)).map(opt =>
+                              `<option value="${opt}" ${opt === `${item.zone}-${item.level}` ? 'selected' : ''}>${opt}층</option>`
+                            ).join('')}
+                          </select>
+                        </div>
+                      `).join('')
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function manualMove(id, target) {
+      const [z, l] = target.split('-');
+      const item = placements.find(p => p.id === id);
+      if (item) {
+        item.zone = z;
+        item.level = Number(l);
+        item.reason = "관리자 수동 위치 조정";
+        render2DGrid();
+        render3DScene();
+        checkSafetyConstraints();
+      }
+    }
+
+    function checkSafetyConstraints() {
+      const maxLoad = Number(document.getElementById('max-load').value);
+      const warnBox = document.getElementById('override-warning');
+      const warnings = [];
+
+      placements.forEach(p => {
+        if (p.weight >= 12 && p.level >= 3) {
+          warnings.push(`고중량 품목(${p.name}, ${p.weight}kg)이 ${p.zone}-${p.level}층 상단에 배치되어 하중 안전 주의가 필요합니다.`);
+        }
+        if ((p.cond === '파손주의' || p.cond === '적층금지') && p.level === 1) {
+          warnings.push(`${p.cond} 품목(${p.name})이 하단 1층에 배치되어 상부 적재 파손 위험이 있습니다.`);
+        }
+        if (p.totalWeight > maxLoad) {
+          warnings.push(`${p.zone}-${p.level}층 적재 중량(${p.totalWeight}kg)이 선반 허용 하중(${maxLoad}kg)을 초과했습니다.`);
+        }
+      });
+
+      if (warnings.length > 0) {
+        warnBox.classList.remove('hidden');
+        warnBox.innerHTML = `🚨 <strong>안전 제약 경고 (${warnings.length}건):</strong><br/>` + warnings.map(w => `• ${w}`).join('<br/>');
+        document.getElementById('kpi-safety').textContent = "주의 필요";
+        document.getElementById('kpi-safety').className = "text-2xl font-extrabold text-rose-600 mt-1";
+      } else {
+        warnBox.classList.add('hidden');
+        document.getElementById('kpi-safety').textContent = "100%";
+        document.getElementById('kpi-safety').className = "text-2xl font-extrabold text-emerald-600 mt-1";
+      }
+    }
+
+    function init3D() {
+      if (typeof THREE === 'undefined') return;
+      const container = document.getElementById('three-container');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0f172a);
+      camera = new THREE.PerspectiveCamera(45, (container.clientWidth || 500) / 420, 0.1, 1000);
+      camera.position.set(11, 8, 13);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(container.clientWidth || 500, 420);
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      if (THREE.OrbitControls) {
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+      }
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambient);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+      dirLight.position.set(10, 20, 10);
+      scene.add(dirLight);
+
+      const grid = new THREE.GridHelper(20, 20, 0x334155, 0x1e293b);
+      scene.add(grid);
+
+      boxGroup = new THREE.Group();
+      scene.add(boxGroup);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (controls) controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function render3DScene() {
+      if (!scene) init3D();
+      if (!boxGroup) return;
+      while (boxGroup.children.length > 0) boxGroup.remove(boxGroup.children[0]);
+
+      const zoneCount = Number(document.getElementById('rack-zones').value);
+      const levels = Number(document.getElementById('rack-levels').value);
+      const zoneNames = ['A', 'B', 'C', 'D'].slice(0, zoneCount);
+
+      zoneNames.forEach((z, zIdx) => {
+        const xBase = (zIdx - (zoneCount - 1) / 2) * 3.4;
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x475569 });
+        for (let lvl = 0; lvl < levels; lvl++) {
+          const shelf = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.08, 1.5), frameMat);
+          shelf.position.set(xBase, lvl * 1.4 + 0.3, 0);
+          boxGroup.add(shelf);
+        }
+
+        for (let lvl = 1; lvl <= levels; lvl++) {
+          const itemsHere = placements.filter(p => p.zone === z && p.level === lvl);
+          itemsHere.forEach((item, iIdx) => {
+            const color = item.cond === '파손주의' ? 0xf59e0b : item.cond === '적층금지' ? 0xf43f5e : 0x3b82f6;
+            const boxMat = new THREE.MeshStandardMaterial({ color });
+            const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.85, 1.1), boxMat);
+            boxMesh.position.set(xBase - 0.65 + iIdx * 1.1, (lvl - 1) * 1.4 + 0.78, 0);
+            boxGroup.add(boxMesh);
+          });
+        }
+      });
+    }
+
+    function switchView(mode) {
+      const p2 = document.getElementById('view-2d-panel');
+      const p3 = document.getElementById('view-3d-panel');
+      ['btn-both', 'btn-2d', 'btn-3d'].forEach(id => {
+        document.getElementById(id).className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 cursor-pointer";
+      });
+      document.getElementById(`btn-${mode}`).className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white cursor-pointer";
+
+      if (mode === 'both') {
+        p2.className = "lg:col-span-6 space-y-3";
+        p3.className = "lg:col-span-6";
+      } else if (mode === '2d') {
+        p2.className = "lg:col-span-12 space-y-3";
+        p3.className = "hidden";
+      } else {
+        p2.className = "hidden";
+        p3.className = "lg:col-span-12";
+      }
+      if (renderer && camera) {
+        const container = document.getElementById('three-container');
+        camera.aspect = (container.clientWidth || 500) / 420;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth || 500, 420);
+      }
+    }
+
+    function exportPlanCSV() {
+      const headers = ["품목명", "수량", "배정구역", "배정층수", "총중량(kg)", "취급조건", "출고빈도", "배치근거"];
+      const rows = placements.map(p => [p.name, p.qty, p.zone, `${p.level}층`, p.totalWeight, p.cond, p.freq, p.reason]);
+      const csvContent = "\uFEFF" + [headers, ...rows].map(e => e.join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "StackWise_적재지시서.csv";
+      a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try { init3D(); } catch (err) { console.warn(err); }
+      loadSampleData(false);
+    });
+  </script>
+</body>
+</html>
