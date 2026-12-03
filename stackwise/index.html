@@ -235,7 +235,6 @@
       inventory = JSON.parse(JSON.stringify(withError ? errorItems : defaultItems));
       validateInventory();
       renderInventoryTable();
-      if (!withError) runOptimization();
     }
 
     function handleFileUpload(e) {
@@ -259,7 +258,6 @@
         }));
         validateInventory();
         renderInventoryTable();
-        runOptimization();
       };
       reader.readAsArrayBuffer(file);
     }
@@ -286,7 +284,6 @@
       }));
       validateInventory();
       renderInventoryTable();
-      runOptimization();
     }
 
     function renderInventoryTable() {
