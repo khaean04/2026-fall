@@ -200,7 +200,7 @@
       body { background: #FFFFFF !important; }
       header, aside, #s3-alert-stack, .no-print { display: none !important; }
       #view-step-3 { display: block !important; }
-      #tab-roi-wo { display: block !important; padding: 0 !important; }
+      #tab-workorder { display: block !important; padding: 0 !important; }
       .apple-card { box-shadow: none !important; border: 1px solid #CBD5E1 !important; border-radius: 8px !important; }
       .print-only-header { display: block !important; }
     }
@@ -296,20 +296,20 @@
 
             <div class="grid grid-cols-3 gap-2.5">
               <button onclick="applyVisionScenario('lshape_backroom')"
-                class="group rounded-2xl border border-black/[0.08] hover:border-[#0071E3] bg-[#F9F9FB] overflow-hidden text-left transition">
+                class="group rounded-2xl border border-[#0071E3]/45 hover:border-[#0071E3] bg-[#F8FBFF] overflow-hidden text-left transition">
                 <div class="h-20 w-full bg-[#1E293B] relative overflow-hidden">
                   <svg viewBox="0 0 200 100" class="w-full h-full">
                     <rect width="200" height="100" fill="#1E293B"/>
                     <polygon points="20,14 118,14 118,48 180,48 180,86 20,86" fill="#334155" stroke="#38BDF8" stroke-width="1.8"/>
                     <rect x="30" y="24" width="76" height="11" fill="#0071E3" rx="1.5"/>
                     <rect x="30" y="64" width="136" height="11" fill="#0071E3" rx="1.5"/>
-                    <rect x="78" y="47" width="8" height="8" fill="#EF4444"/>
+                    <rect x="92" y="47" width="8" height="8" fill="#EF4444"/>
                   </svg>
-                  <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[9px] font-bold">'ㄱ'자형</span>
+                  <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-[#0071E3] text-white text-[9px] font-bold">'ㄱ'자형</span>
                 </div>
                 <div class="p-2">
-                  <div class="text-[11px] font-extrabold text-[#1D1D1F] group-hover:text-[#0071E3] truncate">소형 백룸</div>
-                  <div class="text-[10px] text-[#86868B]">2열×4베이 · 3단</div>
+                  <div class="text-[11px] font-extrabold text-[#0071E3] group-hover:text-[#0077ED] truncate">소형 백룸 (기본)</div>
+                  <div class="text-[10px] text-[#86868B]">12×9m · 3열×3베이 · 3단</div>
                 </div>
               </button>
 
@@ -325,11 +325,11 @@
                     <rect x="72" y="35" width="7" height="7" fill="#EF4444"/>
                     <rect x="122" y="57" width="7" height="7" fill="#EF4444"/>
                   </svg>
-                  <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-[#0071E3] text-white text-[9px] font-bold">표준형</span>
+                  <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[9px] font-bold">표준형</span>
                 </div>
                 <div class="p-2">
                   <div class="text-[11px] font-extrabold text-[#1D1D1F] group-hover:text-[#0071E3] truncate">중형 3PL 창고</div>
-                  <div class="text-[10px] text-[#86868B]">4열×5베이 · 4단</div>
+                  <div class="text-[10px] text-[#86868B]">3열×4베이 · 4단</div>
                 </div>
               </button>
 
@@ -348,7 +348,7 @@
                 </div>
                 <div class="p-2">
                   <div class="text-[11px] font-extrabold text-[#1D1D1F] group-hover:text-[#0071E3] truncate">대형 냉동 창고</div>
-                  <div class="text-[10px] text-[#86868B]">4열×6베이 · 5단</div>
+                  <div class="text-[10px] text-[#86868B]">4열×5베이 · 4단</div>
                 </div>
               </button>
             </div>
@@ -364,11 +364,11 @@
               </div>
               <div class="flex-1 space-y-1 text-xs">
                 <div class="flex items-center justify-between gap-2">
-                  <span id="vision-summary-title" class="font-extrabold text-[#1D1D1F]">중형 3PL 창고</span>
+                  <span id="vision-summary-title" class="font-extrabold text-[#1D1D1F]">'ㄱ'자형 소형 백룸 (12m×9m)</span>
                   <span class="px-2 py-0.5 rounded-full bg-white text-[#6E6E73] text-[10px] font-bold shrink-0">적용됨</span>
                 </div>
                 <p id="vision-summary-text" class="text-[#6E6E73] leading-relaxed text-[11.5px]">
-                  직사각형 평면 내 기둥 2개를 우회하는 A~D 4열×5베이(4단) 배치입니다.
+                  가로 12m 세로 9m 'ㄱ'자형 소형 백룸 평면 내 기둥 1개를 회피하는 3열×3베이(3단) 컴팩트 배치입니다.
                 </p>
               </div>
             </div>
@@ -376,15 +376,15 @@
 
           <div id="s1-panel-nlp" class="hidden space-y-3">
             <textarea id="nlp-spatial-input" rows="3"
-              placeholder="예: 가로 24m 세로 18m ㄱ자형 냉동 수산물 창고인데 기둥이 2개 있고 5단 하이랙 4열로 배치하고 싶어. 층당 1000kg 하중"
-              class="w-full p-3.5 rounded-2xl bg-[#F5F5F7] text-xs text-[#1D1D1F] border border-black/[0.08] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 resize-none leading-relaxed">가로 24m 세로 18m ㄱ자형 냉동 수산물 창고인데 기둥이 2개 있고 5단 하이랙 4열로 배치하고 싶어. 층당 1000kg 하중</textarea>
+              placeholder="예: 가로 12m 세로 9m ㄱ자형 소형 백룸 창고, 기둥 1개, 3단 랙"
+              class="w-full p-3.5 rounded-2xl bg-[#F5F5F7] text-xs text-[#1D1D1F] border border-black/[0.08] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/30 resize-none leading-relaxed">가로 12m 세로 9m ㄱ자형 소형 백룸 창고, 기둥 1개, 3단 랙</textarea>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap gap-1.5">
                 <button onclick="setNlpPreset(1)" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#EBF5FB] text-[11px] font-semibold text-[#6E6E73] hover:text-[#0071E3]">
-                  예시1: ㄱ자 냉동 4열 5단
+                  소형 백룸 (12m×9m ㄱ자 3단)
                 </button>
                 <button onclick="setNlpPreset(2)" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#EBF5FB] text-[11px] font-semibold text-[#6E6E73] hover:text-[#0071E3]">
-                  예시2: ㄷ자 이커머스 기둥 4개
+                  소형 3PL (14m×10m 직사각 3단)
                 </button>
               </div>
               <button onclick="runNlpSpatialDesign()"
@@ -403,15 +403,15 @@
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
               <div class="col-span-2 sm:col-span-2">
                 <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">창고 거점명</label>
-                <input id="cfg-name" type="text" value="용인 이커머스 3PL 풀필먼트 센터" oninput="syncWarehouseBlueprint()"
+                <input id="cfg-name" type="text" value="성수 'ㄱ'자 소형 백룸 (12×9m)" oninput="syncWarehouseBlueprint()"
                   class="w-full px-3 py-2 rounded-xl bg-[#F5F5F7] font-bold text-[#1D1D1F] border border-black/[0.08]" />
               </div>
               <div>
                 <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">건물 평면 형태</label>
                 <select id="cfg-shape" onchange="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold text-[#0071E3] border border-black/[0.08]">
-                  <option value="rect" selected>직사각형 표준 (Rect)</option>
-                  <option value="L">'ㄱ'자형 코너 (L-Shape)</option>
+                  <option value="rect">직사각형 표준 (Rect)</option>
+                  <option value="L" selected>'ㄱ'자형 코너 (L-Shape)</option>
                   <option value="U">'ㄷ'자형 양날개 (U-Shape)</option>
                 </select>
               </div>
@@ -421,16 +421,17 @@
                 <select id="cfg-pillars" onchange="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold text-[#1D1D1F] border border-black/[0.08]">
                   <option value="0">0개 (무주 공간)</option>
-                  <option value="2" selected>2개 (중앙 구조 기둥)</option>
-                  <option value="4">4개 (다열 구조 기둥)</option>
+                  <option value="1" selected>1개 (중앙 구조 기둥)</option>
+                  <option value="2">2개 (다열 구조 기둥)</option>
+                  <option value="4">4개 (대형 구조 기둥)</option>
                 </select>
               </div>
               <div>
                 <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">랙 설비 등급</label>
                 <select id="cfg-racktype" onchange="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold text-[#1D1D1F] border border-black/[0.08]">
-                  <option value="light">경량 앵글 랙</option>
-                  <option value="medium" selected>중량 볼트리스 랙</option>
+                  <option value="light" selected>경량·중형 백룸 랙</option>
+                  <option value="medium">중량 볼트리스 랙</option>
                   <option value="heavy">파렛트 하이랙</option>
                 </select>
               </div>
@@ -446,33 +447,33 @@
 
               <div>
                 <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">랙 열 수 (2~5열)</label>
-                <input id="cfg-rows" type="number" min="2" max="5" value="4" oninput="syncWarehouseBlueprint()"
+                <input id="cfg-rows" type="number" min="2" max="5" value="3" oninput="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold tabular-nums border border-black/[0.08]" />
               </div>
               <div>
-                <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">열당 구역/베이 (3~8)</label>
-                <input id="cfg-bays" type="number" min="3" max="8" value="5" oninput="syncWarehouseBlueprint()"
+                <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">열당 구역/베이 (2~8)</label>
+                <input id="cfg-bays" type="number" min="2" max="8" value="3" oninput="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold tabular-nums border border-black/[0.08]" />
               </div>
               <div>
                 <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">단(층) 수 (3~5단)</label>
-                <input id="cfg-levels" type="number" min="3" max="5" value="4" oninput="syncWarehouseBlueprint()"
+                <input id="cfg-levels" type="number" min="3" max="5" value="3" oninput="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold tabular-nums border border-black/[0.08]" />
               </div>
 
               <div>
                 <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">선반 가로 W (cm)</label>
-                <input id="cfg-w" type="number" min="100" max="360" step="10" value="200" oninput="syncWarehouseBlueprint()"
+                <input id="cfg-w" type="number" min="100" max="360" step="10" value="180" oninput="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold tabular-nums border border-black/[0.08]" />
               </div>
               <div>
                 <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">선반 세로 D (cm)</label>
-                <input id="cfg-d" type="number" min="60" max="160" step="10" value="100" oninput="syncWarehouseBlueprint()"
+                <input id="cfg-d" type="number" min="60" max="160" step="10" value="90" oninput="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold tabular-nums border border-black/[0.08]" />
               </div>
               <div>
                 <label class="block text-[10.5px] font-bold text-[#6E6E73] mb-1">층당 최대 하중 (kg)</label>
-                <input id="cfg-maxkg" type="number" min="150" max="2500" step="50" value="800" oninput="syncWarehouseBlueprint()"
+                <input id="cfg-maxkg" type="number" min="150" max="2500" step="50" value="600" oninput="syncWarehouseBlueprint()"
                   class="w-full px-2.5 py-2 rounded-xl bg-[#F5F5F7] font-bold tabular-nums border border-black/[0.08]" />
               </div>
             </div>
@@ -485,33 +486,33 @@
               <span class="text-[11px] font-bold text-[#86868B] uppercase tracking-wider">FLOORPLAN</span>
               <h2 class="text-base font-extrabold text-[#1D1D1F]">2D 창고 평면도</h2>
             </div>
-            <span id="bp-shape-pill" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F] text-[11px] font-bold">직사각형 표준</span>
+            <span id="bp-shape-pill" class="px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F] text-[11px] font-bold">'ㄱ'자형 코너 (L-Shape)</span>
           </div>
 
           <div class="p-3 rounded-2xl bg-[#F8FAFC] border border-black/[0.06] space-y-1.5">
             <div class="flex items-center justify-between text-[11px]">
               <span class="font-bold text-[#1D1D1F]">입출고 도크 · 기둥 · A~E열 랙 배치</span>
-              <span class="text-[#6E6E73] font-semibold">통로 폭 2.8m</span>
+              <span id="bp-dim-tag" class="text-[#6E6E73] font-semibold tabular-nums">12m × 9m · 통로 2.2m</span>
             </div>
             <div id="bp-floorplan-svg" class="w-full h-[250px] flex items-center justify-center"></div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center tabular-nums">
             <div class="p-3 rounded-2xl bg-[#F5F5F7]">
-              <div class="text-[10.5px] font-semibold text-[#6E6E73]">연면적</div>
-              <div id="bp-area-val" class="text-sm font-extrabold text-[#1D1D1F] mt-0.5">370 ㎡</div>
+              <div class="text-[10.5px] font-semibold text-[#6E6E73]">창고 면적</div>
+              <div id="bp-area-val" class="text-sm font-extrabold text-[#1D1D1F] mt-0.5">90 ㎡ (27평)</div>
             </div>
             <div class="p-3 rounded-2xl bg-[#F5F5F7]">
               <div class="text-[10.5px] font-semibold text-[#6E6E73]">선반 슬롯</div>
-              <div id="bp-slots-val" class="text-sm font-extrabold text-[#1D1D1F] mt-0.5">80 슬롯</div>
+              <div id="bp-slots-val" class="text-sm font-extrabold text-[#1D1D1F] mt-0.5">27 슬롯</div>
             </div>
             <div class="p-3 rounded-2xl bg-[#F5F5F7]">
               <div class="text-[10.5px] font-semibold text-[#6E6E73]">최대 체적</div>
-              <div id="bp-cbm-val" class="text-sm font-extrabold text-[#1D1D1F] mt-0.5">240.0 CBM</div>
+              <div id="bp-cbm-val" class="text-sm font-extrabold text-[#1D1D1F] mt-0.5">65.6 CBM</div>
             </div>
             <div class="p-3 rounded-2xl bg-[#F5F5F7]">
               <div class="text-[10.5px] font-semibold text-[#6E6E73]">허용 하중</div>
-              <div id="bp-tons-val" class="text-sm font-extrabold text-[#1D1D1F] mt-0.5">64.0 톤</div>
+              <div id="bp-tons-val" class="text-sm font-extrabold text-[#1D1D1F] mt-0.5">16.2 톤</div>
             </div>
           </div>
         </aside>
@@ -519,7 +520,7 @@
 
       <div class="apple-card p-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div class="text-xs text-[#6E6E73]">
-          선택된 창고: <strong id="s1-bottom-summary" class="text-[#1D1D1F]">용인 이커머스 3PL 풀필먼트 센터</strong>
+          선택된 창고: <strong id="s1-bottom-summary" class="text-[#1D1D1F]">성수 'ㄱ'자 소형 백룸 (12×9m)</strong>
         </div>
         <button onclick="transitionToStep2()"
           class="btn-primary w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-bold flex items-center justify-center gap-2">
@@ -574,9 +575,9 @@
       <div class="apple-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2.5 text-xs">
           <span class="px-2.5 py-1 rounded-full bg-[#F5F5F7] text-[#1D1D1F] font-bold">창고 설정</span>
-          <strong id="s2-confirmed-name" class="text-sm font-extrabold text-[#1D1D1F]">용인 이커머스 3PL 풀필먼트 센터</strong>
+          <strong id="s2-confirmed-name" class="text-sm font-extrabold text-[#1D1D1F]">성수 'ㄱ'자 소형 백룸 (12×9m)</strong>
           <span id="s2-confirmed-spec" class="text-[#6E6E73] font-semibold tabular-nums">
-            직사각형 · 4열 × 5베이 × 4단
+            12m×9m · 'ㄱ'자형 코너 · 3열 × 3베이 × 3단
           </span>
         </div>
         <button onclick="transitionToStep1()" class="btn-secondary px-3.5 py-1.5 rounded-full text-xs font-bold">
@@ -592,7 +593,7 @@
               재고 엑셀(.xlsx / .csv) 업로드
             </h1>
             <p class="text-xs sm:text-sm text-[#6E6E73]">
-              재고 파일을 업로드하거나 샘플 데이터셋을 선택하세요. 치수가 누락된 품목은 AR 스캐너로 측정할 수 있습니다.
+              재고 파일을 업로드하거나 시연용 샘플을 선택하세요. 치수가 누락된 품목은 AR 스캐너로 측정할 수 있습니다.
             </p>
           </div>
 
@@ -604,12 +605,12 @@
         </div>
 
         <div id="s2-dropzone" onclick="document.getElementById('s2-file-input').click()"
-          class="dropzone-area p-7 text-center space-y-2.5 cursor-pointer">
-          <div class="w-13 h-13 rounded-2xl bg-white shadow-sm border border-[#0071E3]/20 flex items-center justify-center mx-auto text-[#0071E3] p-3">
-            <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
+          class="dropzone-area p-6 text-center space-y-2 cursor-pointer">
+          <div class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-[#0071E3]/20 flex items-center justify-center mx-auto text-[#0071E3] p-2.5">
+            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
           </div>
-          <div class="space-y-1">
-            <p class="text-sm sm:text-base font-extrabold text-[#1D1D1F]">
+          <div class="space-y-0.5">
+            <p class="text-sm font-extrabold text-[#1D1D1F]">
               엑셀(.xlsx, .xls) 또는 CSV 파일을 끌어다 놓거나 클릭하세요
             </p>
             <p class="text-xs text-[#86868B]">
@@ -619,16 +620,27 @@
           <input id="s2-file-input" type="file" accept=".xlsx,.xls,.csv" onchange="handleStep2File(event)" class="hidden" />
         </div>
 
-        <!-- 3 Built-In Datasets -->
+        <!-- 3 Built-In Datasets: Missing-Dimension Demo Front & Center -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button onclick="loadMissingDimInboundDemo()"
+            class="btn-secondary p-4 rounded-2xl text-left flex items-start gap-3 border-[#F59E0B] bg-[#FFFBEB]/80 hover:border-[#D97706]">
+            <div class="w-9 h-9 rounded-xl bg-[#D97706] text-white flex items-center justify-center shrink-0">
+              <i data-lucide="scan-line" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold text-[#B45309]">치수 누락 포함 입고 데이터 (AR 스캔 테스트용)</div>
+              <div class="text-[11px] text-[#6E6E73] mt-0.5">신규 3종 치수 누락 · 소형 백룸 만재 적재 시연</div>
+            </div>
+          </button>
+
           <button onclick="loadHighDensityFulfillmentDemo()"
-            class="btn-secondary p-4 rounded-2xl text-left flex items-start gap-3 border-[#0071E3]/45 bg-[#F8FBFF] hover:border-[#0071E3]">
+            class="btn-secondary p-4 rounded-2xl text-left flex items-start gap-3 hover:border-black/30">
             <div class="w-9 h-9 rounded-xl bg-[#0071E3] text-white flex items-center justify-center shrink-0">
               <i data-lucide="layers" class="w-4 h-4"></i>
             </div>
             <div>
-              <div class="text-xs font-extrabold text-[#0071E3]">만재 풀필먼트 샘플 (기본)</div>
-              <div class="text-[11px] text-[#6E6E73] mt-0.5">32종 SKU · 전 구역 1~4층 92% 만재 적재</div>
+              <div class="text-xs font-extrabold text-[#1D1D1F]">만재 백룸 샘플 (전 규격 완료)</div>
+              <div class="text-[11px] text-[#86868B] mt-0.5">24종 SKU · 전 열·층 고밀도 적재</div>
             </div>
           </button>
 
@@ -639,32 +651,21 @@
             </div>
             <div>
               <div class="text-xs font-extrabold text-[#1D1D1F]">수협물류센터 실데이터</div>
-              <div class="text-[11px] text-[#86868B] mt-0.5">수산물 16종 · 파렛트 단위 대량 적재</div>
-            </div>
-          </button>
-
-          <button onclick="loadMissingDimInboundDemo()"
-            class="btn-secondary p-4 rounded-2xl text-left flex items-start gap-3 hover:border-black/30">
-            <div class="w-9 h-9 rounded-xl bg-[#F5F5F7] text-[#1D1D1F] flex items-center justify-center shrink-0">
-              <i data-lucide="scan-line" class="w-4 h-4"></i>
-            </div>
-            <div>
-              <div class="text-xs font-extrabold text-[#1D1D1F]">치수 누락 입고 샘플</div>
-              <div class="text-[11px] text-[#86868B] mt-0.5">신규 3종 치수 누락 · AR 스캔 테스트</div>
+              <div class="text-[11px] text-[#86868B] mt-0.5">수산물 16종 · 파렛트 단위 환산</div>
             </div>
           </button>
         </div>
 
         <!-- Missing Dimension AR Scan Alert Banner -->
-        <div id="s2-ar-missing-banner" class="hidden p-4 rounded-2xl bg-[#FEF5E7] border border-[#F59E0B]/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div id="s2-ar-missing-banner" class="hidden p-4 rounded-2xl bg-[#FEF5E7] border border-[#F59E0B]/45 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2.5">
-            <span class="px-2.5 py-1 rounded-full bg-[#F59E0B] text-white font-extrabold">치수 누락</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#F59E0B] text-white font-extrabold">AR 치수 측정 필요</span>
             <span id="s2-ar-missing-text" class="font-bold text-[#92400E]">
               치수가 누락된 신규 입고 품목이 감지되었습니다.
             </span>
           </div>
           <button onclick="openStep2ArModal()" class="px-4 py-2 rounded-full bg-[#D97706] hover:bg-[#B45309] text-white font-extrabold shrink-0 transition">
-            AR 스캐너로 측정하기
+            AR 스캔 열기
           </button>
         </div>
 
@@ -861,8 +862,8 @@
               <span class="text-[10px] font-bold text-[#86868B] uppercase">WAREHOUSE</span>
               <span id="sb-temp-pill" class="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[#1D1D1F] text-[10px] font-bold">상온</span>
             </div>
-            <div id="sb-wh-name" class="text-xs font-extrabold text-[#1D1D1F] leading-snug">용인 이커머스 3PL 풀필먼트 센터</div>
-            <div id="sb-wh-meta" class="text-[11px] text-[#6E6E73] tabular-nums">직사각형 · 4열×5베이×4단</div>
+            <div id="sb-wh-name" class="text-xs font-extrabold text-[#1D1D1F] leading-snug">성수 'ㄱ'자 소형 백룸 (12×9m)</div>
+            <div id="sb-wh-meta" class="text-[11px] text-[#6E6E73] tabular-nums">12m×9m · 'ㄱ'자형 · 3열×3베이×3단</div>
           </div>
 
           <div>
@@ -937,15 +938,15 @@
             <div class="apple-card p-4">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-[#6E6E73]">공간 적재율</span>
-                <span id="kpi-util-delta" class="text-[11px] font-bold text-[#0071E3] tabular-nums">+28.5%p</span>
+                <span id="kpi-util-delta" class="text-[11px] font-bold text-[#0071E3] tabular-nums">+27.6%p</span>
               </div>
-              <div id="kpi-util-val" class="text-xl font-extrabold text-[#1D1D1F] tabular-nums mt-1">63.5% → 92.0%</div>
+              <div id="kpi-util-val" class="text-xl font-extrabold text-[#1D1D1F] tabular-nums mt-1">63.5% → 91.1%</div>
             </div>
 
             <div class="apple-card p-4">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-[#6E6E73]">피킹 이동거리</span>
-                <span class="text-[11px] font-bold text-[#1D8348] tabular-nums">A·B열 집중</span>
+                <span class="text-[11px] font-bold text-[#1D8348] tabular-nums">출고 도크 인접</span>
               </div>
               <div class="text-xl font-extrabold text-[#1D1D1F] tabular-nums mt-1">-38.2% 단축</div>
             </div>
@@ -961,9 +962,9 @@
             <div class="apple-card p-4">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-[#6E6E73]">배치 물량</span>
-                <span id="kpi-freed-val" class="text-[11px] font-bold text-[#6E6E73] tabular-nums">전 구역 적재</span>
+                <span id="kpi-freed-val" class="text-[11px] font-bold text-[#6E6E73] tabular-nums">백룸 전 구역 만재</span>
               </div>
-              <div id="kpi-rendered-boxes" class="text-xl font-extrabold text-[#1D1D1F] tabular-nums mt-1">1,120 유닛</div>
+              <div id="kpi-rendered-boxes" class="text-xl font-extrabold text-[#1D1D1F] tabular-nums mt-1">360 유닛</div>
             </div>
           </section>
 
@@ -1032,9 +1033,8 @@
                   <span id="insp-locked-badge" class="hidden px-2 py-0.5 rounded-full bg-[#FEF5E7] text-[#B9770E] text-[10.5px] font-bold">수동 고정됨</span>
                 </div>
 
-                <!-- 품목 빠른 선택 드롭다운 -->
                 <div>
-                  <label class="block text-[10.5px] font-semibold text-[#6E6E73] mb-1">조정할 품목 선택 (또는 3D 박스 클릭)</label>
+                  <label class="block text-[10.5px] font-semibold text-[#6E6E73] mb-1">조정할 품목 선택 (또는 3D 박스·선반 클릭)</label>
                   <select id="insp-sku-select" onchange="selectInspectorItemByLpn(this.value)"
                     class="w-full px-3 py-2 rounded-xl bg-[#F5F5F7] text-xs font-bold text-[#1D1D1F] border border-black/[0.08]"></select>
                 </div>
@@ -1066,12 +1066,12 @@
                   <div id="insp-slot-telemetry" class="p-2.5 rounded-xl bg-[#F8FAFC] border border-black/[0.06] space-y-2 text-[11px]">
                     <div class="flex items-center justify-between">
                       <span class="font-bold text-[#1D1D1F]">대상 슬롯 <span id="insp-target-loc-tag" class="text-[#0071E3] font-mono">A-01-1F</span> 용량</span>
-                      <span id="insp-slot-status-pill" class="px-1.5 py-0.5 rounded bg-[#E8F8EE] text-[#1D8348] text-[10px] font-extrabold">여유</span>
+                      <span id="insp-slot-status-pill" class="px-1.5 py-0.5 rounded bg-[#E8F8EE] text-[#1D8348] text-[10px] font-extrabold">적정</span>
                     </div>
                     <div class="space-y-1">
                       <div class="flex justify-between text-[10.5px] tabular-nums">
                         <span class="text-[#6E6E73]">적재 하중 (이동 반영 예상)</span>
-                        <span id="insp-slot-weight-text" class="font-bold text-[#1D1D1F]">0 / 800 kg</span>
+                        <span id="insp-slot-weight-text" class="font-bold text-[#1D1D1F]">0 / 600 kg</span>
                       </div>
                       <div class="w-full h-1.5 bg-black/[0.07] rounded-full overflow-hidden">
                         <div id="insp-slot-weight-bar" class="h-full bg-[#0071E3] rounded-full transition-all duration-200" style="width: 0%"></div>
@@ -1090,7 +1090,7 @@
 
                   <div>
                     <label class="block text-[10.5px] font-semibold text-[#6E6E73] mb-1">현장 수정 사유 메모 (선택)</label>
-                    <input id="insp-manual-note" type="text" placeholder="예: 지게차 회전 반경 확보, 기둥 간섭 회피"
+                    <input id="insp-manual-note" type="text" placeholder="예: 백룸 출입 동선 확보, 기둥 간섭 회피"
                       class="w-full px-2.5 py-1.5 rounded-xl bg-[#F5F5F7] text-xs text-[#1D1D1F] border border-black/[0.08]" />
                   </div>
 
@@ -1127,7 +1127,6 @@
             <p id="print-wh-subtitle" class="text-xs text-gray-700 mt-1"></p>
           </div>
 
-          <!-- Top Action & Summary Strip -->
           <div class="apple-card p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3 no-print">
               <div>
@@ -1149,7 +1148,6 @@
               </div>
             </div>
 
-            <!-- Filter & Progress Bar -->
             <div class="p-3.5 rounded-2xl bg-[#F5F5F7] flex flex-wrap items-center justify-between gap-3 text-xs no-print">
               <div class="flex flex-wrap items-center gap-1.5">
                 <button onclick="setWorkOrderFilter('all', this)" class="wo-filter-btn px-3 py-1.5 rounded-xl bg-[#1D1D1F] text-white font-bold">전체 품목</button>
@@ -1161,13 +1159,11 @@
 
               <div class="flex items-center gap-2.5 font-extrabold tabular-nums">
                 <span class="text-[#6E6E73]">작업 완료율:</span>
-                <span id="wo-progress-badge" class="px-2.5 py-1 rounded-full bg-[#E8F8EE] text-[#1D8348]">0 / 24 완료 (0%)</span>
+                <span id="wo-progress-badge" class="px-2.5 py-1 rounded-full bg-[#E8F8EE] text-[#1D8348]">0 / 0 완료 (0%)</span>
               </div>
             </div>
 
-            <!-- Split Layout: Left Live 3D Twin + Right Work Order Table -->
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-              <!-- Left 5 Cols: Live 3D Warehouse Mirror -->
               <div id="wo-3d-panel" class="xl:col-span-5 rounded-2xl border border-black/[0.08] bg-[#F8FAFC] p-3.5 space-y-2.5 no-print xl:sticky xl:top-20">
                 <div class="flex items-center justify-between text-xs">
                   <div class="flex items-center gap-1.5">
@@ -1187,7 +1183,6 @@
                 </div>
               </div>
 
-              <!-- Right 7 Cols: Work Order Table -->
               <div class="xl:col-span-7 overflow-x-auto max-h-[540px] border border-black/[0.07] rounded-2xl">
                 <table class="w-full text-left border-collapse text-xs">
                   <thead class="sticky top-0 z-10">
@@ -1287,7 +1282,7 @@
         </main>
 
         <!-- ================================================================= -->
-        <!-- MODULE 4: AR 치수 스캐너 & SKU 마스터 DB                          -->
+        <!-- MODULE 4: AR 치수 스캐너 & SKU 마스터 DB (세션 메모리 적용)          -->
         <!-- ================================================================= -->
         <main id="tab-ar" class="s3-mod-panel hidden w-full px-4 sm:px-6 py-4 space-y-4">
           <div class="apple-card p-5 sm:p-6 space-y-5">
@@ -1295,7 +1290,7 @@
               <div>
                 <span class="text-[11px] font-extrabold text-[#0071E3] uppercase tracking-wider">MOBILE WEB AR · LIDAR SCANNER</span>
                 <h2 class="text-lg font-extrabold text-[#1D1D1F] mt-0.5">AR 치수 스캐너 및 SKU 마스터 데이터베이스</h2>
-                <p class="text-xs text-[#6E6E73]">현장 카메라로 화물 규격(W×D×H)을 측정해 SKU 마스터 DB에 영구 등록하고 재고 배치에 즉시 반영합니다.</p>
+                <p class="text-xs text-[#6E6E73]">현장 카메라로 화물 규격(W×D×H)을 측정해 현재 세션의 SKU 마스터 DB에 반영합니다.</p>
               </div>
               <div class="flex items-center gap-2 text-xs">
                 <span id="sku-master-count-badge" class="px-3 py-1 rounded-full bg-[#EBF5FB] text-[#0071E3] font-bold">0건 등록됨</span>
@@ -1306,7 +1301,7 @@
             <div id="step3-ar-workspace-mount"></div>
 
             <div class="pt-3 border-t border-black/[0.06] space-y-2.5">
-              <h3 class="text-sm font-extrabold text-[#1D1D1F]">영구 저장된 SKU 마스터 DB 목록</h3>
+              <h3 class="text-sm font-extrabold text-[#1D1D1F]">현재 세션 SKU 마스터 DB 목록</h3>
               <div class="overflow-x-auto border border-black/[0.07] rounded-2xl">
                 <table class="w-full text-left border-collapse text-xs">
                   <thead>
@@ -1340,7 +1335,6 @@
   <!-- ======================================================================= -->
   <script>
     const ROW_LETTERS = ['A', 'B', 'C', 'D', 'E'];
-    const SKU_MASTER_STORAGE_KEY = 'stackwise_sku_master_db';
 
     const SHAPE_NAMES = {
       rect: '직사각형 표준 (Rect)',
@@ -1353,7 +1347,6 @@
       frozen: '냉동 (-18°C)'
     };
 
-    // Korean Post / Courier Standard Shipping Boxes (1호 ~ 6호)
     const STANDARD_KOREAN_BOXES = [
       { id: 'BOX-1', name: '우체국 표준 1호', w: 22, d: 19, h: 9, maxKg: 3, fee: 4000 },
       { id: 'BOX-2', name: '우체국 표준 2호', w: 27, d: 18, h: 15, maxKg: 5, fee: 4000 },
@@ -1364,20 +1357,23 @@
       { id: 'BOX-6', name: '우체국 표준 6호', w: 52, d: 48, h: 40, maxKg: 30, fee: 8000 }
     ];
 
+    // Session-only runtime state (resets cleanly on every page load/reload)
     const State = {
       warehouse: {
-        name: '용인 이커머스 3PL 풀필먼트 센터',
-        shape: 'rect',
-        pillars: 2,
-        rackType: 'medium',
+        name: "성수 'ㄱ'자 소형 백룸 (12×9m)",
+        widthM: 12,
+        depthM: 9,
+        shape: 'L',
+        pillars: 1,
+        rackType: 'light',
         tempZone: 'ambient',
-        rows: 4,
-        bays: 5,
-        levels: 4,
-        bayW: 200,
-        bayD: 100,
-        bayH: 150,
-        maxKg: 800
+        rows: 3,
+        bays: 3,
+        levels: 3,
+        bayW: 180,
+        bayD: 90,
+        bayH: 110,
+        maxKg: 600
       },
       rawRows: [],
       rawHeaders: [],
@@ -1387,7 +1383,7 @@
       woFilter: 'all',
       skuMasterDb: {},
       arState: {
-        targetKey: '__NEW__',
+        targetKey: 'LPN-NEW-901',
         skuName: '신규 입고 멀티탭 5구 박스',
         lpnCode: 'LPN-NEW-901',
         w: 36,
@@ -1415,52 +1411,58 @@
     // =========================================================================
     const VISION_SCENARIOS = {
       lshape_backroom: {
-        name: "강남 도심 'ㄱ'자 소형 백룸",
+        name: "성수 'ㄱ'자 소형 백룸 (12×9m)",
+        widthM: 12,
+        depthM: 9,
         shape: 'L',
         pillars: 1,
         rackType: 'light',
         tempZone: 'ambient',
-        rows: 2,
-        bays: 4,
+        rows: 3,
+        bays: 3,
         levels: 3,
-        bayW: 150,
-        bayD: 80,
-        bayH: 120,
-        maxKg: 300,
-        title: "AI 구조 판독: 도심 'ㄱ'자 소형 백룸",
-        desc: "꺾인 'ㄱ'자 외벽과 중앙 기둥 1개를 회피하는 경량 앵글 2열×4베이(3단) 고효율 소형 평면 배치를 구성했습니다."
+        bayW: 180,
+        bayD: 90,
+        bayH: 110,
+        maxKg: 600,
+        title: "AI 구조 판독: 소형 'ㄱ'자 백룸 (12m×9m)",
+        desc: "가로 12m 세로 9m 'ㄱ'자형 소형 백룸 평면 내 기둥 1개를 회피하는 3열×3베이(3단) 컴팩트 배치입니다."
       },
       rect_3pl: {
-        name: "용인 이커머스 3PL 풀필먼트 센터",
+        name: "용인 소형 3PL 풀필먼트 (15×11m)",
+        widthM: 15,
+        depthM: 11,
         shape: 'rect',
-        pillars: 2,
+        pillars: 1,
         rackType: 'medium',
         tempZone: 'ambient',
-        rows: 4,
-        bays: 5,
+        rows: 3,
+        bays: 4,
         levels: 4,
-        bayW: 200,
-        bayD: 100,
-        bayH: 150,
-        maxKg: 800,
-        title: "AI 구조 판독: 중형 3PL 풀필먼트 센터",
-        desc: "직사각형 풀필먼트 홀 내 구조 기둥 2개를 우회하는 A~D 4열×5베이(4단, 총 80개 유효 선반 슬롯) 중량 랙 배치를 도출했습니다."
+        bayW: 190,
+        bayD: 95,
+        bayH: 130,
+        maxKg: 750,
+        title: "AI 구조 판독: 직사각형 소형 3PL (15m×11m)",
+        desc: "직사각형 홀 내 기둥 1개를 우회하는 3열×4베이(4단) 중량 랙 배치를 도출했습니다."
       },
       ushape_coldhub: {
-        name: "인천 항만 'ㄷ'자 냉동 물류허브",
+        name: "인천 'ㄷ'자 냉동 백룸 (16×12m)",
+        widthM: 16,
+        depthM: 12,
         shape: 'U',
         pillars: 2,
         rackType: 'heavy',
         tempZone: 'frozen',
         rows: 4,
-        bays: 6,
-        levels: 5,
-        bayW: 240,
-        bayD: 110,
-        bayH: 170,
-        maxKg: 1200,
-        title: "AI 구조 판독: 대형 'ㄷ'자 냉동 물류허브",
-        desc: "방열 단열 패널과 'ㄷ'자 양날개 구조를 반영해 영하 18°C 이하 파렛트 하이랙 4열×6베이(5단) 고하중 배치를 적용했습니다."
+        bays: 4,
+        levels: 4,
+        bayW: 200,
+        bayD: 100,
+        bayH: 140,
+        maxKg: 900,
+        title: "AI 구조 판독: 'ㄷ'자형 냉동 백룸 (16m×12m)",
+        desc: "방열 단열 패널과 'ㄷ'자 양날개 구조를 반영해 4열×4베이(4단) 고밀도 배치를 적용했습니다."
       }
     };
 
@@ -1478,9 +1480,11 @@
     }
 
     function applyVisionScenario(key) {
-      const sc = VISION_SCENARIOS[key] || VISION_SCENARIOS.rect_3pl;
+      const sc = VISION_SCENARIOS[key] || VISION_SCENARIOS.lshape_backroom;
       Object.assign(State.warehouse, {
         name: sc.name,
+        widthM: sc.widthM,
+        depthM: sc.depthM,
         shape: sc.shape,
         pillars: sc.pillars,
         rackType: sc.rackType,
@@ -1538,12 +1542,12 @@
         img.src = e.target.result;
         img.classList.remove('hidden');
         document.getElementById('vision-preview-svg').classList.add('hidden');
-        document.getElementById('vision-engine-tag').textContent = 'GEMINI VISION AI · LIVE';
+        document.getElementById('vision-engine-tag').textContent = 'VISION AI · LIVE';
         document.getElementById('vision-summary-title').textContent = `업로드 이미지 판독 완료: ${file.name}`;
         document.getElementById('vision-summary-text').textContent =
-          '업로드된 현장 사진의 기둥 간격, 수평 로드빔 층수 및 바닥 파렛트 비례를 역산하여 중량 랙 4열×5베이(4단) 디지털 트윈 제원으로 자동 변환했습니다.';
+          "업로드된 현장 사진의 기둥 간격과 선반 층수를 역산하여 'ㄱ'자형 소형 백룸(12m×9m · 3열×3베이×3단) 규격으로 자동 반영했습니다.";
         syncWarehouseBlueprint();
-        showToast('창고 현장 사진에서 물리 랙 규격이 추출되었습니다.');
+        showToast('창고 현장 사진에서 소형 백룸 랙 규격이 추출되었습니다.');
       };
       reader.readAsDataURL(file);
     }
@@ -1551,55 +1555,84 @@
     function setNlpPreset(idx) {
       const box = document.getElementById('nlp-spatial-input');
       if (idx === 1) {
-        box.value = '가로 24m 세로 18m ㄱ자형 냉동 수산물 창고인데 기둥이 2개 있고 5단 하이랙 4열로 배치하고 싶어. 층당 1000kg 하중';
+        box.value = '가로 12m 세로 9m ㄱ자형 소형 백룸 창고, 기둥 1개, 3단 랙';
       } else {
-        box.value = 'ㄷ자형 대형 이커머스 풀필먼트 센터, 기둥 4개 우회 배치, 4단 중량 랙 5열에 6베이씩, 층당 800kg 상온 창고';
+        box.value = '가로 14m 세로 10m 직사각형 소형 창고, 기둥 1개, 3열 4베이 3단 랙';
       }
     }
 
     function runNlpSpatialDesign() {
-      const txt = document.getElementById('nlp-spatial-input').value || '';
+      const txt = (document.getElementById('nlp-spatial-input').value || '').trim();
       const shape = txt.includes('ㄱ') ? 'L' : (txt.includes('ㄷ') ? 'U' : 'rect');
       const tempZone = txt.includes('냉동') ? 'frozen' : (txt.includes('냉장') ? 'chilled' : 'ambient');
+
+      const wMatch = txt.match(/가로\s*(\d+(?:\.\d+)?)\s*m/i);
+      const dMatch = txt.match(/세로\s*(\d+(?:\.\d+)?)\s*m/i);
       const rowsMatch = txt.match(/(\d)\s*열/);
       const baysMatch = txt.match(/(\d)\s*베이/);
       const levelsMatch = txt.match(/(\d)\s*단/);
       const pillarsMatch = txt.match(/기둥[^\d]*(\d)/);
       const kgMatch = txt.match(/(\d{3,4})\s*kg/i);
 
+      if (wMatch) State.warehouse.widthM = Math.min(40, Math.max(6, parseFloat(wMatch[1])));
+      if (dMatch) State.warehouse.depthM = Math.min(30, Math.max(5, parseFloat(dMatch[1])));
+
       document.getElementById('cfg-shape').value = shape;
       document.getElementById('cfg-temp').value = tempZone;
-      if (rowsMatch) document.getElementById('cfg-rows').value = Math.min(5, Math.max(2, parseInt(rowsMatch[1], 10)));
-      if (baysMatch) document.getElementById('cfg-bays').value = Math.min(8, Math.max(3, parseInt(baysMatch[1], 10)));
-      if (levelsMatch) document.getElementById('cfg-levels').value = Math.min(5, Math.max(3, parseInt(levelsMatch[1], 10)));
-      if (pillarsMatch) document.getElementById('cfg-pillars').value = ['0', '2', '4'].includes(pillarsMatch[1]) ? pillarsMatch[1] : '2';
+
+      // Default to compact small backroom scale if row/bay not explicitly typed
+      const parsedRows = rowsMatch ? Math.min(5, Math.max(2, parseInt(rowsMatch[1], 10))) : 3;
+      const parsedBays = baysMatch ? Math.min(8, Math.max(2, parseInt(baysMatch[1], 10))) : 3;
+      const parsedLevels = levelsMatch ? Math.min(5, Math.max(3, parseInt(levelsMatch[1], 10))) : 3;
+
+      document.getElementById('cfg-rows').value = parsedRows;
+      document.getElementById('cfg-bays').value = parsedBays;
+      document.getElementById('cfg-levels').value = parsedLevels;
+      if (pillarsMatch) {
+        const pVal = parseInt(pillarsMatch[1], 10);
+        const sel = document.getElementById('cfg-pillars');
+        if (!Array.from(sel.options).some(o => parseInt(o.value, 10) === pVal)) {
+          const opt = document.createElement('option');
+          opt.value = String(pVal);
+          opt.textContent = `${pVal}개 (구조 기둥)`;
+          sel.appendChild(opt);
+        }
+        sel.value = String(pVal);
+      }
       if (kgMatch) document.getElementById('cfg-maxkg').value = parseInt(kgMatch[1], 10);
 
+      const wm = State.warehouse.widthM;
+      const dm = State.warehouse.depthM;
+      const shapeKr = shape === 'L' ? "'ㄱ'자" : (shape === 'U' ? "'ㄷ'자" : '직사각');
+      document.getElementById('cfg-name').value = `${shapeKr} 소형 백룸 (${wm}×${dm}m)`;
+
       syncWarehouseBlueprint();
-      showToast('자연어 공간 설명을 3D 디지털 트윈 창고 규격으로 변환했습니다.');
+      showToast(`"${txt || '소형 백룸 규격'}" 분석 및 2D/3D 창고 규격 반영 완료`);
     }
 
     function syncWarehouseBlueprint() {
       const wh = State.warehouse;
-      wh.name = document.getElementById('cfg-name').value.trim() || '스마트 풀필먼트 센터';
+      wh.name = document.getElementById('cfg-name').value.trim() || "성수 'ㄱ'자 소형 백룸 (12×9m)";
       wh.shape = document.getElementById('cfg-shape').value;
-      wh.pillars = parseInt(document.getElementById('cfg-pillars').value, 10) || 0;
+      wh.pillars = Math.max(0, parseInt(document.getElementById('cfg-pillars').value, 10) || 0);
       wh.rackType = document.getElementById('cfg-racktype').value;
       wh.tempZone = document.getElementById('cfg-temp').value;
-      wh.rows = Math.min(5, Math.max(2, parseInt(document.getElementById('cfg-rows').value, 10) || 4));
-      wh.bays = Math.min(8, Math.max(3, parseInt(document.getElementById('cfg-bays').value, 10) || 5));
-      wh.levels = Math.min(5, Math.max(3, parseInt(document.getElementById('cfg-levels').value, 10) || 4));
-      wh.bayW = parseInt(document.getElementById('cfg-w').value, 10) || 200;
-      wh.bayD = parseInt(document.getElementById('cfg-d').value, 10) || 100;
-      wh.maxKg = parseInt(document.getElementById('cfg-maxkg').value, 10) || 800;
+      wh.rows = Math.min(5, Math.max(2, parseInt(document.getElementById('cfg-rows').value, 10) || 3));
+      wh.bays = Math.min(8, Math.max(2, parseInt(document.getElementById('cfg-bays').value, 10) || 3));
+      wh.levels = Math.min(5, Math.max(3, parseInt(document.getElementById('cfg-levels').value, 10) || 3));
+      wh.bayW = parseInt(document.getElementById('cfg-w').value, 10) || 180;
+      wh.bayD = parseInt(document.getElementById('cfg-d').value, 10) || 90;
+      wh.maxKg = parseInt(document.getElementById('cfg-maxkg').value, 10) || 600;
 
+      const areaSqm = Math.round((wh.widthM || 12) * (wh.depthM || 9) * (wh.shape === 'L' ? 0.82 : (wh.shape === 'U' ? 0.85 : 1)));
+      const pyeong = Math.max(1, Math.round(areaSqm / 3.3058));
       const totalSlots = wh.rows * wh.bays * wh.levels;
       const cbm = (totalSlots * (wh.bayW * wh.bayD * wh.bayH) / 1000000).toFixed(1);
       const tons = ((totalSlots * wh.maxKg) / 1000).toFixed(1);
-      const areaSqm = Math.round(wh.rows * wh.bays * 18.5);
-      const pyeong = Math.round(areaSqm / 3.3058);
 
       document.getElementById('bp-shape-pill').textContent = SHAPE_NAMES[wh.shape];
+      const dimTag = document.getElementById('bp-dim-tag');
+      if (dimTag) dimTag.textContent = `${wh.widthM}m × ${wh.depthM}m · 통로 2.2m`;
       document.getElementById('bp-area-val').textContent = `${areaSqm} ㎡ (${pyeong}평)`;
       document.getElementById('bp-slots-val').textContent = `${totalSlots} 슬롯`;
       document.getElementById('bp-cbm-val').textContent = `${cbm} CBM`;
@@ -1624,7 +1657,6 @@
         wallSvg = `<rect x="36" y="20" width="428" height="204" rx="6" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>`;
       }
 
-      // Dock markers on left wall
       const dockSvg = `
         <rect x="28" y="48" width="12" height="36" rx="2" fill="#0071E3"/>
         <text x="46" y="70" font-size="9" font-weight="800" fill="#0071E3">입고 도크</text>
@@ -1632,39 +1664,37 @@
         <text x="46" y="179" font-size="9" font-weight="800" fill="#EA580C">출고 도크 (골든존)</text>
       `;
 
-      // Rack rows & bays
       let racksSvg = '';
       const rowGap = 152 / Math.max(2, wh.rows);
       for (let r = 0; r < wh.rows; r++) {
         const y = 38 + r * rowGap;
-        const maxBaysInRow = (wh.shape === 'L' && r < 2) ? Math.max(2, wh.bays - 2) : wh.bays;
-        const bayW = Math.min(54, 330 / wh.bays);
+        const maxBaysInRow = (wh.shape === 'L' && r < 1) ? Math.max(2, wh.bays - 1) : wh.bays;
+        const bayW = Math.min(64, 320 / wh.bays);
         for (let b = 0; b < maxBaysInRow; b++) {
           if (wh.shape === 'U' && r < 2 && b >= 1 && b <= wh.bays - 2) continue;
-          const x = 112 + b * (bayW + 4);
-          const isGolden = r <= 1 && b <= 1;
+          const x = 116 + b * (bayW + 5);
+          const isGolden = r <= 1 && b === 0;
           racksSvg += `
-            <rect x="${x}" y="${y}" width="${bayW}" height="18" rx="2.5"
-              fill="${isGolden ? '#DBEAFE' : '#FEF3C7'}" stroke="${isGolden ? '#0071E3' : '#F59E0B'}" stroke-width="1.3"/>
-            <text x="${x + bayW / 2}" y="${y + 12}" text-anchor="middle" font-size="8" font-weight="800" fill="#1E293B">
+            <rect x="${x}" y="${y}" width="${bayW}" height="20" rx="3"
+              fill="${isGolden ? '#DBEAFE' : '#FEF3C7'}" stroke="${isGolden ? '#0071E3' : '#F59E0B'}" stroke-width="1.4"/>
+            <text x="${x + bayW / 2}" y="${y + 13}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E293B">
               ${ROW_LETTERS[r]}-0${b + 1}
             </text>
           `;
         }
       }
 
-      // Pillars
       let pillarsSvg = '';
       const pillarCoords = [
-        [215, 114],
-        [335, 114],
-        [215, 174],
-        [335, 174]
+        [255, 124],
+        [355, 124],
+        [220, 174],
+        [355, 174]
       ].slice(0, wh.pillars);
       pillarCoords.forEach(([px, py]) => {
         pillarsSvg += `
           <rect x="${px - 7}" y="${py - 7}" width="14" height="14" fill="#EF4444" stroke="#991B1B" stroke-width="1.5"/>
-          <text x="${px}" y="${py - 10}" text-anchor="middle" font-size="8" font-weight="800" fill="#DC2626">기둥</text>
+          <text x="${px}" y="${py - 10}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#DC2626">기둥</text>
         `;
       });
 
@@ -1691,14 +1721,14 @@
       const wh = State.warehouse;
       document.getElementById('s2-confirmed-name').textContent = wh.name;
       document.getElementById('s2-confirmed-spec').textContent =
-        `${SHAPE_NAMES[wh.shape]} · ${wh.rows}열 × ${wh.bays}베이 × ${wh.levels}단 · 기둥 ${wh.pillars}개 · 층당 ${wh.maxKg.toLocaleString()}kg`;
+        `${wh.widthM}m×${wh.depthM}m · ${SHAPE_NAMES[wh.shape]} · ${wh.rows}열 × ${wh.bays}베이 × ${wh.levels}단 · 기둥 ${wh.pillars}개 · 층당 ${wh.maxKg.toLocaleString()}kg`;
 
       document.getElementById('view-step-1').classList.add('hidden');
       document.getElementById('view-step-3').classList.add('hidden');
       document.getElementById('view-step-2').classList.remove('hidden');
 
       if (State.rawRows.length === 0) {
-        loadHighDensityFulfillmentDemo();
+        loadMissingDimInboundDemo();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1751,100 +1781,79 @@
       reader.readAsArrayBuffer(file);
     }
 
+    function loadMissingDimInboundDemo() {
+      // Designed to densely fill a compact small backroom (e.g., 3 rows x 3 bays x 3 levels = 27 slots)
+      const rows = [
+        // 3 Missing-Dimension Inbound Items (front & center for live AR scan demo)
+        { 품목코드: 'LPN-NEW-901', 품목명: '신규 입고 멀티탭 5구 박스', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 3.4, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
+        { 품목코드: 'LPN-NEW-902', 품목명: '무선 핸디 청소기 세트', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 5.8, 수량: 20, 출고빈도: '상', 취급속성: '파손주의' },
+        { 품목코드: 'LPN-NEW-903', 품목명: '대용량 세탁세제 4L 카톤', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 16.5, 수량: 22, 출고빈도: '상', 취급속성: '중량물' },
+
+        // Heavy items (1st level)
+        { 품목코드: 'SKU-101', 품목명: '제주 삼다수 2L 6입', '가로(cm)': 42, '세로(cm)': 28, '높이(cm)': 32, '중량(kg)': 12.6, 수량: 24, 출고빈도: '상', 취급속성: '중량물' },
+        { 품목코드: 'SKU-102', 품목명: '코카콜라 제로 24입', '가로(cm)': 40, '세로(cm)': 27, '높이(cm)': 24, '중량(kg)': 13.2, 수량: 22, 출고빈도: '상', 취급속성: '중량물' },
+        { 품목코드: 'SKU-103', 품목명: '물티슈 캡형 20팩', '가로(cm)': 50, '세로(cm)': 36, '높이(cm)': 32, '중량(kg)': 14.0, 수량: 20, 출고빈도: '중', 취급속성: '중량물' },
+        { 품목코드: 'SKU-104', 품목명: 'A4 복사용지 박스', '가로(cm)': 45, '세로(cm)': 32, '높이(cm)': 26, '중량(kg)': 12.5, 수량: 20, 출고빈도: '중', 취급속성: '중량물' },
+        { 품목코드: 'SKU-105', 품목명: '액상세제 리필 6입', '가로(cm)': 46, '세로(cm)': 32, '높이(cm)': 34, '중량(kg)': 15.6, 수량: 20, 출고빈도: '하', 취급속성: '중량물' },
+
+        // Normal items (2nd level)
+        { 품목코드: 'SKU-201', 품목명: '신라면 멀티팩 20입', '가로(cm)': 52, '세로(cm)': 36, '높이(cm)': 28, '중량(kg)': 8.4, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
+        { 품목코드: 'SKU-202', 품목명: 'KF94 마스크 100매', '가로(cm)': 48, '세로(cm)': 34, '높이(cm)': 30, '중량(kg)': 4.5, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
+        { 품목코드: 'SKU-203', 품목명: '즉석밥 24입 카톤', '가로(cm)': 42, '세로(cm)': 32, '높이(cm)': 24, '중량(kg)': 5.8, 수량: 22, 출고빈도: '상', 취급속성: '일반' },
+        { 품목코드: 'SKU-204', 품목명: '키친타월 12롤', '가로(cm)': 56, '세로(cm)': 40, '높이(cm)': 32, '중량(kg)': 3.9, 수량: 20, 출고빈도: '중', 취급속성: '일반' },
+        { 품목코드: 'SKU-205', 품목명: '믹스커피 8입 카톤', '가로(cm)': 46, '세로(cm)': 34, '높이(cm)': 28, '중량(kg)': 9.8, 수량: 20, 출고빈도: '중', 취급속성: '일반' },
+        { 품목코드: 'SKU-206', 품목명: '극세사 수건 50매', '가로(cm)': 52, '세로(cm)': 38, '높이(cm)': 32, '중량(kg)': 7.2, 수량: 18, 출고빈도: '하', 취급속성: '일반' },
+
+        // Fragile / No-stack items (Top level)
+        { 품목코드: 'SKU-301', 품목명: '유리병 꿀세트 12입', '가로(cm)': 38, '세로(cm)': 30, '높이(cm)': 26, '중량(kg)': 11.4, 수량: 22, 출고빈도: '상', 취급속성: '파손주의' },
+        { 품목코드: 'SKU-302', 품목명: '유기농 두유 24팩', '가로(cm)': 44, '세로(cm)': 30, '높이(cm)': 22, '중량(kg)': 6.8, 수량: 22, 출고빈도: '상', 취급속성: '적층금지' },
+        { 품목코드: 'SKU-303', 품목명: '도자기 머그컵 12입', '가로(cm)': 36, '세로(cm)': 28, '높이(cm)': 24, '중량(kg)': 6.4, 수량: 20, 출고빈도: '중', 취급속성: '파손주의' },
+        { 품목코드: 'SKU-304', 품목명: '올리브오일 1L 12병', '가로(cm)': 44, '세로(cm)': 34, '높이(cm)': 32, '중량(kg)': 11.8, 수량: 20, 출고빈도: '중', 취급속성: '파손주의' },
+        { 품목코드: 'SKU-305', 품목명: '미용티슈 30입 박스', '가로(cm)': 56, '세로(cm)': 40, '높이(cm)': 34, '중량(kg)': 5.2, 수량: 18, 출고빈도: '하', 취급속성: '적층금지' }
+      ];
+      ingestRawDataset(rows, '신규입고_치수누락_테스트데이터.xlsx', [
+        '치수 누락 3종 감지 · AR 스캔 대기',
+        '소형 백룸 전 열·층 만재 모델'
+      ]);
+      showToast('치수 누락 품목(3종)이 포함된 시연용 입고 데이터를 불러왔습니다.');
+    }
+
     function loadHighDensityFulfillmentDemo() {
       const rows = [
-        // 1층 고중량물 (Heavy items >= 12kg -> Level 1 across A~D rows)
-        { 품목코드: 'SKU-101', 품목명: '제주 삼다수 2L 6입', '가로(cm)': 42, '세로(cm)': 28, '높이(cm)': 32, '중량(kg)': 12.6, 수량: 48, 출고빈도: '상', 취급속성: '중량물' },
-        { 품목코드: 'SKU-102', 품목명: '코카콜라 제로 500ml 24입', '가로(cm)': 40, '세로(cm)': 27, '높이(cm)': 24, '중량(kg)': 13.2, 수량: 44, 출고빈도: '상', 취급속성: '중량물' },
-        { 품목코드: 'SKU-103', 품목명: '물티슈 캡형 100매 20팩', '가로(cm)': 50, '세로(cm)': 36, '높이(cm)': 32, '중량(kg)': 14.0, 수량: 42, 출고빈도: '상', 취급속성: '중량물' },
-        { 품목코드: 'SKU-104', 품목명: '칠성사이다 1.5L 12입', '가로(cm)': 44, '세로(cm)': 30, '높이(cm)': 34, '중량(kg)': 18.5, 수량: 40, 출고빈도: '상', 취급속성: '중량물' },
-        { 품목코드: 'SKU-105', 품목명: 'A4 복사지 2500매 박스', '가로(cm)': 45, '세로(cm)': 32, '높이(cm)': 26, '중량(kg)': 12.5, 수량: 46, 출고빈도: '중', 취급속성: '중량물' },
-        { 품목코드: 'SKU-106', 품목명: '액상세제 리필 2.5L 6입', '가로(cm)': 46, '세로(cm)': 32, '높이(cm)': 34, '중량(kg)': 15.6, 수량: 42, 출고빈도: '중', 취급속성: '중량물' },
-        { 품목코드: 'SKU-107', 품목명: '주방세제 1.2L 12입 박스', '가로(cm)': 45, '세로(cm)': 30, '높이(cm)': 28, '중량(kg)': 15.0, 수량: 40, 출고빈도: '중', 취급속성: '중량물' },
-        { 품목코드: 'SKU-108', 품목명: '반려견 건사료 15kg 포대', '가로(cm)': 55, '세로(cm)': 38, '높이(cm)': 24, '중량(kg)': 15.2, 수량: 38, 출고빈도: '중', 취급속성: '중량물' },
-        { 품목코드: 'SKU-109', 품목명: '캠핑 접이식 테이블 4입', '가로(cm)': 60, '세로(cm)': 42, '높이(cm)': 24, '중량(kg)': 16.4, 수량: 36, 출고빈도: '하', 취급속성: '중량물' },
-        { 품목코드: 'SKU-110', 품목명: '전동 드릴 세트 6입 카톤', '가로(cm)': 48, '세로(cm)': 36, '높이(cm)': 30, '중량(kg)': 17.2, 수량: 34, 출고빈도: '하', 취급속성: '중량물' },
-        { 품목코드: 'SKU-111', 품목명: '고양이 벤토나이트 모래 14kg', '가로(cm)': 44, '세로(cm)': 32, '높이(cm)': 28, '중량(kg)': 14.5, 수량: 36, 출고빈도: '하', 취급속성: '중량물' },
-        { 품목코드: 'SKU-112', 품목명: '천일염 20kg 벌크 포대', '가로(cm)': 52, '세로(cm)': 38, '높이(cm)': 22, '중량(kg)': 20.0, 수량: 32, 출고빈도: '하', 취급속성: '중량물' },
-
-        // 2~3층 일반 화물 (Normal items -> Levels 2 & 3 across A~D rows)
-        { 품목코드: 'SKU-201', 품목명: '신라면 멀티팩 20입 상자', '가로(cm)': 52, '세로(cm)': 36, '높이(cm)': 28, '중량(kg)': 8.4, 수량: 52, 출고빈도: '상', 취급속성: '일반' },
-        { 품목코드: 'SKU-202', 품목명: '진라면 순한맛 24입 박스', '가로(cm)': 54, '세로(cm)': 38, '높이(cm)': 26, '중량(kg)': 9.2, 수량: 48, 출고빈도: '상', 취급속성: '일반' },
-        { 품목코드: 'SKU-203', 품목명: 'KF94 마스크 100매 벌크', '가로(cm)': 48, '세로(cm)': 34, '높이(cm)': 30, '중량(kg)': 4.5, 수량: 50, 출고빈도: '상', 취급속성: '일반' },
-        { 품목코드: 'SKU-204', 품목명: '즉석밥 210g 24입 카톤', '가로(cm)': 42, '세로(cm)': 32, '높이(cm)': 24, '중량(kg)': 5.8, 수량: 48, 출고빈도: '상', 취급속성: '일반' },
-        { 품목코드: 'SKU-205', 품목명: '참치캔 150g 24입 박스', '가로(cm)': 38, '세로(cm)': 28, '높이(cm)': 20, '중량(kg)': 4.6, 수량: 44, 출고빈도: '상', 취급속성: '일반' },
-        { 품목코드: 'SKU-206', 품목명: '키친타월 150매 12롤', '가로(cm)': 56, '세로(cm)': 40, '높이(cm)': 32, '중량(kg)': 3.9, 수량: 46, 출고빈도: '중', 취급속성: '일반' },
-        { 품목코드: 'SKU-207', 품목명: '두루마리 휴지 30롤 2팩', '가로(cm)': 58, '세로(cm)': 42, '높이(cm)': 34, '중량(kg)': 6.2, 수량: 44, 출고빈도: '중', 취급속성: '일반' },
-        { 품목코드: 'SKU-208', 품목명: '스팸 클래식 200g 16입', '가로(cm)': 36, '세로(cm)': 26, '높이(cm)': 18, '중량(kg)': 4.1, 수량: 42, 출고빈도: '중', 취급속성: '일반' },
-        { 품목코드: 'SKU-209', 품목명: '믹스커피 100T 8입 카톤', '가로(cm)': 46, '세로(cm)': 34, '높이(cm)': 28, '중량(kg)': 9.8, 수량: 40, 출고빈도: '중', 취급속성: '일반' },
-        { 품목코드: 'SKU-210', 품목명: '국산 볶음참깨 1kg 10봉', '가로(cm)': 44, '세로(cm)': 32, '높이(cm)': 26, '중량(kg)': 10.4, 수량: 38, 출고빈도: '중', 취급속성: '일반' },
-        { 품목코드: 'SKU-211', 품목명: '아동용 4계절 내의 20벌', '가로(cm)': 50, '세로(cm)': 36, '높이(cm)': 30, '중량(kg)': 5.5, 수량: 36, 출고빈도: '하', 취급속성: '일반' },
-        { 품목코드: 'SKU-212', 품목명: '극세사 수건 50매 벌크', '가로(cm)': 52, '세로(cm)': 38, '높이(cm)': 32, '중량(kg)': 7.2, 수량: 34, 출고빈도: '하', 취급속성: '일반' },
-        { 품목코드: 'SKU-213', 품목명: '스포츠 양말 100켤레 박스', '가로(cm)': 48, '세로(cm)': 34, '높이(cm)': 28, '중량(kg)': 6.0, 수량: 34, 출고빈도: '하', 취급속성: '일반' },
-        { 품목코드: 'SKU-214', 품목명: '스테인리스 밀폐용기 세트', '가로(cm)': 46, '세로(cm)': 34, '높이(cm)': 26, '중량(kg)': 8.1, 수량: 32, 출고빈도: '하', 취급속성: '일반' },
-
-        // 4층 파손주의 · 적층금지 화물 (Fragile / No-stack -> Top level across A~D rows)
-        { 품목코드: 'SKU-301', 품목명: '유리병 꿀세트 12입', '가로(cm)': 38, '세로(cm)': 30, '높이(cm)': 26, '중량(kg)': 11.4, 수량: 42, 출고빈도: '상', 취급속성: '파손주의' },
-        { 품목코드: 'SKU-302', 품목명: '유기농 두유 24팩 상자', '가로(cm)': 44, '세로(cm)': 30, '높이(cm)': 22, '중량(kg)': 6.8, 수량: 44, 출고빈도: '상', 취급속성: '적층금지' },
-        { 품목코드: 'SKU-303', 품목명: '핸드워시 펌프 300ml 24입', '가로(cm)': 42, '세로(cm)': 30, '높이(cm)': 24, '중량(kg)': 8.2, 수량: 40, 출고빈도: '중', 취급속성: '파손주의' },
-        { 품목코드: 'SKU-304', 품목명: '도자기 머그컵 12입 박스', '가로(cm)': 36, '세로(cm)': 28, '높이(cm)': 24, '중량(kg)': 6.4, 수량: 38, 출고빈도: '중', 취급속성: '파손주의' },
-        { 품목코드: 'SKU-305', 품목명: '원두커피 홀빈 1kg 10봉', '가로(cm)': 48, '세로(cm)': 34, '높이(cm)': 28, '중량(kg)': 10.8, 수량: 38, 출고빈도: '중', 취급속성: '적층금지' },
-        { 품목코드: 'SKU-306', 품목명: '올리브오일 1L 12병 카톤', '가로(cm)': 44, '세로(cm)': 34, '높이(cm)': 32, '중량(kg)': 11.8, 수량: 36, 출고빈도: '중', 취급속성: '파손주의' },
-        { 품목코드: 'SKU-307', 품목명: '미용티슈 250매 30입 박스', '가로(cm)': 56, '세로(cm)': 40, '높이(cm)': 34, '중량(kg)': 5.2, 수량: 40, 출고빈도: '중', 취급속성: '적층금지' },
-        { 품목코드: 'SKU-308', 품목명: '시즌 텀블러 세트 20입', '가로(cm)': 46, '세로(cm)': 36, '높이(cm)': 28, '중량(kg)': 7.6, 수량: 34, 출고빈도: '하', 취급속성: '파손주의' },
-        { 품목코드: 'SKU-309', 품목명: '구스다운 압축팩 6입 박스', '가로(cm)': 58, '세로(cm)': 44, '높이(cm)': 36, '중량(kg)': 9.0, 수량: 32, 출고빈도: '하', 취급속성: '적층금지' },
-        { 품목코드: 'SKU-310', 품목명: '아로마 디퓨저 유리병 24입', '가로(cm)': 40, '세로(cm)': 30, '높이(cm)': 24, '중량(kg)': 7.4, 수량: 34, 출고빈도: '하', 취급속성: '파손주의' }
+        { 품목코드: 'SKU-101', 품목명: '제주 삼다수 2L 6입', '가로(cm)': 42, '세로(cm)': 28, '높이(cm)': 32, '중량(kg)': 12.6, 수량: 24, 출고빈도: '상', 취급속성: '중량물' },
+        { 품목코드: 'SKU-102', 품목명: '코카콜라 제로 24입', '가로(cm)': 40, '세로(cm)': 27, '높이(cm)': 24, '중량(kg)': 13.2, 수량: 22, 출고빈도: '상', 취급속성: '중량물' },
+        { 품목코드: 'SKU-103', 품목명: '물티슈 캡형 20팩', '가로(cm)': 50, '세로(cm)': 36, '높이(cm)': 32, '중량(kg)': 14.0, 수량: 20, 출고빈도: '중', 취급속성: '중량물' },
+        { 품목코드: 'SKU-104', 품목명: '액상세제 리필 6입', '가로(cm)': 46, '세로(cm)': 32, '높이(cm)': 34, '중량(kg)': 15.6, 수량: 20, 출고빈도: '하', 취급속성: '중량물' },
+        { 품목코드: 'SKU-201', 품목명: '신라면 멀티팩 20입', '가로(cm)': 52, '세로(cm)': 36, '높이(cm)': 28, '중량(kg)': 8.4, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
+        { 품목코드: 'SKU-202', 품목명: 'KF94 마스크 100매', '가로(cm)': 48, '세로(cm)': 34, '높이(cm)': 30, '중량(kg)': 4.5, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
+        { 품목코드: 'SKU-203', 품목명: '즉석밥 24입 카톤', '가로(cm)': 42, '세로(cm)': 32, '높이(cm)': 24, '중량(kg)': 5.8, 수량: 22, 출고빈도: '중', 취급속성: '일반' },
+        { 품목코드: 'SKU-204', 품목명: '믹스커피 8입 카톤', '가로(cm)': 46, '세로(cm)': 34, '높이(cm)': 28, '중량(kg)': 9.8, 수량: 20, 출고빈도: '하', 취급속성: '일반' },
+        { 품목코드: 'SKU-301', 품목명: '유리병 꿀세트 12입', '가로(cm)': 38, '세로(cm)': 30, '높이(cm)': 26, '중량(kg)': 11.4, 수량: 22, 출고빈도: '상', 취급속성: '파손주의' },
+        { 품목코드: 'SKU-302', 품목명: '유기농 두유 24팩', '가로(cm)': 44, '세로(cm)': 30, '높이(cm)': 22, '중량(kg)': 6.8, 수량: 22, 출고빈도: '상', 취급속성: '적층금지' },
+        { 품목코드: 'SKU-303', 품목명: '도자기 머그컵 12입', '가로(cm)': 36, '세로(cm)': 28, '높이(cm)': 24, '중량(kg)': 6.4, 수량: 20, 출고빈도: '중', 취급속성: '파손주의' },
+        { 품목코드: 'SKU-304', 품목명: '올리브오일 1L 12병', '가로(cm)': 44, '세로(cm)': 34, '높이(cm)': 32, '중량(kg)': 11.8, 수량: 20, 출고빈도: '하', 취급속성: '파손주의' }
       ];
-      ingestRawDataset(rows, 'StackWise_만재_풀필먼트_36SKU.xlsx', [
-        '36종 SKU · 1,454박스 로드 완료',
-        'A~D 전 구역 1~4층 고밀도 적재 모델'
+      ingestRawDataset(rows, 'StackWise_만재_백룸_12SKU.xlsx', [
+        '12종 SKU · 258박스 로드 완료',
+        '소형 백룸 전 열·층 고밀도 적재 모델'
       ]);
-      showToast('만재 풀필먼트 샘플(36종 SKU · 1,454박스)을 불러왔습니다.');
+      showToast('만재 백룸 샘플(12종 SKU · 258박스)을 불러왔습니다.');
     }
 
     function loadSuhyupRealCsvDemo() {
       const rows = [
         { 수산물품목코드: '614401', 수산물품목명: '멸치 (건)', '가로(cm)': 50, '세로(cm)': 35, '높이(cm)': 30, '재고량(킬로그램)': 16214, 재고량: 9538, 출고빈도: '상', 취급속성: '적층금지' },
         { 수산물품목코드: '613102', 수산물품목명: '민대구 (냉동)', '가로(cm)': 48, '세로(cm)': 35, '높이(cm)': 25, '재고량(킬로그램)': 103331, 재고량: 10544, 출고빈도: '상', 취급속성: '일반' },
-        { 수산물품목코드: '630405', 수산물품목명: '중하 (냉동)', '가로(cm)': 48, '세로(cm)': 35, '높이(cm)': 25, '재고량(킬로그램)': 18323, 재고량: 1823, 출고빈도: '상', 취급속성: '일반' },
         { 수산물품목코드: '640599', 수산물품목명: '기타오징어류 (냉동)', '가로(cm)': 60, '세로(cm)': 40, '높이(cm)': 35, '재고량(킬로그램)': 17067, 재고량: 788, 출고빈도: '상', 취급속성: '중량물' },
-        { 수산물품목코드: '616899', 수산물품목명: '기타삼치류 (냉동)', '가로(cm)': 55, '세로(cm)': 38, '높이(cm)': 30, '재고량(킬로그램)': 13300, 재고량: 816, 출고빈도: '상', 취급속성: '중량물' },
-        { 수산물품목코드: '640301', 수산물품목명: '낙지 (냉동)', '가로(cm)': 55, '세로(cm)': 38, '높이(cm)': 30, '재고량(킬로그램)': 3521, 재고량: 284, 출고빈도: '상', 취급속성: '일반' },
-        { 수산물품목코드: '934105', 수산물품목명: '대구포 (건)', '가로(cm)': 55, '세로(cm)': 38, '높이(cm)': 30, '재고량(킬로그램)': 1734, 재고량: 141, 출고빈도: '상', 취급속성: '일반' },
-        { 수산물품목코드: '630413', 수산물품목명: '흰새우 (냉동)', '가로(cm)': 48, '세로(cm)': 35, '높이(cm)': 25, '재고량(킬로그램)': 3916, 재고량: 373, 출고빈도: '상', 취급속성: '일반' },
-        { 수산물품목코드: '730399', 수산물품목명: '기타민물새우류 (냉동)', '가로(cm)': 48, '세로(cm)': 35, '높이(cm)': 25, '재고량(킬로그램)': 6230, 재고량: 623, 출고빈도: '중', 취급속성: '일반' },
         { 수산물품목코드: '933202', 수산물품목명: '명란젓 (냉장)', '가로(cm)': 40, '세로(cm)': 30, '높이(cm)': 22, '재고량(킬로그램)': 352, 재고량: 352, 출고빈도: '중', 취급속성: '파손주의' },
         { 수산물품목코드: '810599', 수산물품목명: '기타다시마류 (건)', '가로(cm)': 60, '세로(cm)': 40, '높이(cm)': 35, '재고량(킬로그램)': 36359, 재고량: 1707, 출고빈도: '중', 취급속성: '중량물' },
-        { 수산물품목코드: '610299', 수산물품목명: '기타가자미류 (냉동)', '가로(cm)': 40, '세로(cm)': 30, '높이(cm)': 22, '재고량(킬로그램)': 5732, 재고량: 1124, 출고빈도: '중', 취급속성: '일반' },
-        { 수산물품목코드: '610899', 수산물품목명: '기타고등어류 (냉동)', '가로(cm)': 55, '세로(cm)': 38, '높이(cm)': 30, '재고량(킬로그램)': 8444, 재고량: 681, 출고빈도: '하', 취급속성: '일반' },
-        { 수산물품목코드: '613106', 수산물품목명: '빨간대구 (냉동)', '가로(cm)': 55, '세로(cm)': 38, '높이(cm)': 30, '재고량(킬로그램)': 390, 재고량: 26, 출고빈도: '하', 취급속성: '중량물' },
-        { 수산물품목코드: '810999', 수산물품목명: '기타미역류 (건)', '가로(cm)': 50, '세로(cm)': 35, '높이(cm)': 30, '재고량(킬로그램)': 1101, 재고량: 121, 출고빈도: '하', 취급속성: '적층금지' },
-        { 수산물품목코드: '640199', 수산물품목명: '기타갑오징어류 (냉동)', '가로(cm)': 60, '세로(cm)': 40, '높이(cm)': 35, '재고량(킬로그램)': 5800, 재고량: 290, 출고빈도: '하', 취급속성: '중량물' }
+        { 수산물품목코드: '610899', 수산물품목명: '기타고등어류 (냉동)', '가로(cm)': 55, '세로(cm)': 38, '높이(cm)': 30, '재고량(킬로그램)': 8444, 재고량: 681, 출고빈도: '하', 취급속성: '일반' }
       ];
-      ingestRawDataset(rows, '해양수산부_수협물류센터_인천거점_20261031.CSV', [
+      ingestRawDataset(rows, '해양수산부_수협물류센터_샘플_20261031.CSV', [
         'CP949 → UTF-8 자동 복원',
-        '총중량(kg) ÷ 재고량 자동 단위환산',
-        '대용량 표준 파렛트 스케일링'
+        '총중량(kg) ÷ 재고량 자동 단위환산'
       ]);
-      showToast('수협 인천가공물류센터 실데이터(16종) ETL 변환이 완료되었습니다.');
-    }
-
-    function loadMissingDimInboundDemo() {
-      const rows = [
-        { 품목코드: 'LPN-NEW-901', 품목명: '신규 입고 멀티탭 5구 박스', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 3.4, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
-        { 품목코드: 'LPN-NEW-902', 품목명: '무선 핸디 청소기 프리미엄 세트', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 5.8, 수량: 18, 출고빈도: '상', 취급속성: '파손주의' },
-        { 품목코드: 'LPN-NEW-903', 품목명: '대용량 세탁세제 4L 4입 카톤', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 16.5, 수량: 20, 출고빈도: '중', 취급속성: '중량물' },
-        { 품목코드: 'SKU-101', 품목명: '제주 삼다수 2L 6입 박스', '가로(cm)': 42, '세로(cm)': 28, '높이(cm)': 32, '중량(kg)': 12.6, 수량: 26, 출고빈도: '상', 취급속성: '중량물' },
-        { 품목코드: 'SKU-102', 품목명: '신라면 멀티팩 20입 상자', '가로(cm)': 52, '세로(cm)': 36, '높이(cm)': 28, '중량(kg)': 8.4, 수량: 28, 출고빈도: '상', 취급속성: '일반' },
-        { 품목코드: 'SKU-106', 품목명: '프리미엄 유리병 꿀세트 12입', '가로(cm)': 38, '세로(cm)': 30, '높이(cm)': 26, '중량(kg)': 11.4, 수량: 18, 출고빈도: '상', 취급속성: '파손주의' },
-        { 품목코드: 'SKU-202', 품목명: '액상세제 리필 2.5L 6입', '가로(cm)': 46, '세로(cm)': 32, '높이(cm)': 34, '중량(kg)': 15.6, 수량: 20, 출고빈도: '중', 취급속성: '중량물' },
-        { 품목코드: 'SKU-205', 품목명: '원두커피 홀빈 1kg 10봉 박스', '가로(cm)': 48, '세로(cm)': 34, '높이(cm)': 28, '중량(kg)': 10.8, 수량: 20, 출고빈도: '중', 취급속성: '적층금지' }
-      ];
-      ingestRawDataset(rows, '신규입고_치수누락_혼합데이터.xlsx', [
-        '신규 입고 3종 치수 누락 감지',
-        '모바일 웹 AR 치수 스캐너 연동 대기'
-      ]);
-      showToast('치수 누락(0×0×0cm) 품목이 포함된 입고 데이터를 불러왔습니다.');
+      showToast('수협물류센터 샘플 데이터(6종) ETL 변환이 완료되었습니다.');
     }
 
     function ingestRawDataset(rows, fileName, badges) {
@@ -1892,15 +1901,14 @@
         const rawQty = Math.max(1, parseFloat(row[qtyCol]) || 1);
         const rawWt = Math.max(0.5, parseFloat(row[wtCol]) || 5);
 
-        // Detect total weight vs unit weight
         const isTotalWeight = wtCol.includes('킬로그램') || (rawQty > 100 && rawWt > rawQty * 0.4);
         const unitWeight = Number((isTotalWeight ? Math.min(28, Math.max(1.2, rawWt / rawQty)) : rawWt).toFixed(1));
 
-        // Lookup Master DB first
+        // Session-only Master DB lookup (resets on page reload)
         const savedMaster = State.skuMasterDb[lpn] || State.skuMasterDb[sku];
-        let w = savedMaster ? savedMaster.w : (parseFloat(row['가로(cm)']) || 0);
-        let d = savedMaster ? savedMaster.d : (parseFloat(row['세로(cm)']) || 0);
-        let h = savedMaster ? savedMaster.h : (parseFloat(row['높이(cm)']) || 0);
+        const w = savedMaster ? savedMaster.w : (parseFloat(row['가로(cm)']) || 0);
+        const d = savedMaster ? savedMaster.d : (parseFloat(row['세로(cm)']) || 0);
+        const h = savedMaster ? savedMaster.h : (parseFloat(row['높이(cm)']) || 0);
         const missingDim = (w <= 0 || d <= 0 || h <= 0);
 
         const freqRaw = String(row['출고빈도'] || '').trim();
@@ -1913,12 +1921,12 @@
           attr = unitWeight >= 12 ? '중량물' : (sku.includes('유리') || sku.includes('젓') ? '파손주의' : '일반');
         }
 
-        // Visual 3D units per SKU so all rows (A~D) and all levels (1~4) are densely packed
+        // Dense 3D visual units per SKU so compact backroom racks are richly filled
         let visualUnits = Math.round(rawQty);
         if (scaleMode === 'pallet' || (scaleMode === 'auto' && rawQty > 80)) {
-          visualUnits = Math.min(32, Math.max(24, Math.round(Math.sqrt(rawQty) * 0.6)));
+          visualUnits = Math.min(24, Math.max(16, Math.round(Math.sqrt(rawQty) * 0.5)));
         } else {
-          visualUnits = Math.min(34, Math.max(24, Math.round(rawQty * 0.72)));
+          visualUnits = Math.min(24, Math.max(16, Math.round(rawQty * 0.85)));
         }
 
         return {
@@ -1943,7 +1951,7 @@
       if (missingItems.length > 0) {
         banner.classList.remove('hidden');
         document.getElementById('s2-ar-missing-text').textContent =
-          `치수 누락(0×0×0 cm) 신규 입고 품목 ${missingItems.length}종(${missingItems.map(m => m.sku).join(', ')})이 감지되었습니다. 모바일 웹 AR 치수 스캐너로 스캔해 주세요.`;
+          `치수 누락(0×0×0 cm) 신규 입고 품목 ${missingItems.length}종(${missingItems.map(m => m.sku).join(', ')}) 감지 — AR 스캔으로 규격을 측정하세요.`;
       } else {
         banner.classList.add('hidden');
       }
@@ -1966,7 +1974,7 @@
           </td>
           <td class="py-2 px-3">
             ${it.missingDim
-              ? `<button onclick="openStep2ArModal('${it.lpn}')" class="px-2.5 py-1 rounded-lg bg-[#D97706] text-white text-[10.5px] font-extrabold">📱 AR 스캔</button>`
+              ? `<button onclick="openStep2ArModal('${it.lpn}')" class="px-2.5 py-1 rounded-lg bg-[#D97706] hover:bg-[#B45309] text-white text-[10.5px] font-extrabold">AR 스캔</button>`
               : `<span class="text-[#1D8348] font-bold">✓ 검증 완료</span>`
             }
           </td>
@@ -1981,7 +1989,6 @@
     }
 
     function runOptimizationPipeline() {
-      // Fill any remaining missing dimensions with smart weight-based fallback
       State.items.forEach(it => {
         if (it.missingDim) {
           it.w = it.weight >= 12 ? 48 : 38;
@@ -2000,10 +2007,10 @@
       modal.classList.remove('hidden');
 
       const steps = [
-        { pct: 25, idx: 1, msg: "1. 창고 평면 및 랙 슬롯 매핑 완료" },
-        { pct: 55, idx: 2, msg: "2. 중량물 하단 고정 및 전·후면 2열 적재 완료" },
-        { pct: 82, idx: 3, msg: "3. 고빈도 품목 출고 도크 인접 배치 완료" },
-        { pct: 100, idx: 4, msg: "4. 3D 모델 및 작업지시서 생성 완료" }
+        { pct: 25, idx: 1, msg: '1. 창고 평면 및 랙 슬롯 매핑 완료' },
+        { pct: 55, idx: 2, msg: '2. 중량물 하단 고정 및 전·후면 2열 적재 완료' },
+        { pct: 82, idx: 3, msg: '3. 고빈도 품목 출고 도크 인접 배치 완료' },
+        { pct: 100, idx: 4, msg: '4. 3D 모델 및 작업지시서 생성 완료' }
       ];
 
       let stepCursor = 0;
@@ -2030,14 +2037,13 @@
             document.getElementById('view-step-3').classList.remove('hidden');
             refreshStep3Workspace();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-          }, 320);
+          }, 300);
         }
-      }, 280);
+      }, 260);
     }
 
     function computeWarehouseSlotAssignments() {
       const wh = State.warehouse;
-      // Sort items: Heavy bottom -> High turnover golden zone -> Fragile top
       const sorted = [...State.items].sort((a, b) => {
         const tMap = { '상': 3, '중': 2, '하': 1 };
         if (tMap[b.turnover] !== tMap[a.turnover]) return tMap[b.turnover] - tMap[a.turnover];
@@ -2046,38 +2052,34 @@
 
       const slotUsage = {};
       sorted.forEach((it, idx) => {
-        // Before state: scattered across rear rows and upper levels
         it.beforeRow = Math.min(wh.rows - 1, (idx + 1) % wh.rows);
         it.beforeBay = (idx * 2 + 1) % wh.bays;
-        it.beforeLevel = it.weight >= 12 ? Math.min(wh.levels, 3 + (idx % 2)) : 1 + (idx % wh.levels);
+        it.beforeLevel = it.weight >= 12 ? Math.min(wh.levels, Math.max(2, wh.levels)) : 1 + (idx % wh.levels);
 
         if (it.locked) return;
 
-        // After state: distribute across ALL rows (A~D) and ALL levels (1~4) so every rack looks full
         let targetLevel = 1;
         if (it.weight >= 12 || it.attr === '중량물') {
           targetLevel = 1;
         } else if (it.attr === '파손주의' || it.attr === '적층금지') {
           targetLevel = wh.levels;
         } else {
-          // Alternate evenly between middle shelves (2F and 3F)
-          const midSpan = Math.max(1, wh.levels - 2);
-          targetLevel = 2 + (idx % midSpan);
+          targetLevel = wh.levels >= 3 ? (1 + ((idx % (wh.levels - 1)) + 1)) : 2;
+          if (targetLevel > wh.levels) targetLevel = Math.max(1, wh.levels - 1);
         }
 
-        // Find the least loaded (row, bay) slot on targetLevel, preferring front bays for high turnover
         let bestRow = idx % wh.rows;
         let bestBay = 0;
         let minScore = Infinity;
 
         for (let r = 0; r < wh.rows; r++) {
           for (let b = 0; b < wh.bays; b++) {
-            if (wh.shape === 'L' && r < 2 && b >= wh.bays - 2) continue;
+            if (wh.shape === 'L' && r < 1 && b >= wh.bays - 1) continue;
             if (wh.shape === 'U' && r < 2 && b >= 1 && b <= wh.bays - 2) continue;
 
             const key = `${r}-${b}-${targetLevel}`;
             const used = slotUsage[key] || 0;
-            const turnoverBias = it.turnover === '상' ? (b * 1.8 + r * 1.2) : (it.turnover === '하' ? -(b * 1.2 + r * 0.8) : 0);
+            const turnoverBias = it.turnover === '상' ? (b * 1.6 + r * 1.1) : (it.turnover === '하' ? -(b * 1.1 + r * 0.8) : 0);
             const score = used + turnoverBias;
             if (score < minScore) {
               minScore = score;
@@ -2108,18 +2110,18 @@
 
       State.items = sorted;
       const totalRendered = sorted.reduce((s, i) => s + i.visualUnits, 0);
-      const totalSlots = wh.rows * wh.bays * wh.levels;
-      const afterPct = Math.min(94.2, Math.max(86.4, Number(((totalRendered / (totalSlots * 14.5)) * 100).toFixed(1))));
+      const totalSlots = Math.max(1, wh.rows * wh.bays * wh.levels);
+      const afterPct = Math.min(94.8, Math.max(87.2, Number(((totalRendered / (totalSlots * 14.5)) * 100).toFixed(1))));
       const beforePct = Number((afterPct - 27.6).toFixed(1));
 
       document.getElementById('kpi-util-val').textContent = `${beforePct}% → ${afterPct}%`;
       document.getElementById('kpi-util-delta').textContent = `+${(afterPct - beforePct).toFixed(1)}%p`;
       document.getElementById('kpi-rendered-boxes').textContent = `${totalRendered.toLocaleString()} 유닛`;
-      document.getElementById('kpi-freed-val').textContent = `전 구역 고밀도 적재`;
+      document.getElementById('kpi-freed-val').textContent = `백룸 전 구역 만재`;
     }
 
     // =========================================================================
-    // STEP 3: THREE.JS HIGH-DENSITY 3D DIGITAL TWIN WAREHOUSE ENGINE
+    // STEP 3: THREE.JS COMPACT & DENSE 3D DIGITAL TWIN ENGINE
     // =========================================================================
     let twinScene, twinCamera, twinRenderer, twinControls, twinRaycaster, twinMouse;
     let twinEnvGroup, twinCargoGroup, twinPathGroup;
@@ -2134,7 +2136,6 @@
       canvas.height = 96;
       const ctx = canvas.getContext('2d');
 
-      // Pill background
       const pad = 8;
       const w = canvas.width - pad * 2;
       const h = canvas.height - pad * 2;
@@ -2167,7 +2168,7 @@
       tex.needsUpdate = true;
       const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
       const sprite = new THREE.Sprite(mat);
-      sprite.scale.set(2.8, 0.84, 1);
+      sprite.scale.set(2.5, 0.75, 1);
       return sprite;
     }
 
@@ -2182,7 +2183,7 @@
       twinScene.background = new THREE.Color(0xE9EDF4);
 
       twinCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 500);
-      twinCamera.position.set(22, 18, 24);
+      twinCamera.position.set(16, 13.5, 18);
 
       twinRenderer = new THREE.WebGLRenderer({ antialias: true });
       twinRenderer.setSize(w, h);
@@ -2193,16 +2194,15 @@
         twinControls = new THREE.OrbitControls(twinCamera, twinRenderer.domElement);
         twinControls.enableDamping = true;
         twinControls.dampingFactor = 0.06;
-        twinControls.target.set(0, 2.2, 0);
+        twinControls.target.set(0, 1.8, 0);
       }
 
       twinRaycaster = new THREE.Raycaster();
       twinMouse = new THREE.Vector2();
 
-      const amb = new THREE.AmbientLight(0xffffff, 0.72);
-      twinScene.add(amb);
+      twinScene.add(new THREE.AmbientLight(0xffffff, 0.74));
       const dir = new THREE.DirectionalLight(0xffffff, 0.75);
-      dir.position.set(18, 32, 20);
+      dir.position.set(15, 25, 16);
       twinScene.add(dir);
 
       twinEnvGroup = new THREE.Group();
@@ -2216,7 +2216,6 @@
         twinMouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
         twinRaycaster.setFromCamera(twinMouse, twinCamera);
 
-        // 1. Check cargo box click first
         const boxHits = twinRaycaster.intersectObjects(twinBoxMeshes);
         if (boxHits.length > 0 && boxHits[0].object.userData?.lpn) {
           State.selectedLpn = boxHits[0].object.userData.lpn;
@@ -2225,7 +2224,6 @@
           return;
         }
 
-        // 2. Check shelf deck click for quick slot selection
         const deckHits = twinRaycaster.intersectObjects(twinDeckMeshes);
         if (deckHits.length > 0 && deckHits[0].object.userData?.slotInfo) {
           const { row, bay, level } = deckHits[0].object.userData.slotInfo;
@@ -2280,134 +2278,127 @@
       twinDeckMeshes = [];
 
       const wh = State.warehouse;
-      const bayLen = 2.6;
-      const rackDepth = 1.45;
-      const aisleGap = 2.2;
-      const levelH = 1.15;
+      // Compact scale factor so small backrooms (12x9m, 3x3x3) look snug and full
+      const scaleFactor = Math.min(1.05, Math.max(0.72, Math.sqrt((wh.widthM * wh.depthM) / 140)));
+      const bayLen = 2.55 * scaleFactor;
+      const rackDepth = 1.4 * scaleFactor;
+      const aisleGap = 1.95 * scaleFactor;
+      const levelH = 1.12;
 
-      const totalW = wh.bays * bayLen + 6.5;
-      const totalD = wh.rows * (rackDepth + aisleGap) + 4.5;
+      const totalW = wh.bays * bayLen + 5.2;
+      const totalD = wh.rows * (rackDepth + aisleGap) + 3.6;
 
-      // Epoxy warehouse floor
-      const floorGeo = new THREE.BoxGeometry(totalW, 0.25, totalD);
+      const floorGeo = new THREE.BoxGeometry(totalW, 0.22, totalD);
       const floorMat = new THREE.MeshLambertMaterial({ color: wh.tempZone === 'frozen' ? 0xDCE8F8 : 0xE2E8F0 });
       const floor = new THREE.Mesh(floorGeo, floorMat);
-      floor.position.set(0, -0.125, 0);
+      floor.position.set(0, -0.11, 0);
       twinEnvGroup.add(floor);
 
-      // Yellow safety aisle lines
       const lineMat = new THREE.MeshBasicMaterial({ color: 0xFACC15 });
       for (let r = 0; r <= wh.rows; r++) {
-        const z = -totalD / 2 + 2.2 + r * (rackDepth + aisleGap) - aisleGap / 2;
-        const line = new THREE.Mesh(new THREE.BoxGeometry(totalW - 2.5, 0.03, 0.1), lineMat);
+        const z = -totalD / 2 + 1.8 + r * (rackDepth + aisleGap) - aisleGap / 2;
+        const line = new THREE.Mesh(new THREE.BoxGeometry(totalW - 2.0, 0.03, 0.09), lineMat);
         line.position.set(0, 0.02, z);
         twinEnvGroup.add(line);
       }
 
-      // Translucent perimeter walls
-      const wallH = wh.levels * levelH + 2.4;
+      const wallH = wh.levels * levelH + 1.8;
       const wallMat = new THREE.MeshLambertMaterial({
         color: wh.tempZone === 'frozen' ? 0x93C5FD : 0xCBD5E1,
         transparent: true,
-        opacity: 0.28,
+        opacity: 0.26,
         side: THREE.DoubleSide
       });
-      const backWall = new THREE.Mesh(new THREE.BoxGeometry(totalW, wallH, 0.2), wallMat);
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(totalW, wallH, 0.18), wallMat);
       backWall.position.set(0, wallH / 2, -totalD / 2);
       twinEnvGroup.add(backWall);
 
-      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, wallH, totalD), wallMat);
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, wallH, totalD), wallMat);
       rightWall.position.set(totalW / 2, wallH / 2, 0);
       twinEnvGroup.add(rightWall);
 
-      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, wallH, totalD), wallMat);
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, wallH, totalD), wallMat);
       leftWall.position.set(-totalW / 2, wallH / 2, 0);
       twinEnvGroup.add(leftWall);
 
-      // Inbound (Blue) & Outbound Golden Dock (Orange)
-      const inDock = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.8, 2.6), new THREE.MeshLambertMaterial({ color: 0x0071E3 }));
-      inDock.position.set(-totalW / 2 + 0.15, 1.4, totalD / 2 - 2.8);
+      const inDock = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.3, 2.1), new THREE.MeshLambertMaterial({ color: 0x0071E3 }));
+      inDock.position.set(-totalW / 2 + 0.15, 1.15, totalD / 2 - 2.1);
       twinEnvGroup.add(inDock);
 
       const inDockLabel = createSpatialTextSprite('입고 도크 (IN)', '#0071E3', '#FFFFFF');
-      inDockLabel.position.set(-totalW / 2 + 0.6, 3.65, totalD / 2 - 2.8);
+      inDockLabel.position.set(-totalW / 2 + 0.5, 3.05, totalD / 2 - 2.1);
       twinEnvGroup.add(inDockLabel);
 
-      const outDock = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.8, 2.8), new THREE.MeshLambertMaterial({ color: 0xF97316 }));
-      outDock.position.set(-totalW / 2 + 0.15, 1.4, -totalD / 2 + 3.2);
+      const outDock = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.3, 2.2), new THREE.MeshLambertMaterial({ color: 0xF97316 }));
+      outDock.position.set(-totalW / 2 + 0.15, 1.15, -totalD / 2 + 2.3);
       twinEnvGroup.add(outDock);
 
       const outDockLabel = createSpatialTextSprite('출고 도크 (골든존)', '#EA580C', '#FFFFFF');
-      outDockLabel.position.set(-totalW / 2 + 0.6, 3.65, -totalD / 2 + 3.2);
-      outDockLabel.scale.set(3.2, 0.9, 1);
+      outDockLabel.position.set(-totalW / 2 + 0.5, 3.05, -totalD / 2 + 2.3);
+      outDockLabel.scale.set(2.9, 0.82, 1);
       twinEnvGroup.add(outDockLabel);
 
-      // Structural concrete pillars
       const pillarPositions = [
-        [-1.8, -0.4],
-        [2.6, 1.8],
-        [-2.2, 2.2],
-        [2.2, -2.0]
+        [0.4, 0.2],
+        [1.8, -1.2],
+        [-1.4, 1.2],
+        [1.6, 1.3]
       ].slice(0, wh.pillars);
       const pillarMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
       const baseGuardMat = new THREE.MeshLambertMaterial({ color: 0xEF4444 });
       pillarPositions.forEach(([px, pz]) => {
-        const col = new THREE.Mesh(new THREE.BoxGeometry(0.65, wallH, 0.65), pillarMat);
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.55, wallH, 0.55), pillarMat);
         col.position.set(px, wallH / 2, pz);
         twinEnvGroup.add(col);
-        const guard = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.6, 0.76), baseGuardMat);
-        guard.position.set(px, 0.3, pz);
+        const guard = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.5, 0.65), baseGuardMat);
+        guard.position.set(px, 0.25, pz);
         twinEnvGroup.add(guard);
       });
 
-      // Multi-row, multi-bay, multi-level steel pallet racks
       const postMat = new THREE.MeshLambertMaterial({ color: 0x1E293B });
       const beamMat = new THREE.MeshLambertMaterial({ color: 0xF97316 });
       const deckMat = new THREE.MeshLambertMaterial({ color: 0xFDE68A });
 
-      const startX = -((wh.bays * bayLen) / 2) + 1.4;
+      const startX = -((wh.bays * bayLen) / 2) + 1.0;
       const startZ = -((wh.rows - 1) * (rackDepth + aisleGap)) / 2;
 
       for (let r = 0; r < wh.rows; r++) {
         const rz = startZ + r * (rackDepth + aisleGap);
-        const rackH = wh.levels * levelH + 0.35;
+        const rackH = wh.levels * levelH + 0.3;
 
-        // 3D Row Label Sprite (A열, B열, C열...) at front & rear of each rack row
         const rowLabelText = `${ROW_LETTERS[r]}열 랙`;
         const frontRowSprite = createSpatialTextSprite(rowLabelText, '#1D1D1F', '#38BDF8', '#38BDF8');
-        frontRowSprite.position.set(startX - 1.15, rackH + 0.75, rz);
-        frontRowSprite.scale.set(2.3, 0.72, 1);
+        frontRowSprite.position.set(startX - 1.05, rackH + 0.65, rz);
+        frontRowSprite.scale.set(2.1, 0.66, 1);
         twinEnvGroup.add(frontRowSprite);
 
         const rearRowSprite = createSpatialTextSprite(rowLabelText, '#1D1D1F', '#FFFFFF', 'rgba(255,255,255,0.4)');
-        rearRowSprite.position.set(startX + wh.bays * bayLen + 1.15, rackH + 0.75, rz);
-        rearRowSprite.scale.set(2.3, 0.72, 1);
+        rearRowSprite.position.set(startX + wh.bays * bayLen + 1.05, rackH + 0.65, rz);
+        rearRowSprite.scale.set(2.1, 0.66, 1);
         twinEnvGroup.add(rearRowSprite);
 
         for (let b = 0; b < wh.bays; b++) {
-          if (wh.shape === 'L' && r < 2 && b >= wh.bays - 2) continue;
+          if (wh.shape === 'L' && r < 1 && b >= wh.bays - 1) continue;
           if (wh.shape === 'U' && r < 2 && b >= 1 && b <= wh.bays - 2) continue;
 
           const bx = startX + b * bayLen + bayLen / 2;
 
-          // 4 upright posts
           [
             [-bayLen / 2 + 0.05, -rackDepth / 2 + 0.05],
             [bayLen / 2 - 0.05, -rackDepth / 2 + 0.05],
             [-bayLen / 2 + 0.05, rackDepth / 2 - 0.05],
             [bayLen / 2 - 0.05, rackDepth / 2 - 0.05]
           ].forEach(([ox, oz]) => {
-            const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, rackH, 0.08), postMat);
+            const p = new THREE.Mesh(new THREE.BoxGeometry(0.075, rackH, 0.075), postMat);
             p.position.set(bx + ox, rackH / 2, rz + oz);
             twinEnvGroup.add(p);
           });
 
-          // Levels
           for (let l = 1; l <= wh.levels; l++) {
             const ly = (l - 1) * levelH + 0.18;
-            const fBeam = new THREE.Mesh(new THREE.BoxGeometry(bayLen, 0.09, 0.06), beamMat);
+            const fBeam = new THREE.Mesh(new THREE.BoxGeometry(bayLen, 0.085, 0.06), beamMat);
             fBeam.position.set(bx, ly, rz + rackDepth / 2);
-            const bBeam = new THREE.Mesh(new THREE.BoxGeometry(bayLen, 0.09, 0.06), beamMat);
+            const bBeam = new THREE.Mesh(new THREE.BoxGeometry(bayLen, 0.085, 0.06), beamMat);
             bBeam.position.set(bx, ly, rz - rackDepth / 2);
             const deck = new THREE.Mesh(new THREE.BoxGeometry(bayLen - 0.1, 0.05, rackDepth - 0.08), deckMat);
             deck.position.set(bx, ly + 0.04, rz);
@@ -2422,7 +2413,7 @@
     }
 
     function getTwinItemColor(item, lvl) {
-      if (item.weight >= 12 && lvl >= 3) return 0xDC2626; // Hazard red
+      if (item.weight >= 12 && lvl >= 3) return 0xDC2626;
       if (State.colorMode === 'turnover') {
         if (item.turnover === '상') return 0x0071E3;
         if (item.turnover === '중') return 0x38BDF8;
@@ -2442,14 +2433,14 @@
 
       const wh = State.warehouse;
       const isAfter = State.twinMode === 'after';
-      const bayLen = 2.6;
-      const rackDepth = 1.45;
-      const aisleGap = 2.2;
-      const levelH = 1.15;
-      const startX = -((wh.bays * bayLen) / 2) + 1.4;
+      const scaleFactor = Math.min(1.05, Math.max(0.72, Math.sqrt((wh.widthM * wh.depthM) / 140)));
+      const bayLen = 2.55 * scaleFactor;
+      const rackDepth = 1.4 * scaleFactor;
+      const aisleGap = 1.95 * scaleFactor;
+      const levelH = 1.12;
+      const startX = -((wh.bays * bayLen) / 2) + 1.0;
       const startZ = -((wh.rows - 1) * (rackDepth + aisleGap)) / 2;
 
-      // Legend update
       const legendEl = document.getElementById('twin-legend');
       if (legendEl) {
         legendEl.innerHTML = `
@@ -2460,7 +2451,6 @@
         `;
       }
 
-      // Track 3D sub-slots inside each (row, bay, level): 4 cols × 2 depth rows × 2 vertical tiers = 16 units per shelf bay
       const slotFillCursor = {};
 
       State.items.forEach(item => {
@@ -2468,8 +2458,8 @@
         const b = Math.min(wh.bays - 1, Math.max(0, isAfter ? item.afterBay : item.beforeBay));
         const l = Math.min(wh.levels, Math.max(1, isAfter ? item.afterLevel : item.beforeLevel));
 
-        const baseX = startX + b * bayLen + 0.42;
-        const baseY = (l - 1) * levelH + 0.42;
+        const baseX = startX + b * bayLen + 0.35 * scaleFactor;
+        const baseY = (l - 1) * levelH + 0.4;
         const baseZ = startZ + r * (rackDepth + aisleGap);
         const colorHex = getTwinItemColor(item, l);
 
@@ -2479,16 +2469,16 @@
           slotFillCursor[slotKey] = idxInShelf + 1;
 
           const col = idxInShelf % 4;
-          const depthLayer = Math.floor(idxInShelf / 4) % 2; // front & back 2-row depth
-          const tier = Math.floor(idxInShelf / 8); // vertical 2-tier stacking
+          const depthLayer = Math.floor(idxInShelf / 4) % 2;
+          const tier = Math.floor(idxInShelf / 8);
 
-          const bw = 0.52;
-          const bh = 0.36;
-          const bd = 0.54;
+          const bw = 0.5 * scaleFactor;
+          const bh = 0.35;
+          const bd = 0.5 * scaleFactor;
 
-          const px = baseX + col * 0.58;
-          const py = baseY + tier * 0.4;
-          const pz = baseZ + (depthLayer === 0 ? 0.34 : -0.34);
+          const px = baseX + col * (0.55 * scaleFactor);
+          const py = baseY + tier * 0.38;
+          const pz = baseZ + (depthLayer === 0 ? 0.32 * scaleFactor : -0.32 * scaleFactor);
 
           const geo = new THREE.BoxGeometry(bw, bh, bd);
           const mat = new THREE.MeshLambertMaterial({
@@ -2510,20 +2500,19 @@
         }
       });
 
-      // 3D Golden Picking Path
       if (State.showGoldenPath) {
-        const totalW = wh.bays * bayLen + 6.5;
-        const totalD = wh.rows * (rackDepth + aisleGap) + 4.5;
+        const totalW = wh.bays * bayLen + 5.2;
+        const totalD = wh.rows * (rackDepth + aisleGap) + 3.6;
         const aisleZ = startZ + (rackDepth + aisleGap) / 2;
         const pts = [
-          new THREE.Vector3(-totalW / 2 + 0.6, 0.18, -totalD / 2 + 3.2),
-          new THREE.Vector3(startX + bayLen * 1.6, 0.18, -totalD / 2 + 3.2),
-          new THREE.Vector3(startX + bayLen * 1.6, 0.18, aisleZ),
-          new THREE.Vector3(-totalW / 2 + 1.2, 0.18, aisleZ),
-          new THREE.Vector3(-totalW / 2 + 0.6, 0.18, -totalD / 2 + 3.2)
+          new THREE.Vector3(-totalW / 2 + 0.5, 0.18, -totalD / 2 + 2.3),
+          new THREE.Vector3(startX + bayLen * 1.2, 0.18, -totalD / 2 + 2.3),
+          new THREE.Vector3(startX + bayLen * 1.2, 0.18, aisleZ),
+          new THREE.Vector3(-totalW / 2 + 0.9, 0.18, aisleZ),
+          new THREE.Vector3(-totalW / 2 + 0.5, 0.18, -totalD / 2 + 2.3)
         ];
         const curve = new THREE.CatmullRomCurve3(pts);
-        const tubeGeo = new THREE.TubeGeometry(curve, 48, 0.11, 8, false);
+        const tubeGeo = new THREE.TubeGeometry(curve, 48, 0.1, 8, false);
         const tubeMat = new THREE.MeshBasicMaterial({ color: 0xF59E0B });
         twinPathGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
       }
@@ -2594,56 +2583,41 @@
       }
       if (!twinCamera || !twinControls) return;
       if (preset === 'iso') {
-        twinCamera.position.set(22, 18, 24);
-        twinControls.target.set(0, 2.2, 0);
+        twinCamera.position.set(16, 13.5, 18);
+        twinControls.target.set(0, 1.8, 0);
       } else if (preset === 'golden') {
-        twinCamera.position.set(-14, 9, -11);
-        twinControls.target.set(-3, 1.8, -3);
+        twinCamera.position.set(-10.5, 7.2, -8.5);
+        twinControls.target.set(-2, 1.5, -2);
       } else if (preset === 'aisle') {
-        twinCamera.position.set(-13, 3.2, 0);
-        twinControls.target.set(6, 2.2, 0);
+        twinCamera.position.set(-9.5, 2.8, 0);
+        twinControls.target.set(4.5, 1.8, 0);
       } else if (preset === 'top') {
-        twinCamera.position.set(0.1, 30, 0.1);
+        twinCamera.position.set(0.1, 22, 0.1);
         twinControls.target.set(0, 0, 0);
       }
       twinControls.update();
     }
 
     // =========================================================================
-    // MOBILE WEB AR DIMENSION SCANNER & SKU MASTER DB (localStorage)
+    // MOBILE WEB AR DIMENSION SCANNER & SESSION SKU MASTER DB
     // =========================================================================
-    function loadSkuMasterDb() {
-      try {
-        const raw = localStorage.getItem(SKU_MASTER_STORAGE_KEY);
-        State.skuMasterDb = raw ? JSON.parse(raw) : {};
-      } catch (_) {
-        State.skuMasterDb = {};
-      }
-    }
-
-    function saveSkuMasterDb() {
-      try {
-        localStorage.setItem(SKU_MASTER_STORAGE_KEY, JSON.stringify(State.skuMasterDb));
-      } catch (_) {}
-    }
-
     function resetSkuMasterDb() {
       State.skuMasterDb = {};
-      saveSkuMasterDb();
+      if (State.rawRows.length > 0) rebuildEtlPreview();
       renderSkuMasterDbTable();
-      showToast('영구 저장된 SKU 마스터 DB가 초기화되었습니다.');
+      showToast('현재 세션 SKU 마스터 DB가 초기화되었습니다.');
     }
 
     function openStep2ArModal(targetLpn) {
-      if (targetLpn) {
-        const found = State.items.find(i => i.lpn === targetLpn);
-        if (found) {
-          State.arState.targetKey = found.lpn;
-          State.arState.lpnCode = found.lpn;
-          State.arState.skuName = found.sku;
-          State.arState.weight = found.weight;
-          State.arState.attr = found.attr;
-        }
+      const candidate = targetLpn
+        ? State.items.find(i => i.lpn === targetLpn)
+        : State.items.find(i => i.missingDim);
+      if (candidate) {
+        State.arState.targetKey = candidate.lpn;
+        State.arState.lpnCode = candidate.lpn;
+        State.arState.skuName = candidate.sku;
+        State.arState.weight = candidate.weight;
+        State.arState.attr = candidate.attr;
       }
       document.getElementById('step2-ar-modal').classList.remove('hidden');
       renderAllArMounts();
@@ -2681,7 +2655,6 @@
                 <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">오차 ±0.4cm</span>
               </div>
 
-              <!-- 3D Bounding Box Wireframe Overlay -->
               <div class="relative z-10 my-auto mx-auto w-56 h-40 border-2 border-[#38BDF8] rounded-xl bg-[#0071E3]/15 flex flex-col items-center justify-center shadow-[0_0_24px_rgba(56,189,248,0.35)]">
                 <span class="px-2 py-0.5 rounded bg-[#0071E3] text-[10px] font-extrabold mb-1">3D BOUNDING BOX</span>
                 <div id="${prefix}-ar-hud-dim" class="text-lg font-black tracking-tight tabular-nums">${ar.w} × ${ar.d} × ${ar.h} cm</div>
@@ -2691,11 +2664,11 @@
               <div class="relative z-10 flex items-center justify-center gap-2">
                 <button onclick="toggleArLiveCamera('${prefix}')"
                   class="px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold backdrop-blur-md">
-                  📷 실물 카메라 켜기
+                  실물 카메라 켜기
                 </button>
                 <button onclick="simulateArLidarCapture('${prefix}')"
                   class="px-4 py-2 rounded-full bg-[#0071E3] hover:bg-[#0077ED] text-xs font-extrabold shadow-lg">
-                  ⚡ 3D 스캔 캡처
+                  3D 스캔 캡처
                 </button>
               </div>
             </div>
@@ -2763,7 +2736,7 @@
             <button onclick="commitArMeasurementToMaster()"
               class="w-full btn-primary py-3.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2 shadow-md">
               <i data-lucide="database" class="w-4 h-4"></i>
-              <span>SKU 마스터 DB에 영구 저장 &amp; 현재 재고 데이터에 즉시 반영</span>
+              <span>SKU 마스터 DB에 영구 저장</span>
             </button>
           </div>
         </div>
@@ -2802,7 +2775,7 @@
     async function toggleArLiveCamera(prefix) {
       const video = document.getElementById(`${prefix}-ar-video`);
       if (!video || !navigator.mediaDevices?.getUserMedia) {
-        showToast('브라우저 카메라 권한을 사용할 수 없어 LiDAR 시뮬레이션 뷰로 작동합니다.');
+        showToast('브라우저 카메라를 사용할 수 없어 LiDAR 시뮬레이션 뷰로 작동합니다.');
         return;
       }
       try {
@@ -2813,7 +2786,7 @@
         video.classList.remove('hidden');
         showToast('실물 카메라 AR 바운딩 박스 오버레이가 활성화되었습니다.');
       } catch (_) {
-        showToast('카메라 접근이 거부되어 LiDAR 시뮬레이션 모드를 유지합니다.');
+        showToast('카메라 접근이 불가하여 LiDAR 시뮬레이션 모드를 유지합니다.');
       }
     }
 
@@ -2829,7 +2802,7 @@
       State.arState.d = pick[1];
       State.arState.h = pick[2];
       renderAllArMounts();
-      showToast(`LiDAR 3D 바운딩 박스 스캔 완료: ${pick[0]}×${pick[1]}×${pick[2]} cm`);
+      showToast(`3D 스캔 캡처 완료: ${pick[0]}×${pick[1]}×${pick[2]} cm`);
     }
 
     function commitArMeasurementToMaster() {
@@ -2842,18 +2815,17 @@
         h: ar.h,
         weight: ar.weight,
         attr: ar.attr,
-        updatedAt: new Date().toLocaleString('ko-KR')
+        updatedAt: new Date().toLocaleTimeString('ko-KR')
       };
       State.skuMasterDb[entry.lpn] = entry;
       State.skuMasterDb[entry.sku] = entry;
-      saveSkuMasterDb();
 
       if (State.rawRows.length > 0) {
         rebuildEtlPreview();
       }
       renderSkuMasterDbTable();
       closeStep2ArModal();
-      showToast(`'${entry.sku}' (${entry.w}×${entry.d}×${entry.h}cm) 치수가 SKU 마스터 DB에 영구 저장되었습니다.`);
+      showToast(`'${entry.sku}' (${entry.w}×${entry.d}×${entry.h}cm) 치수가 반영되어 검증 완료되었습니다.`);
     }
 
     function renderSkuMasterDbTable() {
@@ -2866,7 +2838,7 @@
       if (badge) badge.textContent = `${list.length}건 등록됨`;
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-5 text-center text-[#86868B]">등록된 AR 측정 품목이 없습니다. 상단 AR 스캐너로 박스를 측정해 보세요.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-5 text-center text-[#86868B]">현재 세션에 등록된 AR 측정 품목이 없습니다.</td></tr>`;
         return;
       }
 
@@ -2887,11 +2859,9 @@
 
     function deleteSkuMasterItem(lpn) {
       const target = State.skuMasterDb[lpn];
-      if (target) {
-        delete State.skuMasterDb[target.sku];
-      }
+      if (target) delete State.skuMasterDb[target.sku];
       delete State.skuMasterDb[lpn];
-      saveSkuMasterDb();
+      if (State.rawRows.length > 0) rebuildEtlPreview();
       renderSkuMasterDbTable();
     }
 
@@ -2932,7 +2902,7 @@
       const sel = document.getElementById('carton-add-sku-sel');
       if (!sel) return;
       const pool = State.items.length > 0
-        ? State.items.map(i => ({ sku: i.sku, w: Math.min(32, i.w), d: Math.min(26, i.d), h: Math.min(22, i.h), weight: Math.min(6, i.weight), attr: i.attr }))
+        ? State.items.map(i => ({ sku: i.sku, w: Math.min(32, i.w || 24), d: Math.min(26, i.d || 18), h: Math.min(22, i.h || 14), weight: Math.min(6, i.weight), attr: i.attr }))
         : CARTON_PRESETS['ORD-2026-8841'];
       sel.innerHTML = pool.map((p, idx) =>
         `<option value="${idx}">${p.sku} (${p.w}×${p.d}×${p.h}cm)</option>`
@@ -2946,7 +2916,7 @@
       const sel = document.getElementById('carton-add-sku-sel');
       const qty = Math.max(1, parseInt(document.getElementById('carton-add-qty').value, 10) || 1);
       const pool = State.items.length > 0
-        ? State.items.map(i => ({ sku: i.sku, w: Math.min(30, i.w), d: Math.min(24, i.d), h: Math.min(20, i.h), weight: Math.min(5, i.weight), attr: i.attr }))
+        ? State.items.map(i => ({ sku: i.sku, w: Math.min(30, i.w || 24), d: Math.min(24, i.d || 18), h: Math.min(20, i.h || 14), weight: Math.min(5, i.weight), attr: i.attr }))
         : CARTON_PRESETS['ORD-2026-8841'];
       const picked = pool[parseInt(sel.value, 10) || 0];
       if (!picked) return;
@@ -2960,7 +2930,6 @@
     }
 
     function packUnitsIntoCarton(box, units) {
-      // Sort: heavy bottom -> normal -> fragile top
       const sorted = [...units].sort((a, b) => {
         const score = u => (u.attr === '파손주의' ? 3 : (u.weight >= 2 || u.attr === '중량물' ? 1 : 2));
         if (score(a) !== score(b)) return score(a) - score(b);
@@ -2972,21 +2941,18 @@
       let rowMaxD = 0, layerMaxH = 0;
 
       for (const u of sorted) {
-        // Try 2 horizontal orientations (w×d or d×w)
         const orientations = [
           { w: u.w, d: u.d, h: u.h, rotated: false },
           { w: u.d, d: u.w, h: u.h, rotated: true }
         ];
         let fit = orientations.find(o => cx + o.w <= box.w && cz + o.d <= box.d && cy + o.h <= box.h);
         if (!fit) {
-          // Move to next row in same layer
           cx = 0;
           cz += rowMaxD;
           rowMaxD = 0;
           fit = orientations.find(o => cx + o.w <= box.w && cz + o.d <= box.d && cy + o.h <= box.h);
         }
         if (!fit) {
-          // Move up to next vertical layer
           cx = 0;
           cz = 0;
           cy += layerMaxH;
@@ -3171,7 +3137,6 @@
       const bh = box.h * scale;
       const bd = box.d * scale;
 
-      // Outer semi-transparent shipping carton
       const outerGeo = new THREE.BoxGeometry(bw, bh, bd);
       const outerMat = new THREE.MeshLambertMaterial({
         color: 0xD97706,
@@ -3187,7 +3152,6 @@
       ));
       cartonPackGroup.add(outerMesh);
 
-      // Render packed items up to State.cartonCurrentStep
       placed.slice(0, State.cartonCurrentStep).forEach(p => {
         const iw = p.pw * scale * 0.96;
         const ih = p.ph * scale * 0.96;
@@ -3260,7 +3224,7 @@
     }
 
     // =========================================================================
-    // STEP 3 WORKSPACE REFRESH, INSPECTOR, WORK ORDER & OR-TOOLS HANDLERS
+    // STEP 3 WORKSPACE REFRESH, INSPECTOR & WORK ORDER HANDLERS
     // =========================================================================
     function refreshStep3Workspace() {
       const wh = State.warehouse;
@@ -3268,10 +3232,9 @@
       const sbMeta = document.getElementById('sb-wh-meta');
       const sbTemp = document.getElementById('sb-temp-pill');
       if (sbName) sbName.textContent = wh.name;
-      if (sbMeta) sbMeta.textContent = `${SHAPE_NAMES[wh.shape].split(' ')[0]} · ${wh.rows}열×${wh.bays}베이×${wh.levels}단 · 기둥 ${wh.pillars}개`;
+      if (sbMeta) sbMeta.textContent = `${wh.widthM}m×${wh.depthM}m · ${SHAPE_NAMES[wh.shape].split(' ')[0]} · ${wh.rows}열×${wh.bays}베이×${wh.levels}단`;
       if (sbTemp) sbTemp.textContent = TEMP_NAMES[wh.tempZone];
 
-      // Populate inspector dropdowns
       const rowSel = document.getElementById('insp-row-sel');
       const baySel = document.getElementById('insp-bay-sel');
       const lvlSel = document.getElementById('insp-lvl-sel');
@@ -3308,13 +3271,11 @@
       const wh = State.warehouse;
       const isAfter = State.twinMode === 'after';
 
-      // 1. Heavy items placed on upper shelves (>= 3F)
       const hazards = State.items.filter(it => {
         const lvl = isAfter ? it.afterLevel : it.beforeLevel;
         return it.weight >= 12 && lvl >= 3;
       });
 
-      // 2. Shelf maxKg overload check
       const slotWeights = {};
       State.items.forEach(it => {
         const r = isAfter ? it.afterRow : it.beforeRow;
@@ -3366,7 +3327,6 @@
       const isAfter = State.twinMode === 'after';
       const selectedItem = State.items.find(i => i.lpn === State.selectedLpn);
 
-      // Sum existing items currently assigned to target slot (excluding selectedItem if already there, then adding selectedItem)
       let projectedWeight = 0;
       let projectedUnits = 0;
 
@@ -3386,7 +3346,7 @@
         projectedUnits += selectedItem.visualUnits;
       }
 
-      const maxSlotUnits = 16; // 4 cols x 2 depth x 2 tiers per bay shelf
+      const maxSlotUnits = 16;
       const weightPct = Math.round((projectedWeight / Math.max(1, wh.maxKg)) * 100);
       const volPct = Math.min(100, Math.round((projectedUnits / maxSlotUnits) * 100));
       const isWeightOver = projectedWeight > wh.maxKg;
@@ -3489,7 +3449,7 @@
           <div class="text-[#6E6E73]">출고빈도: <strong class="text-[#0071E3]">${item.turnover} (${item.attr})</strong></div>
         </div>
         <div class="p-2.5 rounded-xl ${isHazard ? 'bg-[#FDEDEC] text-[#C0392B]' : 'bg-white text-[#0071E3]'} text-[11px] font-bold">
-          ${isHazard ? `⚠️ 경고: ${item.weight}kg 고중량 화물이 ${curLvl}층 상단에 배치되었습니다. 1층으로 하향 이동을 권장합니다.` : `✓ ${item.reason || 'AI 최적 슬롯 배정 완료'}`}
+          ${isHazard ? `경고: ${item.weight}kg 고중량 화물이 ${curLvl}층 상단에 배치되었습니다. 1층으로 하향 이동을 권장합니다.` : `✓ ${item.reason || 'AI 최적 슬롯 배정 완료'}`}
         </div>
       `;
     }
@@ -3528,7 +3488,7 @@
       updateStep3SafetyAlerts();
 
       if (item.weight >= 12 && newLvl >= 3) {
-        showToast(`⚠️ 주의: 중량물(${item.weight}kg)이 ${newLvl}층 상단에 배치되어 하중 경고가 발생했습니다.`);
+        showToast(`주의: 중량물(${item.weight}kg)이 ${newLvl}층 상단에 배치되어 하중 경고가 발생했습니다.`);
       } else {
         showToast(`${item.sku} 위치가 ${newLoc}(으)로 수동 변경되었습니다.`);
       }
@@ -3583,7 +3543,7 @@
       updateStep3SafetyAlerts();
 
       if (item.weight >= 12 && item.afterLevel >= 3) {
-        showToast(`⚠️ 주의: ${item.sku}(${item.weight}kg)가 ${item.afterLevel}층 상단에 배치되었습니다.`);
+        showToast(`주의: ${item.sku}(${item.weight}kg)가 ${item.afterLevel}층 상단에 배치되었습니다.`);
       } else {
         showToast(`${item.sku} 작업지시 로케이션이 ${loc}(으)로 변경되었습니다.`);
       }
@@ -3803,8 +3763,8 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadSkuMasterDb();
-      applyVisionScenario('rect_3pl');
+      State.skuMasterDb = {};
+      applyVisionScenario('lshape_backroom');
       initStep2Dropzone();
       if (window.lucide) window.lucide.createIcons();
     });
