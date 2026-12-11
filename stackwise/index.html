@@ -178,7 +178,6 @@
       animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
     }
 
-    /* Smartphone AR Frame & LiDAR Grid */
     .iphone-frame {
       border-radius: 40px;
       border: 8px solid #1D1D1F;
@@ -348,7 +347,7 @@
                 </div>
                 <div class="p-2">
                   <div class="text-[11px] font-extrabold text-[#1D1D1F] group-hover:text-[#0071E3] truncate">대형 냉동 창고</div>
-                  <div class="text-[10px] text-[#86868B]">4열×5베이 · 4단</div>
+                  <div class="text-[10px] text-[#86868B]">4열×4베이 · 4단</div>
                 </div>
               </button>
             </div>
@@ -620,7 +619,6 @@
           <input id="s2-file-input" type="file" accept=".xlsx,.xls,.csv" onchange="handleStep2File(event)" class="hidden" />
         </div>
 
-        <!-- 3 Built-In Datasets: Missing-Dimension Demo Front & Center -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <button onclick="loadMissingDimInboundDemo()"
             class="btn-secondary p-4 rounded-2xl text-left flex items-start gap-3 border-[#F59E0B] bg-[#FFFBEB]/80 hover:border-[#D97706]">
@@ -640,7 +638,7 @@
             </div>
             <div>
               <div class="text-xs font-extrabold text-[#1D1D1F]">만재 백룸 샘플 (전 규격 완료)</div>
-              <div class="text-[11px] text-[#86868B] mt-0.5">24종 SKU · 전 열·층 고밀도 적재</div>
+              <div class="text-[11px] text-[#86868B] mt-0.5">12종 SKU · 전 열·층 고밀도 적재</div>
             </div>
           </button>
 
@@ -651,12 +649,11 @@
             </div>
             <div>
               <div class="text-xs font-extrabold text-[#1D1D1F]">수협물류센터 실데이터</div>
-              <div class="text-[11px] text-[#86868B] mt-0.5">수산물 16종 · 파렛트 단위 환산</div>
+              <div class="text-[11px] text-[#86868B] mt-0.5">수산물 6종 · 파렛트 단위 환산</div>
             </div>
           </button>
         </div>
 
-        <!-- Missing Dimension AR Scan Alert Banner -->
         <div id="s2-ar-missing-banner" class="hidden p-4 rounded-2xl bg-[#FEF5E7] border border-[#F59E0B]/45 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div class="flex items-center gap-2.5">
             <span class="px-2.5 py-1 rounded-full bg-[#F59E0B] text-white font-extrabold">AR 치수 측정 필요</span>
@@ -669,7 +666,6 @@
           </button>
         </div>
 
-        <!-- Zero-Edit ETL Telemetry & Column Mapping Table -->
         <div id="s2-etl-result-box" class="hidden space-y-4 pt-3 border-t border-black/[0.06]">
           <div class="p-4 rounded-2xl bg-[#F5F5F7] border border-black/[0.06] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1044,20 +1040,20 @@
                 <div class="p-3.5 rounded-2xl border border-black/[0.08] space-y-3">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-[#1D1D1F]">수동 위치 이동</span>
-                    <span class="text-[10.5px] text-[#86868B]">하중·안전 자동 검증</span>
+                    <span class="text-[10.5px] text-[#86868B]">하중·겹침 자동 재배치</span>
                   </div>
 
                   <div class="grid grid-cols-3 gap-2">
                     <div>
-                      <label class="block text-[10.5px] font-semibold text-[#6E6E73] mb-1">랙 열</label>
+                      <label class="block text-[10px] font-semibold text-[#6E6E73] mb-1">랙 열</label>
                       <select id="insp-row-sel" onchange="updateTargetSlotTelemetry()" class="w-full px-2 py-1.5 rounded-xl bg-[#F5F5F7] text-xs font-bold border border-black/[0.08]"></select>
                     </div>
                     <div>
-                      <label class="block text-[10.5px] font-semibold text-[#6E6E73] mb-1">베이</label>
+                      <label class="block text-[10px] font-semibold text-[#6E6E73] mb-1">베이</label>
                       <select id="insp-bay-sel" onchange="updateTargetSlotTelemetry()" class="w-full px-2 py-1.5 rounded-xl bg-[#F5F5F7] text-xs font-bold border border-black/[0.08]"></select>
                     </div>
                     <div>
-                      <label class="block text-[10.5px] font-semibold text-[#6E6E73] mb-1">층수</label>
+                      <label class="block text-[10px] font-semibold text-[#6E6E73] mb-1">층수</label>
                       <select id="insp-lvl-sel" onchange="updateTargetSlotTelemetry()" class="w-full px-2 py-1.5 rounded-xl bg-[#F5F5F7] text-xs font-bold border border-black/[0.08]"></select>
                     </div>
                   </div>
@@ -1357,7 +1353,6 @@
       { id: 'BOX-6', name: '우체국 표준 6호', w: 52, d: 48, h: 40, maxKg: 30, fee: 8000 }
     ];
 
-    // Session-only runtime state (resets cleanly on every page load/reload)
     const State = {
       warehouse: {
         name: "성수 'ㄱ'자 소형 백룸 (12×9m)",
@@ -1580,7 +1575,6 @@
       document.getElementById('cfg-shape').value = shape;
       document.getElementById('cfg-temp').value = tempZone;
 
-      // Default to compact small backroom scale if row/bay not explicitly typed
       const parsedRows = rowsMatch ? Math.min(5, Math.max(2, parseInt(rowsMatch[1], 10))) : 3;
       const parsedBays = baysMatch ? Math.min(8, Math.max(2, parseInt(baysMatch[1], 10))) : 3;
       const parsedLevels = levelsMatch ? Math.min(5, Math.max(3, parseInt(levelsMatch[1], 10))) : 3;
@@ -1782,21 +1776,17 @@
     }
 
     function loadMissingDimInboundDemo() {
-      // Designed to densely fill a compact small backroom (e.g., 3 rows x 3 bays x 3 levels = 27 slots)
       const rows = [
-        // 3 Missing-Dimension Inbound Items (front & center for live AR scan demo)
         { 품목코드: 'LPN-NEW-901', 품목명: '신규 입고 멀티탭 5구 박스', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 3.4, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
         { 품목코드: 'LPN-NEW-902', 품목명: '무선 핸디 청소기 세트', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 5.8, 수량: 20, 출고빈도: '상', 취급속성: '파손주의' },
         { 품목코드: 'LPN-NEW-903', 품목명: '대용량 세탁세제 4L 카톤', '가로(cm)': 0, '세로(cm)': 0, '높이(cm)': 0, '중량(kg)': 16.5, 수량: 22, 출고빈도: '상', 취급속성: '중량물' },
 
-        // Heavy items (1st level)
         { 품목코드: 'SKU-101', 품목명: '제주 삼다수 2L 6입', '가로(cm)': 42, '세로(cm)': 28, '높이(cm)': 32, '중량(kg)': 12.6, 수량: 24, 출고빈도: '상', 취급속성: '중량물' },
         { 품목코드: 'SKU-102', 품목명: '코카콜라 제로 24입', '가로(cm)': 40, '세로(cm)': 27, '높이(cm)': 24, '중량(kg)': 13.2, 수량: 22, 출고빈도: '상', 취급속성: '중량물' },
         { 품목코드: 'SKU-103', 품목명: '물티슈 캡형 20팩', '가로(cm)': 50, '세로(cm)': 36, '높이(cm)': 32, '중량(kg)': 14.0, 수량: 20, 출고빈도: '중', 취급속성: '중량물' },
         { 품목코드: 'SKU-104', 품목명: 'A4 복사용지 박스', '가로(cm)': 45, '세로(cm)': 32, '높이(cm)': 26, '중량(kg)': 12.5, 수량: 20, 출고빈도: '중', 취급속성: '중량물' },
         { 품목코드: 'SKU-105', 품목명: '액상세제 리필 6입', '가로(cm)': 46, '세로(cm)': 32, '높이(cm)': 34, '중량(kg)': 15.6, 수량: 20, 출고빈도: '하', 취급속성: '중량물' },
 
-        // Normal items (2nd level)
         { 품목코드: 'SKU-201', 품목명: '신라면 멀티팩 20입', '가로(cm)': 52, '세로(cm)': 36, '높이(cm)': 28, '중량(kg)': 8.4, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
         { 품목코드: 'SKU-202', 품목명: 'KF94 마스크 100매', '가로(cm)': 48, '세로(cm)': 34, '높이(cm)': 30, '중량(kg)': 4.5, 수량: 24, 출고빈도: '상', 취급속성: '일반' },
         { 품목코드: 'SKU-203', 품목명: '즉석밥 24입 카톤', '가로(cm)': 42, '세로(cm)': 32, '높이(cm)': 24, '중량(kg)': 5.8, 수량: 22, 출고빈도: '상', 취급속성: '일반' },
@@ -1804,7 +1794,6 @@
         { 품목코드: 'SKU-205', 품목명: '믹스커피 8입 카톤', '가로(cm)': 46, '세로(cm)': 34, '높이(cm)': 28, '중량(kg)': 9.8, 수량: 20, 출고빈도: '중', 취급속성: '일반' },
         { 품목코드: 'SKU-206', 품목명: '극세사 수건 50매', '가로(cm)': 52, '세로(cm)': 38, '높이(cm)': 32, '중량(kg)': 7.2, 수량: 18, 출고빈도: '하', 취급속성: '일반' },
 
-        // Fragile / No-stack items (Top level)
         { 품목코드: 'SKU-301', 품목명: '유리병 꿀세트 12입', '가로(cm)': 38, '세로(cm)': 30, '높이(cm)': 26, '중량(kg)': 11.4, 수량: 22, 출고빈도: '상', 취급속성: '파손주의' },
         { 품목코드: 'SKU-302', 품목명: '유기농 두유 24팩', '가로(cm)': 44, '세로(cm)': 30, '높이(cm)': 22, '중량(kg)': 6.8, 수량: 22, 출고빈도: '상', 취급속성: '적층금지' },
         { 품목코드: 'SKU-303', 품목명: '도자기 머그컵 12입', '가로(cm)': 36, '세로(cm)': 28, '높이(cm)': 24, '중량(kg)': 6.4, 수량: 20, 출고빈도: '중', 취급속성: '파손주의' },
@@ -1904,7 +1893,6 @@
         const isTotalWeight = wtCol.includes('킬로그램') || (rawQty > 100 && rawWt > rawQty * 0.4);
         const unitWeight = Number((isTotalWeight ? Math.min(28, Math.max(1.2, rawWt / rawQty)) : rawWt).toFixed(1));
 
-        // Session-only Master DB lookup (resets on page reload)
         const savedMaster = State.skuMasterDb[lpn] || State.skuMasterDb[sku];
         const w = savedMaster ? savedMaster.w : (parseFloat(row['가로(cm)']) || 0);
         const d = savedMaster ? savedMaster.d : (parseFloat(row['세로(cm)']) || 0);
@@ -1921,7 +1909,6 @@
           attr = unitWeight >= 12 ? '중량물' : (sku.includes('유리') || sku.includes('젓') ? '파손주의' : '일반');
         }
 
-        // Dense 3D visual units per SKU so compact backroom racks are richly filled
         let visualUnits = Math.round(rawQty);
         if (scaleMode === 'pallet' || (scaleMode === 'auto' && rawQty > 80)) {
           visualUnits = Math.min(24, Math.max(16, Math.round(Math.sqrt(rawQty) * 0.5)));
@@ -2051,10 +2038,21 @@
       });
 
       const slotUsage = {};
+      // 1. 먼저 수동 고정(locked)된 품목들의 점유량을 예약하여 다른 품목과 겹치지 않게 방지
+      sorted.forEach(it => {
+        if (it.locked) {
+          const lockedKey = `${it.afterRow}-${it.afterBay}-${it.afterLevel}`;
+          slotUsage[lockedKey] = (slotUsage[lockedKey] || 0) + it.visualUnits;
+        }
+      });
+
+      // 2. 비고정 품목들은 여유가 가장 많은 슬롯에 배정
       sorted.forEach((it, idx) => {
-        it.beforeRow = Math.min(wh.rows - 1, (idx + 1) % wh.rows);
-        it.beforeBay = (idx * 2 + 1) % wh.bays;
-        it.beforeLevel = it.weight >= 12 ? Math.min(wh.levels, Math.max(2, wh.levels)) : 1 + (idx % wh.levels);
+        if (!it.beforeRow && it.beforeRow !== 0) {
+          it.beforeRow = Math.min(wh.rows - 1, (idx + 1) % wh.rows);
+          it.beforeBay = (idx * 2 + 1) % wh.bays;
+          it.beforeLevel = it.weight >= 12 ? Math.min(wh.levels, Math.max(2, wh.levels)) : 1 + (idx % wh.levels);
+        }
 
         if (it.locked) return;
 
@@ -2079,8 +2077,9 @@
 
             const key = `${r}-${b}-${targetLevel}`;
             const used = slotUsage[key] || 0;
+            const overloadPenalty = used + it.visualUnits > 24 ? 1000 : 0;
             const turnoverBias = it.turnover === '상' ? (b * 1.6 + r * 1.1) : (it.turnover === '하' ? -(b * 1.1 + r * 0.8) : 0);
-            const score = used + turnoverBias;
+            const score = used + turnoverBias + overloadPenalty;
             if (score < minScore) {
               minScore = score;
               bestRow = r;
@@ -2278,7 +2277,6 @@
       twinDeckMeshes = [];
 
       const wh = State.warehouse;
-      // Compact scale factor so small backrooms (12x9m, 3x3x3) look snug and full
       const scaleFactor = Math.min(1.05, Math.max(0.72, Math.sqrt((wh.widthM * wh.depthM) / 140)));
       const bayLen = 2.55 * scaleFactor;
       const rackDepth = 1.4 * scaleFactor;
@@ -2412,6 +2410,7 @@
       rebuildTwinCargoAndPath();
     }
 
+    // 적층금지 화물 보라색(#7C3AED) 구분 반영
     function getTwinItemColor(item, lvl) {
       if (item.weight >= 12 && lvl >= 3) return 0xDC2626;
       if (State.colorMode === 'turnover') {
@@ -2421,7 +2420,7 @@
       }
       if (item.weight >= 12 || item.attr === '중량물') return 0x0F766E;
       if (item.attr === '파손주의') return 0xD97706;
-      if (item.attr === '적층금지') return 0xDC2626;
+      if (item.attr === '적층금지') return 0x7C3AED;
       return 0x0071E3;
     }
 
@@ -2447,13 +2446,14 @@
           <span class="px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#0071E3] shadow-sm">● 일반 화물</span>
           <span class="px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#0F766E] shadow-sm">● 중량물 (1층 고정)</span>
           <span class="px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#B9770E] shadow-sm">● 파손주의</span>
-          <span class="px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#C0392B] shadow-sm">● 적층금지 / 과적경고</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#7C3AED] shadow-sm">● 적층금지</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-[#C0392B] shadow-sm">● 과적경고</span>
         `;
       }
 
       const slotFillCursor = {};
 
-      // 최적화 후 모드에서는 파손주의/적층금지 화물이 항상 슬롯 내 최상단 레이어(tier)에 놓이도록 후순위 배치
+      // 최적화 후 모드에서는 파손주의/적층금지 화물이 슬롯 내 위쪽 레이어에 배치되어 하부 압력을 받지 않도록 정렬
       const renderOrderItems = isAfter
         ? [...State.items].sort((a, b) => {
             const isTopA = (a.attr === '파손주의' || a.attr === '적층금지') ? 1 : 0;
@@ -2605,6 +2605,824 @@
         twinControls.target.set(0, 0, 0);
       }
       twinControls.update();
+    }
+
+    // =========================================================================
+    // INSPECTOR, MANUAL SLOT RELOCATION & AUTO-REALLOCATION (NO OVERLAP)
+    // =========================================================================
+    function refreshStep3Workspace() {
+      const wh = State.warehouse;
+      document.getElementById('sb-temp-pill').textContent = TEMP_NAMES[wh.tempZone].split(' ')[0];
+      document.getElementById('sb-wh-name').textContent = wh.name;
+      document.getElementById('sb-wh-meta').textContent =
+        `${wh.widthM}m×${wh.depthM}m · ${SHAPE_NAMES[wh.shape].split(' ')[0]} · ${wh.rows}열×${wh.bays}베이×${wh.levels}단`;
+
+      if (!State.selectedLpn && State.items.length > 0) {
+        State.selectedLpn = State.items[0].lpn;
+      }
+
+      rebuildTwinEnvironment();
+      populateInspectorSelectors();
+      renderTwinInspector();
+      renderWorkOrderTable();
+      updateStep3SafetyAlerts();
+      renderAllArMounts();
+      renderSkuMasterDbTable();
+      populateCartonAddSkuDropdown();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function populateInspectorSelectors() {
+      const skuSel = document.getElementById('insp-sku-select');
+      if (skuSel) {
+        skuSel.innerHTML = State.items.map(it =>
+          `<option value="${it.lpn}" ${it.lpn === State.selectedLpn ? 'selected' : ''}>${it.lpn} · ${it.sku} (${it.attr})</option>`
+        ).join('');
+      }
+
+      const wh = State.warehouse;
+      const rowSel = document.getElementById('insp-row-sel');
+      const baySel = document.getElementById('insp-bay-sel');
+      const lvlSel = document.getElementById('insp-lvl-sel');
+      if (rowSel) {
+        rowSel.innerHTML = Array.from({ length: wh.rows }, (_, i) =>
+          `<option value="${i}">${ROW_LETTERS[i]}열</option>`
+        ).join('');
+      }
+      if (baySel) {
+        baySel.innerHTML = Array.from({ length: wh.bays }, (_, i) =>
+          `<option value="${i}">0${i + 1}베이</option>`
+        ).join('');
+      }
+      if (lvlSel) {
+        lvlSel.innerHTML = Array.from({ length: wh.levels }, (_, i) =>
+          `<option value="${i + 1}">${i + 1}층 (${i + 1}F)</option>`
+        ).join('');
+      }
+    }
+
+    function selectInspectorItemByLpn(lpn) {
+      State.selectedLpn = lpn;
+      renderTwinInspector();
+      highlightSelectedTwinBoxes();
+    }
+
+    function renderTwinInspector() {
+      const item = State.items.find(i => i.lpn === State.selectedLpn) || State.items[0];
+      if (!item) return;
+      State.selectedLpn = item.lpn;
+
+      const skuSel = document.getElementById('insp-sku-select');
+      if (skuSel) skuSel.value = item.lpn;
+
+      const lockedBadge = document.getElementById('insp-locked-badge');
+      if (lockedBadge) lockedBadge.classList.toggle('hidden', !item.locked);
+
+      const isAfter = State.twinMode === 'after';
+      const r = isAfter ? item.afterRow : item.beforeRow;
+      const b = isAfter ? item.afterBay : item.beforeBay;
+      const l = isAfter ? item.afterLevel : item.beforeLevel;
+      const locStr = `${ROW_LETTERS[r]}-0${b + 1}-${l}F`;
+
+      const rowSel = document.getElementById('insp-row-sel');
+      const baySel = document.getElementById('insp-bay-sel');
+      const lvlSel = document.getElementById('insp-lvl-sel');
+      if (rowSel) rowSel.value = String(r);
+      if (baySel) baySel.value = String(b);
+      if (lvlSel) lvlSel.value = String(l);
+
+      const noteInput = document.getElementById('insp-manual-note');
+      if (noteInput) noteInput.value = item.manualNote || '';
+
+      const attrColorMap = {
+        '일반': 'bg-[#EBF5FB] text-[#0071E3]',
+        '중량물': 'bg-[#E6F4F1] text-[#0F766E]',
+        '파손주의': 'bg-[#FEF5E7] text-[#B9770E]',
+        '적층금지': 'bg-[#F3E8FF] text-[#7C3AED]'
+      };
+
+      const card = document.getElementById('twin-inspector-card');
+      if (card) {
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono font-bold text-[#0071E3]">${item.lpn}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10.5px] font-extrabold ${attrColorMap[item.attr] || 'bg-white text-[#1D1D1F]'}">${item.attr}</span>
+          </div>
+          <div class="text-sm font-extrabold text-[#1D1D1F]">${item.sku}</div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px] text-[#6E6E73] tabular-nums">
+            <div>현재 위치: <strong class="text-[#1D1D1F]">${locStr}</strong></div>
+            <div>출고 빈도: <strong class="text-[#1D1D1F]">${item.turnover}</strong></div>
+            <div>규격: <strong class="text-[#1D1D1F]">${item.w}×${item.d}×${item.h}cm</strong></div>
+            <div>개당 중량: <strong class="text-[#1D1D1F]">${item.weight}kg (${item.visualUnits}유닛)</strong></div>
+          </div>
+          <div class="pt-1.5 border-t border-black/[0.06] text-[11px] text-[#1D1D1F]">
+            <span class="text-[#6E6E73] font-semibold">배치 근거:</span> ${item.reason || '-'}
+          </div>
+        `;
+      }
+
+      updateTargetSlotTelemetry();
+    }
+
+    function updateTargetSlotTelemetry() {
+      const item = State.items.find(i => i.lpn === State.selectedLpn);
+      if (!item) return;
+
+      const r = parseInt(document.getElementById('insp-row-sel')?.value || 0, 10);
+      const b = parseInt(document.getElementById('insp-bay-sel')?.value || 0, 10);
+      const l = parseInt(document.getElementById('insp-lvl-sel')?.value || 1, 10);
+      const locStr = `${ROW_LETTERS[r]}-0${b + 1}-${l}F`;
+
+      const tagEl = document.getElementById('insp-target-loc-tag');
+      if (tagEl) tagEl.textContent = locStr;
+
+      const occupants = State.items.filter(
+        other => other.lpn !== item.lpn && other.afterRow === r && other.afterBay === b && other.afterLevel === l
+      );
+
+      const currentKg = occupants.reduce((s, o) => s + o.weight * o.visualUnits, 0);
+      const projectedKg = Math.round(currentKg + item.weight * item.visualUnits);
+      const maxKg = State.warehouse.maxKg || 600;
+      const kgPct = Math.min(100, Math.round((projectedKg / maxKg) * 100));
+
+      const currentUnits = occupants.reduce((s, o) => s + o.visualUnits, 0);
+      const projectedUnits = currentUnits + item.visualUnits;
+      const volPct = Math.min(100, Math.round((projectedUnits / 24) * 100));
+
+      const wtText = document.getElementById('insp-slot-weight-text');
+      const wtBar = document.getElementById('insp-slot-weight-bar');
+      const volText = document.getElementById('insp-slot-vol-text');
+      const volBar = document.getElementById('insp-slot-vol-bar');
+      const pill = document.getElementById('insp-slot-status-pill');
+
+      if (wtText) wtText.textContent = `${projectedKg.toLocaleString()} / ${maxKg.toLocaleString()} kg`;
+      if (wtBar) {
+        wtBar.style.width = `${kgPct}%`;
+        wtBar.className = `h-full rounded-full transition-all duration-200 ${projectedKg > maxKg ? 'bg-[#DC2626]' : 'bg-[#0071E3]'}`;
+      }
+      if (volText) volText.textContent = `${volPct}% (${projectedUnits}/24 유닛)`;
+      if (volBar) {
+        volBar.style.width = `${volPct}%`;
+        volBar.className = `h-full rounded-full transition-all duration-200 ${projectedUnits > 16 ? 'bg-[#F59E0B]' : 'bg-[#10B981]'}`;
+      }
+      if (pill) {
+        if (projectedKg > maxKg || (item.weight >= 12 && l >= 3)) {
+          pill.textContent = '하중 경고';
+          pill.className = 'px-1.5 py-0.5 rounded bg-[#FDEDEC] text-[#C0392B] text-[10px] font-extrabold';
+        } else if (projectedUnits > 16) {
+          pill.textContent = '기존 화물 자동 이동';
+          pill.className = 'px-1.5 py-0.5 rounded bg-[#FEF5E7] text-[#B9770E] text-[10px] font-extrabold';
+        } else {
+          pill.textContent = '적정';
+          pill.className = 'px-1.5 py-0.5 rounded bg-[#E8F8EE] text-[#1D8348] text-[10px] font-extrabold';
+        }
+      }
+    }
+
+    // 수동 위치 이동 시 대상 슬롯 겹침 방지 및 기존 화물 인접 슬롯 자동 재배치
+    function applyManualSlotMove() {
+      const item = State.items.find(i => i.lpn === State.selectedLpn);
+      if (!item) return;
+
+      const newRow = parseInt(document.getElementById('insp-row-sel').value, 10);
+      const newBay = parseInt(document.getElementById('insp-bay-sel').value, 10);
+      const newLvl = parseInt(document.getElementById('insp-lvl-sel').value, 10);
+      const note = (document.getElementById('insp-manual-note')?.value || '').trim();
+      const newLoc = `${ROW_LETTERS[newRow]}-${String(newBay + 1).padStart(2, '0')}-${newLvl}F`;
+
+      if (State.twinMode === 'after') {
+        item.afterRow = newRow;
+        item.afterBay = newBay;
+        item.afterLevel = newLvl;
+        item.locked = true;
+        item.manualNote = note;
+        item.reason = note ? `관리자 수동 지정 (${newLoc} · ${note})` : `관리자 수동 지정 (${newLoc})`;
+
+        // 대상 슬롯이 포화(16유닛 초과)되면 기존 화물이 3D 공간에서 겹치지 않도록 여유 슬롯으로 자동 재배치
+        const slotItems = State.items.filter(
+          other => other.afterRow === newRow && other.afterBay === newBay && other.afterLevel === newLvl
+        );
+        const totalUnitsInSlot = slotItems.reduce((sum, x) => sum + x.visualUnits, 0);
+        if (totalUnitsInSlot > 16) {
+          const displaced = slotItems.find(x => x.lpn !== item.lpn && !x.locked) || slotItems.find(x => x.lpn !== item.lpn);
+          if (displaced) {
+            displaced.locked = false;
+            computeWarehouseSlotAssignments();
+          }
+        }
+      } else {
+        item.beforeRow = newRow;
+        item.beforeBay = newBay;
+        item.beforeLevel = newLvl;
+      }
+
+      rebuildTwinCargoAndPath();
+      renderTwinInspector();
+      renderWorkOrderTable();
+      updateStep3SafetyAlerts();
+      showToast(`${item.sku} 위치가 ${newLoc}로 변경되었습니다.`);
+    }
+
+    function resetSingleManualMove() {
+      const item = State.items.find(i => i.lpn === State.selectedLpn);
+      if (!item) return;
+      item.locked = false;
+      item.manualNote = '';
+      computeWarehouseSlotAssignments();
+      rebuildTwinCargoAndPath();
+      renderTwinInspector();
+      renderWorkOrderTable();
+      updateStep3SafetyAlerts();
+      showToast(`${item.sku} 위치가 AI 추천 슬롯으로 복원되었습니다.`);
+    }
+
+    function resetAllManualMoves() {
+      State.items.forEach(it => {
+        it.locked = false;
+        it.manualNote = '';
+      });
+      computeWarehouseSlotAssignments();
+      rebuildTwinCargoAndPath();
+      renderTwinInspector();
+      renderWorkOrderTable();
+      updateStep3SafetyAlerts();
+      showToast('모든 수동 조정이 초기화되고 AI 최적 배치가 재계산되었습니다.');
+    }
+
+    function updateStep3SafetyAlerts() {
+      const stack = document.getElementById('s3-alert-stack');
+      const badge = document.getElementById('kpi-safety-badge');
+      const val = document.getElementById('kpi-safety-val');
+      if (!stack) return;
+
+      const isAfter = State.twinMode === 'after';
+      const warnings = [];
+      State.items.forEach(it => {
+        const r = isAfter ? it.afterRow : it.beforeRow;
+        const b = isAfter ? it.afterBay : it.beforeBay;
+        const l = isAfter ? it.afterLevel : it.beforeLevel;
+        if (it.weight >= 12 && l >= 3) {
+          warnings.push(`[하중 경고] ${it.sku}(${it.weight}kg)이 ${ROW_LETTERS[r]}-0${b + 1}-${l}F 상단에 배치되었습니다.`);
+        }
+      });
+
+      if (warnings.length > 0) {
+        stack.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-[#FDEDEC] border border-[#EF4444]/40 text-xs text-[#C0392B] flex items-start gap-2.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 mt-0.5"></i>
+            <div class="space-y-0.5">
+              <div class="font-extrabold">하중 안전 주의 (${warnings.length}건 감지)</div>
+              ${warnings.map(w => `<div>${w}</div>`).join('')}
+            </div>
+          </div>
+        `;
+        if (badge) {
+          badge.textContent = `경고 ${warnings.length}건`;
+          badge.className = 'text-[11px] font-bold text-[#C0392B]';
+        }
+        if (val) val.textContent = '상단 고중량 주의';
+      } else {
+        stack.innerHTML = '';
+        if (badge) {
+          badge.textContent = '100%';
+          badge.className = 'text-[11px] font-bold text-[#1D8348]';
+        }
+        if (val) val.textContent = '중량물 1층 배치';
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // MODULE 2: FIELD WORK ORDER TABLE, INLINE SLOT EDIT & MINI 3D PREVIEW
+    // =========================================================================
+    let woRenderer = null;
+    let woControls = null;
+    let woSelectedLpn = '';
+
+    function toggleLeftSidebar() {
+      const sb = document.getElementById('s3-sidebar');
+      if (sb) sb.classList.toggle('hidden');
+      setTimeout(resizeThreeCanvas, 50);
+    }
+
+    function switchS3Module(modId) {
+      document.querySelectorAll('.s3-mod-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(modId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('#s3-sidebar .nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mod === modId);
+      });
+
+      if (modId === 'tab-twin') {
+        setTimeout(() => {
+          resizeThreeCanvas();
+          rebuildTwinCargoAndPath();
+        }, 40);
+      } else if (modId === 'tab-workorder') {
+        renderWorkOrderTable();
+        setTimeout(initWoMini3D, 50);
+      } else if (modId === 'tab-carton') {
+        populateCartonAddSkuDropdown();
+        evaluateCartonizationAllBoxes();
+      } else if (modId === 'tab-ar') {
+        renderAllArMounts();
+        renderSkuMasterDbTable();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function setWorkOrderFilter(filter, btn) {
+      State.woFilter = filter;
+      document.querySelectorAll('.wo-filter-btn').forEach(b => {
+        b.className = 'wo-filter-btn px-3 py-1.5 rounded-xl bg-white text-[#1D1D1F] font-semibold';
+      });
+      if (btn) {
+        btn.className = 'wo-filter-btn px-3 py-1.5 rounded-xl bg-[#1D1D1F] text-white font-bold';
+      }
+      renderWorkOrderTable();
+    }
+
+    function renderWorkOrderTable() {
+      const tbody = document.getElementById('wo-table-body');
+      if (!tbody) return;
+
+      const filtered = State.items.filter(it => {
+        if (State.woFilter === 'manual') return it.locked;
+        if (State.woFilter === 'heavy') return it.weight >= 12 || it.attr === '중량물';
+        if (State.woFilter === 'golden') return it.turnover === '상';
+        if (State.woFilter === 'fragile') return it.attr === '파손주의' || it.attr === '적층금지';
+        return true;
+      });
+
+      const wh = State.warehouse;
+      const allLocs = [];
+      for (let r = 0; r < wh.rows; r++) {
+        for (let b = 0; b < wh.bays; b++) {
+          for (let l = 1; l <= wh.levels; l++) {
+            allLocs.push(`${r}-${b}-${l}`);
+          }
+        }
+      }
+
+      tbody.innerHTML = filtered.map((it, idx) => {
+        const beforeLoc = `${ROW_LETTERS[it.beforeRow]}-0${it.beforeBay + 1}-${it.beforeLevel}F`;
+        const curVal = `${it.afterRow}-${it.afterBay}-${it.afterLevel}`;
+        const opts = allLocs.map(v => {
+          const [rr, bb, ll] = v.split('-').map(Number);
+          return `<option value="${v}" ${v === curVal ? 'selected' : ''}>${ROW_LETTERS[rr]}-0${bb + 1}-${ll}F</option>`;
+        }).join('');
+
+        return `
+          <tr onclick="focusWoItem3D('${it.lpn}')" class="cursor-pointer ${it.completed ? 'bg-[#F8FAFC] opacity-60' : 'hover:bg-[#F5F5F7]/80'}">
+            <td class="py-2.5 px-2.5 font-extrabold text-[#0071E3]">#WO-${String(idx + 1).padStart(2, '0')}</td>
+            <td class="py-2.5 px-2.5">
+              <div class="font-bold text-[#1D1D1F]">${it.sku}</div>
+              <div class="text-[10.5px] font-mono text-[#86868B]">${it.lpn} · ${it.attr}</div>
+            </td>
+            <td class="py-2.5 px-2.5">${it.visualUnits}유닛 · ${it.weight}kg</td>
+            <td class="py-2.5 px-2.5 text-[#86868B] line-through">${beforeLoc}</td>
+            <td class="py-2.5 px-2.5" onclick="event.stopPropagation()">
+              <select onchange="onWorkOrderSlotChange('${it.lpn}', this.value)"
+                class="px-2 py-1 rounded-lg bg-[#EBF5FB] text-[#0071E3] font-extrabold border border-[#0071E3]/25">
+                ${opts}
+              </select>
+            </td>
+            <td class="py-2.5 px-2.5 text-[#6E6E73]">${it.reason}</td>
+            <td class="py-2.5 px-2.5 text-center" onclick="event.stopPropagation()">
+              <input type="checkbox" ${it.completed ? 'checked' : ''} onchange="toggleWoItemComplete('${it.lpn}', this.checked)"
+                class="w-4 h-4 accent-[#0071E3] rounded" />
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const doneCount = State.items.filter(i => i.completed).length;
+      const pct = State.items.length ? Math.round((doneCount / State.items.length) * 100) : 0;
+      const badge = document.getElementById('wo-progress-badge');
+      if (badge) badge.textContent = `${doneCount} / ${State.items.length} 완료 (${pct}%)`;
+    }
+
+    function onWorkOrderSlotChange(lpn, val) {
+      const item = State.items.find(i => i.lpn === lpn);
+      if (!item) return;
+      const [r, b, l] = val.split('-').map(Number);
+      item.afterRow = r;
+      item.afterBay = b;
+      item.afterLevel = l;
+      item.locked = true;
+      const locStr = `${ROW_LETTERS[r]}-0${b + 1}-${l}F`;
+      item.reason = `작업지시서 수동 변경 (${locStr})`;
+
+      const slotItems = State.items.filter(
+        other => other.afterRow === r && other.afterBay === b && other.afterLevel === l
+      );
+      if (slotItems.reduce((sum, x) => sum + x.visualUnits, 0) > 16) {
+        const displaced = slotItems.find(x => x.lpn !== item.lpn && !x.locked) || slotItems.find(x => x.lpn !== item.lpn);
+        if (displaced) {
+          displaced.locked = false;
+          computeWarehouseSlotAssignments();
+        }
+      }
+
+      rebuildTwinCargoAndPath();
+      renderWorkOrderTable();
+      updateStep3SafetyAlerts();
+      focusWoItem3D(lpn);
+      showToast(`${item.sku} 최종 배정 위치가 ${locStr}로 수정되었습니다.`);
+    }
+
+    function toggleWoItemComplete(lpn, checked) {
+      const item = State.items.find(i => i.lpn === lpn);
+      if (item) item.completed = checked;
+      renderWorkOrderTable();
+    }
+
+    function focusWoItem3D(lpn) {
+      woSelectedLpn = lpn;
+      State.selectedLpn = lpn;
+      const item = State.items.find(i => i.lpn === lpn);
+      const label = document.getElementById('wo-3d-selected-label');
+      if (item && label) {
+        label.textContent = `${item.lpn} (${ROW_LETTERS[item.afterRow]}-0${item.afterBay + 1}-${item.afterLevel}F)`;
+      }
+      highlightSelectedTwinBoxes();
+    }
+
+    function initWoMini3D() {
+      const host = document.getElementById('wo-three-host');
+      if (!host) return;
+      const w = host.clientWidth || 420;
+      const h = host.clientHeight || 380;
+
+      if (!woRenderer) {
+        woRenderer = new THREE.WebGLRenderer({ antialias: true });
+        woRenderer.setSize(w, h);
+        woRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        host.innerHTML = '';
+        host.appendChild(woRenderer.domElement);
+
+        if (THREE.OrbitControls && twinCamera) {
+          const woCam = twinCamera.clone();
+          woControls = new THREE.OrbitControls(woCam, woRenderer.domElement);
+          woControls.enableDamping = true;
+          const anim = () => {
+            requestAnimationFrame(anim);
+            if (!document.getElementById('tab-workorder').classList.contains('hidden') && twinScene) {
+              woControls.update();
+              woRenderer.render(twinScene, woCam);
+            }
+          };
+          anim();
+        }
+      }
+    }
+
+    function exportWorkOrderXlsx() {
+      if (typeof XLSX === 'undefined') {
+        showToast('엑셀 내보내기 모듈을 불러오는 중입니다.');
+        return;
+      }
+      const rows = State.items.map((it, idx) => ({
+        지시번호: `WO-${String(idx + 1).padStart(2, '0')}`,
+        LPN코드: it.lpn,
+        품목명: it.sku,
+        적재유닛: it.visualUnits,
+        개당중량_kg: it.weight,
+        취급속성: it.attr,
+        기존위치: `${ROW_LETTERS[it.beforeRow]}-0${it.beforeBay + 1}-${it.beforeLevel}F`,
+        최종배정위치: `${ROW_LETTERS[it.afterRow]}-0${it.afterBay + 1}-${it.afterLevel}F`,
+        배치근거: it.reason
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, '작업지시서');
+      XLSX.writeFile(wb, `StackWise_작업지시서_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      showToast('현장 작업지시서 엑셀(.xlsx) 파일이 다운로드되었습니다.');
+    }
+
+    function printFieldWorkOrder() {
+      const sub = document.getElementById('print-wh-subtitle');
+      if (sub) {
+        sub.textContent = `대상 창고: ${State.warehouse.name} · 출력일시: ${new Date().toLocaleString('ko-KR')}`;
+      }
+      window.print();
+    }
+
+    // =========================================================================
+    // MODULE 3: ORDER CARTONIZATION & 3D PACKING SEQUENCE VIEWER
+    // =========================================================================
+    const CARTON_PRESETS = {
+      'ORD-2026-8841': [
+        { sku: '액상세제 리필 2.5L 2입', w: 24, d: 18, h: 16, weight: 3.2, qty: 1, attr: '중량물' },
+        { sku: 'A4 복사용지 500매 2권', w: 30, d: 21, h: 11, weight: 2.5, qty: 1, attr: '중량물' },
+        { sku: '신라면 멀티팩 5입', w: 22, d: 16, h: 13, weight: 0.7, qty: 2, attr: '일반' },
+        { sku: '유리병 프리미엄 꿀 500g', w: 14, d: 14, h: 15, weight: 0.9, qty: 1, attr: '파손주의' }
+      ],
+      'ORD-2026-8842': [
+        { sku: '민대구 냉동 필렛 2kg', w: 28, d: 20, h: 12, weight: 2.0, qty: 2, attr: '중량물' },
+        { sku: '건멸치 선물팩 1kg', w: 26, d: 18, h: 12, weight: 1.0, qty: 1, attr: '일반' },
+        { sku: '명란젓 냉장 용기 500g', w: 16, d: 14, h: 10, weight: 0.6, qty: 2, attr: '파손주의' }
+      ],
+      'ORD-2026-8843': [
+        { sku: '핸드워시 펌프 300ml 4입', w: 22, d: 18, h: 15, weight: 1.5, qty: 2, attr: '중량물' },
+        { sku: '도자기 머그컵 2P 세트', w: 20, d: 14, h: 12, weight: 0.9, qty: 2, attr: '파손주의' },
+        { sku: '프리미엄 에센스 유리병', w: 14, d: 12, h: 14, weight: 0.5, qty: 2, attr: '파손주의' }
+      ]
+    };
+
+    let cartonScene, cartonCamera, cartonRenderer, cartonControls, cartonPackGroup;
+    let cartonAnimTimer = null;
+
+    function selectCartonOrderPreset(presetId) {
+      State.cartonOrderId = presetId;
+      if (CARTON_PRESETS[presetId]) {
+        State.cartonLines = JSON.parse(JSON.stringify(CARTON_PRESETS[presetId]));
+      }
+      evaluateCartonizationAllBoxes();
+    }
+
+    function populateCartonAddSkuDropdown() {
+      const sel = document.getElementById('carton-add-sku-sel');
+      if (!sel) return;
+      const pool = State.items.length > 0
+        ? State.items.map(i => ({ sku: i.sku, w: Math.min(32, i.w || 24), d: Math.min(26, i.d || 18), h: Math.min(22, i.h || 14), weight: Math.min(6, i.weight), attr: i.attr }))
+        : CARTON_PRESETS['ORD-2026-8841'];
+      sel.innerHTML = pool.map((p, idx) =>
+        `<option value="${idx}">${p.sku} (${p.w}×${p.d}×${p.h}cm)</option>`
+      ).join('');
+      if (State.cartonLines.length === 0) {
+        selectCartonOrderPreset('ORD-2026-8841');
+      }
+    }
+
+    function addItemToCartonOrder() {
+      const sel = document.getElementById('carton-add-sku-sel');
+      const qty = Math.max(1, parseInt(document.getElementById('carton-add-qty').value, 10) || 1);
+      const pool = State.items.length > 0
+        ? State.items.map(i => ({ sku: i.sku, w: Math.min(30, i.w || 24), d: Math.min(24, i.d || 18), h: Math.min(20, i.h || 14), weight: Math.min(5, i.weight), attr: i.attr }))
+        : CARTON_PRESETS['ORD-2026-8841'];
+      const picked = pool[parseInt(sel.value, 10) || 0];
+      if (!picked) return;
+      State.cartonLines.push({ ...picked, qty });
+      evaluateCartonizationAllBoxes();
+    }
+
+    function removeCartonLine(idx) {
+      State.cartonLines.splice(idx, 1);
+      evaluateCartonizationAllBoxes();
+    }
+
+    function packUnitsIntoCarton(box, units) {
+      const sorted = [...units].sort((a, b) => {
+        const score = u => (u.attr === '파손주의' || u.attr === '적층금지' ? 3 : (u.weight >= 2 || u.attr === '중량물' ? 1 : 2));
+        if (score(a) !== score(b)) return score(a) - score(b);
+        return (b.w * b.d) - (a.w * a.d);
+      });
+
+      const placed = [];
+      let curX = 0;
+      let curY = 0;
+      let curZ = 0;
+      let rowMaxD = 0;
+      let layerMaxH = 0;
+      let allFit = true;
+
+      sorted.forEach((u, idx) => {
+        const uw = Math.min(box.w - 1, u.w);
+        const ud = Math.min(box.d - 1, u.d);
+        const uh = Math.min(box.h - 1, u.h);
+
+        if (curX + uw > box.w) {
+          curX = 0;
+          curZ += rowMaxD;
+          rowMaxD = 0;
+        }
+        if (curZ + ud > box.d) {
+          curX = 0;
+          curZ = 0;
+          curY += layerMaxH;
+          rowMaxD = 0;
+          layerMaxH = 0;
+        }
+        if (curY + uh > box.h) {
+          allFit = false;
+        }
+
+        const layerNum = curY === 0 ? 1 : 2;
+        placed.push({
+          ...u,
+          step: idx + 1,
+          x: curX + uw / 2 - box.w / 2,
+          y: Math.min(box.h - uh / 2, curY + uh / 2),
+          z: curZ + ud / 2 - box.d / 2,
+          pw: uw,
+          pd: ud,
+          ph: uh,
+          guide: `${idx + 1}단계 (${layerNum}층): ${u.sku} — ${u.attr === '파손주의' || u.attr === '적층금지' ? '상단 완충 보호' : u.attr === '중량물' ? '바닥 하중 분산 배치' : '측면 밀착 적재'}`
+        });
+
+        curX += uw;
+        rowMaxD = Math.max(rowMaxD, ud);
+        layerMaxH = Math.max(layerMaxH, uh);
+      });
+
+      const boxVol = box.w * box.d * box.h;
+      const itemsVol = units.reduce((s, u) => s + u.w * u.d * u.h, 0);
+      const totalKg = units.reduce((s, u) => s + u.weight, 0);
+      const fillPct = Math.min(96, Math.round((itemsVol / Math.max(1, boxVol)) * 100));
+      const voidPct = Math.max(4, 100 - fillPct);
+      const fits = allFit && itemsVol <= boxVol * 0.92 && totalKg <= box.maxKg;
+
+      return { box, fits, fillPct, voidPct, totalKg, placements: placed };
+    }
+
+    function evaluateCartonizationAllBoxes() {
+      const units = [];
+      State.cartonLines.forEach(line => {
+        for (let q = 0; q < line.qty; q++) units.push({ ...line });
+      });
+
+      const totalQty = units.length;
+      const totalWt = units.reduce((s, u) => s + u.weight, 0);
+      const totalsEl = document.getElementById('carton-order-totals');
+      if (totalsEl) totalsEl.textContent = `총 ${totalQty}개 · ${totalWt.toFixed(1)}kg`;
+
+      const linesBox = document.getElementById('carton-order-lines');
+      if (linesBox) {
+        linesBox.innerHTML = State.cartonLines.map((l, idx) => `
+          <div class="px-3 py-2 rounded-xl bg-white border border-black/[0.06] flex items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-[#1D1D1F]">${l.sku}</span>
+              <span class="text-[#86868B] ml-1.5">${l.w}×${l.d}×${l.h}cm · ${l.weight}kg × ${l.qty}개</span>
+            </div>
+            <button onclick="removeCartonLine(${idx})" class="text-[#C0392B] font-bold hover:underline">삭제</button>
+          </div>
+        `).join('');
+      }
+
+      State.cartonResults = STANDARD_KOREAN_BOXES.map(box => packUnitsIntoCarton(box, units));
+      const recommended = State.cartonResults.find(r => r.fits) || State.cartonResults[State.cartonResults.length - 1];
+      State.selectedCartonBoxId = recommended.box.id;
+      State.cartonCurrentStep = recommended.placements.length;
+
+      const tbody = document.getElementById('carton-boxes-tbody');
+      if (tbody) {
+        tbody.innerHTML = State.cartonResults.map(res => {
+          const isRec = res.box.id === recommended.box.id;
+          return `
+            <tr onclick="selectCartonBoxView('${res.box.id}')" class="cursor-pointer ${isRec ? 'bg-[#EBF5FB]/70 font-bold' : 'hover:bg-[#F5F5F7]'}">
+              <td class="py-2 px-2.5">${res.box.name} ${isRec ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[#0071E3] text-white text-[9.5px]">추천</span>' : ''}</td>
+              <td class="py-2 px-2">${res.fits ? '<span class="text-[#1D8348]">적합</span>' : '<span class="text-[#C0392B]">초과</span>'}</td>
+              <td class="py-2 px-2">${res.fillPct}%</td>
+              <td class="py-2 px-2">${res.voidPct}%</td>
+              <td class="py-2 px-2">${res.box.fee.toLocaleString()}원</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      renderSelectedCarton3D();
+    }
+
+    function selectCartonBoxView(boxId) {
+      State.selectedCartonBoxId = boxId;
+      const res = State.cartonResults.find(r => r.box.id === boxId);
+      if (res) State.cartonCurrentStep = res.placements.length;
+      renderSelectedCarton3D();
+    }
+
+    function renderSelectedCarton3D() {
+      const res = State.cartonResults.find(r => r.box.id === State.selectedCartonBoxId) || State.cartonResults[0];
+      if (!res) return;
+
+      const maxSteps = res.placements.length;
+      const curStep = Math.min(maxSteps, Math.max(0, State.cartonCurrentStep));
+      State.cartonCurrentStep = curStep;
+
+      document.getElementById('carton-3d-title').textContent = `적재 시뮬레이션: ${res.box.name} (${res.box.w}×${res.box.d}×${res.box.h}cm)`;
+      document.getElementById('carton-3d-badge').textContent = `충진율 ${res.fillPct}% · 여백 ${res.voidPct}%`;
+
+      const slider = document.getElementById('carton-step-slider');
+      if (slider) {
+        slider.max = String(maxSteps);
+        slider.value = String(curStep);
+      }
+      document.getElementById('carton-step-label').textContent = `${curStep} / ${maxSteps} 단계`;
+
+      const active = res.placements[curStep - 1];
+      document.getElementById('carton-active-instruction').textContent = active
+        ? active.guide
+        : '슬라이더를 오른쪽으로 이동해 단계별 합포장 순서를 확인하세요.';
+
+      const cards = document.getElementById('carton-steps-cards');
+      if (cards) {
+        cards.innerHTML = res.placements.map(p => `
+          <div onclick="setCartonStepManual(${p.step})"
+            class="p-2.5 rounded-xl border text-[11px] cursor-pointer transition ${
+              p.step <= curStep ? 'bg-[#EBF5FB] border-[#0071E3]/40 text-[#1D1D1F]' : 'bg-[#F5F5F7] border-transparent text-[#86868B]'
+            }">
+            <div class="font-extrabold text-[#0071E3]">STEP ${p.step}</div>
+            <div class="font-bold truncate">${p.sku}</div>
+          </div>
+        `).join('');
+      }
+
+      const host = document.getElementById('carton-viewport');
+      if (!host) return;
+      const w = host.clientWidth || 540;
+      const h = host.clientHeight || 410;
+
+      if (!cartonRenderer) {
+        cartonScene = new THREE.Scene();
+        cartonScene.background = new THREE.Color(0xF0F4FA);
+        cartonCamera = new THREE.PerspectiveCamera(40, w / h, 0.1, 200);
+        cartonCamera.position.set(16, 14, 18);
+
+        cartonRenderer = new THREE.WebGLRenderer({ antialias: true });
+        cartonRenderer.setSize(w, h);
+        cartonRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        host.appendChild(cartonRenderer.domElement);
+
+        if (THREE.OrbitControls) {
+          cartonControls = new THREE.OrbitControls(cartonCamera, cartonRenderer.domElement);
+          cartonControls.enableDamping = true;
+        }
+
+        cartonScene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        const dl = new THREE.DirectionalLight(0xffffff, 0.7);
+        dl.position.set(12, 20, 14);
+        cartonScene.add(dl);
+
+        cartonPackGroup = new THREE.Group();
+        cartonScene.add(cartonPackGroup);
+
+        const anim = () => {
+          requestAnimationFrame(anim);
+          if (!document.getElementById('tab-carton').classList.contains('hidden')) {
+            if (cartonControls) cartonControls.update();
+            cartonRenderer.render(cartonScene, cartonCamera);
+          }
+        };
+        anim();
+      } else {
+        cartonRenderer.setSize(w, h);
+        cartonCamera.aspect = w / h;
+        cartonCamera.updateProjectionMatrix();
+      }
+
+      while (cartonPackGroup.children.length) cartonPackGroup.remove(cartonPackGroup.children[0]);
+
+      const sc = 0.22;
+      const bw = res.box.w * sc;
+      const bh = res.box.h * sc;
+      const bd = res.box.d * sc;
+
+      const outerGeo = new THREE.BoxGeometry(bw, bh, bd);
+      const outerMat = new THREE.MeshLambertMaterial({ color: 0xD4A373, transparent: true, opacity: 0.24, side: THREE.DoubleSide });
+      const outerMesh = new THREE.Mesh(outerGeo, outerMat);
+      outerMesh.position.y = bh / 2;
+      const outerEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(outerGeo),
+        new THREE.LineBasicMaterial({ color: 0x8D5B2C })
+      );
+      outerEdges.position.y = bh / 2;
+      cartonPackGroup.add(outerMesh, outerEdges);
+
+      res.placements.slice(0, curStep).forEach(p => {
+        const col = p.attr === '적층금지' ? 0x7C3AED : (p.attr === '파손주의' ? 0xD97706 : (p.attr === '중량물' ? 0x0F766E : 0x0071E3));
+        const geo = new THREE.BoxGeometry(p.pw * sc * 0.94, p.ph * sc * 0.94, p.pd * sc * 0.94);
+        const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: col }));
+        mesh.position.set(p.x * sc, p.y * sc, p.z * sc);
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xffffff }));
+        mesh.add(edges);
+        cartonPackGroup.add(mesh);
+      });
+    }
+
+    function setCartonStepManual(val) {
+      State.cartonCurrentStep = parseInt(val, 10) || 0;
+      renderSelectedCarton3D();
+    }
+
+    function stepCartonDelta(delta) {
+      setCartonStepManual(State.cartonCurrentStep + delta);
+    }
+
+    function playCartonPackingSequence() {
+      const res = State.cartonResults.find(r => r.box.id === State.selectedCartonBoxId);
+      if (!res) return;
+      if (cartonAnimTimer) clearInterval(cartonAnimTimer);
+      State.cartonCurrentStep = 0;
+      renderSelectedCarton3D();
+      cartonAnimTimer = setInterval(() => {
+        if (State.cartonCurrentStep >= res.placements.length) {
+          clearInterval(cartonAnimTimer);
+          return;
+        }
+        State.cartonCurrentStep++;
+        renderSelectedCarton3D();
+      }, 450);
     }
 
     // =========================================================================
@@ -2874,905 +3692,19 @@
       renderSkuMasterDbTable();
     }
 
-    // =========================================================================
-    // MODULE 3: ORDER CARTONIZATION & 3D PACKING SEQUENCE VIEWER
-    // =========================================================================
-    const CARTON_PRESETS = {
-      'ORD-2026-8841': [
-        { sku: '액상세제 리필 2.5L 2입', w: 24, d: 18, h: 16, weight: 3.2, qty: 1, attr: '중량물' },
-        { sku: 'A4 복사용지 500매 2권', w: 30, d: 21, h: 11, weight: 2.5, qty: 1, attr: '중량물' },
-        { sku: '신라면 멀티팩 5입', w: 22, d: 16, h: 13, weight: 0.7, qty: 2, attr: '일반' },
-        { sku: '유리병 프리미엄 꿀 500g', w: 14, d: 14, h: 15, weight: 0.9, qty: 1, attr: '파손주의' }
-      ],
-      'ORD-2026-8842': [
-        { sku: '민대구 냉동 필렛 2kg', w: 28, d: 20, h: 12, weight: 2.0, qty: 2, attr: '중량물' },
-        { sku: '건멸치 선물팩 1kg', w: 26, d: 18, h: 12, weight: 1.0, qty: 1, attr: '일반' },
-        { sku: '명란젓 냉장 용기 500g', w: 16, d: 14, h: 10, weight: 0.6, qty: 2, attr: '파손주의' }
-      ],
-      'ORD-2026-8843': [
-        { sku: '핸드워시 펌프 300ml 4입', w: 22, d: 18, h: 15, weight: 1.5, qty: 2, attr: '중량물' },
-        { sku: '도자기 머그컵 2P 세트', w: 20, d: 14, h: 12, weight: 0.9, qty: 2, attr: '파손주의' },
-        { sku: '프리미엄 에센스 유리병', w: 14, d: 12, h: 14, weight: 0.5, qty: 2, attr: '파손주의' }
-      ]
-    };
-
-    let cartonScene, cartonCamera, cartonRenderer, cartonControls, cartonPackGroup;
-    let cartonAnimTimer = null;
-
-    function selectCartonOrderPreset(presetId) {
-      State.cartonOrderId = presetId;
-      if (CARTON_PRESETS[presetId]) {
-        State.cartonLines = JSON.parse(JSON.stringify(CARTON_PRESETS[presetId]));
-      }
-      evaluateCartonizationAllBoxes();
-    }
-
-    function populateCartonAddSkuDropdown() {
-      const sel = document.getElementById('carton-add-sku-sel');
-      if (!sel) return;
-      const pool = State.items.length > 0
-        ? State.items.map(i => ({ sku: i.sku, w: Math.min(32, i.w || 24), d: Math.min(26, i.d || 18), h: Math.min(22, i.h || 14), weight: Math.min(6, i.weight), attr: i.attr }))
-        : CARTON_PRESETS['ORD-2026-8841'];
-      sel.innerHTML = pool.map((p, idx) =>
-        `<option value="${idx}">${p.sku} (${p.w}×${p.d}×${p.h}cm)</option>`
-      ).join('');
-      if (State.cartonLines.length === 0) {
-        selectCartonOrderPreset('ORD-2026-8841');
-      }
-    }
-
-    function addItemToCartonOrder() {
-      const sel = document.getElementById('carton-add-sku-sel');
-      const qty = Math.max(1, parseInt(document.getElementById('carton-add-qty').value, 10) || 1);
-      const pool = State.items.length > 0
-        ? State.items.map(i => ({ sku: i.sku, w: Math.min(30, i.w || 24), d: Math.min(24, i.d || 18), h: Math.min(20, i.h || 14), weight: Math.min(5, i.weight), attr: i.attr }))
-        : CARTON_PRESETS['ORD-2026-8841'];
-      const picked = pool[parseInt(sel.value, 10) || 0];
-      if (!picked) return;
-      State.cartonLines.push({ ...picked, qty });
-      evaluateCartonizationAllBoxes();
-    }
-
-    function removeCartonLine(idx) {
-      State.cartonLines.splice(idx, 1);
-      evaluateCartonizationAllBoxes();
-    }
-
-    function packUnitsIntoCarton(box, units) {
-      const sorted = [...units].sort((a, b) => {
-        const score = u => (u.attr === '파손주의' ? 3 : (u.weight >= 2 || u.attr === '중량물' ? 1 : 2));
-        if (score(a) !== score(b)) return score(a) - score(b);
-        return (b.w * b.d * b.h) - (a.w * a.d * a.h);
-      });
-
-      const placed = [];
-      let cx = 0, cy = 0, cz = 0;
-      let rowMaxD = 0, layerMaxH = 0;
-
-      for (const u of sorted) {
-        const orientations = [
-          { w: u.w, d: u.d, h: u.h, rotated: false },
-          { w: u.d, d: u.w, h: u.h, rotated: true }
-        ];
-        let fit = orientations.find(o => cx + o.w <= box.w && cz + o.d <= box.d && cy + o.h <= box.h);
-        if (!fit) {
-          cx = 0;
-          cz += rowMaxD;
-          rowMaxD = 0;
-          fit = orientations.find(o => cx + o.w <= box.w && cz + o.d <= box.d && cy + o.h <= box.h);
-        }
-        if (!fit) {
-          cx = 0;
-          cz = 0;
-          cy += layerMaxH;
-          rowMaxD = 0;
-          layerMaxH = 0;
-          fit = orientations.find(o => cx + o.w <= box.w && cz + o.d <= box.d && cy + o.h <= box.h);
-        }
-        if (!fit) {
-          return { fitsAll: false, placed };
-        }
-
-        placed.push({
-          ...u,
-          x: cx,
-          y: cy,
-          z: cz,
-          pw: fit.w,
-          pd: fit.d,
-          ph: fit.h,
-          rotated: fit.rotated
-        });
-        cx += fit.w;
-        rowMaxD = Math.max(rowMaxD, fit.d);
-        layerMaxH = Math.max(layerMaxH, fit.h);
-      }
-      return { fitsAll: true, placed };
-    }
-
-    function evaluateCartonizationAllBoxes() {
-      const units = [];
-      let totalWt = 0;
-      let itemsVol = 0;
-      State.cartonLines.forEach(line => {
-        for (let q = 0; q < line.qty; q++) {
-          units.push({ ...line });
-          totalWt += line.weight;
-          itemsVol += line.w * line.d * line.h;
-        }
-      });
-
-      const linesEl = document.getElementById('carton-order-lines');
-      if (linesEl) {
-        linesEl.innerHTML = State.cartonLines.map((l, idx) => `
-          <div class="p-2.5 rounded-xl bg-[#F5F5F7] flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-bold text-[#1D1D1F] truncate">${l.sku} × ${l.qty}개</div>
-              <div class="text-[10.5px] text-[#6E6E73]">${l.w}×${l.d}×${l.h}cm · ${l.weight}kg · ${l.attr}</div>
-            </div>
-            <button onclick="removeCartonLine(${idx})" class="text-[#C0392B] font-bold px-2">삭제</button>
-          </div>
-        `).join('');
-      }
-      const totalsEl = document.getElementById('carton-order-totals');
-      if (totalsEl) totalsEl.textContent = `총 ${units.length}개 · ${totalWt.toFixed(1)}kg`;
-
-      const results = STANDARD_KOREAN_BOXES.map(box => {
-        const boxVol = box.w * box.d * box.h;
-        const packRes = packUnitsIntoCarton(box, units);
-        const fits = packRes.fitsAll && totalWt <= box.maxKg && units.length > 0;
-        const fillPct = fits ? Math.min(96, Number(((itemsVol / boxVol) * 100).toFixed(1))) : 0;
-        const voidPct = fits ? Number((100 - fillPct).toFixed(1)) : 100;
-        return { box, fits, fillPct, voidPct, placed: packRes.placed };
-      });
-
-      State.cartonResults = results;
-      const best = results.find(r => r.fits) || results[results.length - 1];
-      if (!results.some(r => r.box.id === State.selectedCartonBoxId && r.fits)) {
-        State.selectedCartonBoxId = best.box.id;
-      }
-
-      const tbody = document.getElementById('carton-boxes-tbody');
-      if (tbody) {
-        tbody.innerHTML = results.map(r => {
-          const isBest = r.box.id === best.box.id && r.fits;
-          const isSel = r.box.id === State.selectedCartonBoxId;
-          return `
-            <tr onclick="selectCartonBox('${r.box.id}')"
-              class="cursor-pointer ${isSel ? 'bg-[#EBF5FB] font-bold' : 'hover:bg-[#F5F5F7]'}">
-              <td class="py-2 px-2.5">
-                ${r.box.name} (${r.box.w}×${r.box.d}×${r.box.h})
-                ${isBest ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[#0071E3] text-white text-[9.5px]">AI 추천</span>' : ''}
-              </td>
-              <td class="py-2 px-2">${r.fits ? '<span class="text-[#1D8348] font-bold">✓ 가능</span>' : '<span class="text-[#C0392B]">용량초과</span>'}</td>
-              <td class="py-2 px-2">${r.fits ? `${r.fillPct}%` : '-'}</td>
-              <td class="py-2 px-2">${r.fits ? `${r.voidPct}%` : '-'}</td>
-              <td class="py-2 px-2">${r.box.fee.toLocaleString()}원</td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      renderSelectedCarton3D();
-    }
-
-    function selectCartonBox(boxId) {
-      State.selectedCartonBoxId = boxId;
-      evaluateCartonizationAllBoxes();
-    }
-
-    function ensureCartonThreeEngine() {
-      const container = document.getElementById('carton-viewport');
-      if (!container || cartonRenderer) return;
-      const w = container.clientWidth || 620;
-      const h = container.clientHeight || 410;
-
-      cartonScene = new THREE.Scene();
-      cartonScene.background = new THREE.Color(0xF0F4FA);
-
-      cartonCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 300);
-      cartonCamera.position.set(11, 10, 12);
-
-      cartonRenderer = new THREE.WebGLRenderer({ antialias: true });
-      cartonRenderer.setSize(w, h);
-      cartonRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      container.appendChild(cartonRenderer.domElement);
-
-      if (THREE.OrbitControls) {
-        cartonControls = new THREE.OrbitControls(cartonCamera, cartonRenderer.domElement);
-        cartonControls.enableDamping = true;
-        cartonControls.target.set(0, 2.2, 0);
-      }
-
-      cartonScene.add(new THREE.AmbientLight(0xffffff, 0.78));
-      const dl = new THREE.DirectionalLight(0xffffff, 0.7);
-      dl.position.set(10, 18, 12);
-      cartonScene.add(dl);
-
-      cartonPackGroup = new THREE.Group();
-      cartonScene.add(cartonPackGroup);
-
-      const loop = () => {
-        requestAnimationFrame(loop);
-        if (cartonControls) cartonControls.update();
-        cartonRenderer.render(cartonScene, cartonCamera);
-      };
-      loop();
-    }
-
-    function resizeCartonCanvas() {
-      const container = document.getElementById('carton-viewport');
-      if (!container || !cartonRenderer || !cartonCamera) return;
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      if (w > 0 && h > 0) {
-        cartonCamera.aspect = w / h;
-        cartonCamera.updateProjectionMatrix();
-        cartonRenderer.setSize(w, h);
-      }
-    }
-
-    function renderSelectedCarton3D() {
-      ensureCartonThreeEngine();
-      if (!cartonPackGroup) return;
-      while (cartonPackGroup.children.length) cartonPackGroup.remove(cartonPackGroup.children[0]);
-
-      const active = State.cartonResults.find(r => r.box.id === State.selectedCartonBoxId) || State.cartonResults[0];
-      if (!active) return;
-
-      const box = active.box;
-      const placed = active.placed;
-      const totalSteps = placed.length;
-      if (State.cartonCurrentStep > totalSteps) State.cartonCurrentStep = totalSteps;
-
-      const titleEl = document.getElementById('carton-3d-title');
-      const badgeEl = document.getElementById('carton-3d-badge');
-      const slider = document.getElementById('carton-step-slider');
-      const stepLabel = document.getElementById('carton-step-label');
-      if (!titleEl || !badgeEl || !slider || !stepLabel) return;
-
-      titleEl.textContent =
-        `${active.fits ? 'AI 추천' : '선택 규격'}: ${box.name} (${box.w}×${box.d}×${box.h}cm)`;
-      badgeEl.textContent = active.fits
-        ? `충진율 ${active.fillPct}% · 완충재 낭비 ${active.voidPct}%`
-        : '규격 초과 · 상위 호수 권장';
-
-      slider.max = String(totalSteps);
-      slider.value = String(State.cartonCurrentStep);
-      stepLabel.textContent = `${State.cartonCurrentStep} / ${totalSteps} 단계 완료`;
-
-      const scale = 0.14;
-      const bw = box.w * scale;
-      const bh = box.h * scale;
-      const bd = box.d * scale;
-
-      const outerGeo = new THREE.BoxGeometry(bw, bh, bd);
-      const outerMat = new THREE.MeshLambertMaterial({
-        color: 0xD97706,
-        transparent: true,
-        opacity: 0.16,
-        side: THREE.DoubleSide
-      });
-      const outerMesh = new THREE.Mesh(outerGeo, outerMat);
-      outerMesh.position.set(0, bh / 2, 0);
-      outerMesh.add(new THREE.LineSegments(
-        new THREE.EdgesGeometry(outerGeo),
-        new THREE.LineBasicMaterial({ color: 0xB45309 })
-      ));
-      cartonPackGroup.add(outerMesh);
-
-      placed.slice(0, State.cartonCurrentStep).forEach(p => {
-        const iw = p.pw * scale * 0.96;
-        const ih = p.ph * scale * 0.96;
-        const id = p.pd * scale * 0.96;
-        const color = p.attr === '파손주의' ? 0xD97706 : (p.weight >= 2 || p.attr === '중량물' ? 0x0F766E : 0x0071E3);
-        const geo = new THREE.BoxGeometry(iw, ih, id);
-        const mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color }));
-        mesh.position.set(
-          -bw / 2 + (p.x + p.pw / 2) * scale,
-          (p.y + p.ph / 2) * scale,
-          -bd / 2 + (p.z + p.pd / 2) * scale
-        );
-        mesh.add(new THREE.LineSegments(
-          new THREE.EdgesGeometry(geo),
-          new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5 })
-        ));
-        cartonPackGroup.add(mesh);
-      });
-
-      const instEl = document.getElementById('carton-active-instruction');
-      if (State.cartonCurrentStep === 0) {
-        instEl.textContent = `${box.name} 박스를 조립하고 바닥 테이핑 후 1단계 중량물부터 적재를 시작하세요.`;
-      } else if (State.cartonCurrentStep < totalSteps) {
-        const cur = placed[State.cartonCurrentStep - 1];
-        instEl.textContent = `[${State.cartonCurrentStep}단계] '${cur.sku}' (${cur.pw}×${cur.pd}×${cur.ph}cm${cur.rotated ? ', 90° 회전' : ''}) 적재 완료`;
-      } else {
-        instEl.textContent = `전체 패킹 시퀀스 완료 — 완충재(에어캡) 잔여 공간 ${active.voidPct}% 보충 후 테이핑 출고`;
-      }
-
-      const cardsEl = document.getElementById('carton-steps-cards');
-      if (cardsEl) {
-        cardsEl.innerHTML = placed.map((p, idx) => `
-          <button onclick="setCartonStepManual(${idx + 1})"
-            class="p-2.5 rounded-xl border text-left text-xs transition ${
-              idx + 1 === State.cartonCurrentStep ? 'border-[#0071E3] bg-[#EBF5FB]' : 'border-black/[0.08] bg-[#F9F9FB]'
-            }">
-            <div class="font-extrabold text-[#1D1D1F]">${idx + 1}단계. ${p.sku}</div>
-            <div class="text-[10.5px] text-[#6E6E73] mt-0.5">${p.pw}×${p.pd}×${p.ph}cm · ${p.attr}${p.rotated ? ' (90° 회전)' : ''}</div>
-          </button>
-        `).join('');
-      }
-    }
-
-    function setCartonStepManual(val) {
-      State.cartonCurrentStep = parseInt(val, 10) || 0;
-      renderSelectedCarton3D();
-    }
-
-    function stepCartonDelta(delta) {
-      const active = State.cartonResults.find(r => r.box.id === State.selectedCartonBoxId);
-      const max = active ? active.placed.length : 0;
-      State.cartonCurrentStep = Math.max(0, Math.min(max, State.cartonCurrentStep + delta));
-      renderSelectedCarton3D();
-    }
-
-    function playCartonPackingSequence() {
-      const active = State.cartonResults.find(r => r.box.id === State.selectedCartonBoxId);
-      if (!active) return;
-      clearInterval(cartonAnimTimer);
-      State.cartonCurrentStep = 0;
-      renderSelectedCarton3D();
-      cartonAnimTimer = setInterval(() => {
-        if (State.cartonCurrentStep >= active.placed.length) {
-          clearInterval(cartonAnimTimer);
-          return;
-        }
-        State.cartonCurrentStep++;
-        renderSelectedCarton3D();
-      }, 550);
-    }
-
-    // =========================================================================
-    // STEP 3 WORKSPACE REFRESH, INSPECTOR & WORK ORDER HANDLERS
-    // =========================================================================
-    function refreshStep3Workspace() {
-      const wh = State.warehouse;
-      const sbName = document.getElementById('sb-wh-name');
-      const sbMeta = document.getElementById('sb-wh-meta');
-      const sbTemp = document.getElementById('sb-temp-pill');
-      if (sbName) sbName.textContent = wh.name;
-      if (sbMeta) sbMeta.textContent = `${wh.widthM}m×${wh.depthM}m · ${SHAPE_NAMES[wh.shape].split(' ')[0]} · ${wh.rows}열×${wh.bays}베이×${wh.levels}단`;
-      if (sbTemp) sbTemp.textContent = TEMP_NAMES[wh.tempZone];
-
-      const rowSel = document.getElementById('insp-row-sel');
-      const baySel = document.getElementById('insp-bay-sel');
-      const lvlSel = document.getElementById('insp-lvl-sel');
-      if (rowSel) {
-        rowSel.innerHTML = Array.from({ length: wh.rows }, (_, r) =>
-          `<option value="${r}">${ROW_LETTERS[r]}열</option>`
-        ).join('');
-      }
-      if (baySel) {
-        baySel.innerHTML = Array.from({ length: wh.bays }, (_, b) =>
-          `<option value="${b}">${b + 1}베이</option>`
-        ).join('');
-      }
-      if (lvlSel) {
-        lvlSel.innerHTML = Array.from({ length: wh.levels }, (_, l) =>
-          `<option value="${l + 1}">${l + 1}층</option>`
-        ).join('');
-      }
-
-      if (!State.selectedLpn && State.items.length > 0) {
-        State.selectedLpn = State.items[0].lpn;
-      }
-
-      rebuildTwinEnvironment();
-      setTimeout(resizeThreeCanvas, 40);
-      renderTwinInspector();
-      renderWorkOrderTable();
-      updateStep3SafetyAlerts();
-    }
-
-    function updateStep3SafetyAlerts() {
-      const stack = document.getElementById('s3-alert-stack');
-      if (!stack) return;
-      const wh = State.warehouse;
-      const isAfter = State.twinMode === 'after';
-
-      const hazards = State.items.filter(it => {
-        const lvl = isAfter ? it.afterLevel : it.beforeLevel;
-        return it.weight >= 12 && lvl >= 3;
-      });
-
-      const slotWeights = {};
-      State.items.forEach(it => {
-        const r = isAfter ? it.afterRow : it.beforeRow;
-        const b = isAfter ? it.afterBay : it.beforeBay;
-        const l = isAfter ? it.afterLevel : it.beforeLevel;
-        const key = `${ROW_LETTERS[r] || 'A'}-${String(b + 1).padStart(2, '0')}-${l}F`;
-        slotWeights[key] = (slotWeights[key] || 0) + (it.weight * it.visualUnits);
-      });
-      const overloadedSlots = Object.entries(slotWeights).filter(([, w]) => w > wh.maxKg);
-
-      if (hazards.length === 0 && overloadedSlots.length === 0) {
-        stack.innerHTML = '';
-        return;
-      }
-
-      const msgs = [];
-      if (hazards.length > 0) {
-        msgs.push(`중량물(12kg 이상) ${hazards.length}종이 3층 이상 상단 선반에 배치됨`);
-      }
-      if (overloadedSlots.length > 0) {
-        const topOver = overloadedSlots.map(([loc, w]) => `${loc}(${Math.round(w)}/${wh.maxKg}kg)`).join(', ');
-        msgs.push(`선반 허용 하중 초과 슬롯: ${topOver}`);
-      }
-
-      stack.innerHTML = `
-        <div class="p-3 rounded-2xl bg-[#FDEDEC] border border-[#EF4444]/35 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 text-[#C0392B] font-bold">
-            <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
-            <span>[하중 안전 경고] ${msgs.join(' · ')}</span>
-          </div>
-          ${!isAfter ? `<button onclick="setTwinOptimizationState('after')" class="px-3 py-1 rounded-full bg-[#C0392B] text-white font-extrabold">AI 최적화 위치로 복원</button>` : ''}
-        </div>
-      `;
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    function updateTargetSlotTelemetry() {
-      const wh = State.warehouse;
-      const rowSel = document.getElementById('insp-row-sel');
-      const baySel = document.getElementById('insp-bay-sel');
-      const lvlSel = document.getElementById('insp-lvl-sel');
-      if (!rowSel || !baySel || !lvlSel) return;
-
-      const targetRow = parseInt(rowSel.value, 10) || 0;
-      const targetBay = parseInt(baySel.value, 10) || 0;
-      const targetLvl = parseInt(lvlSel.value, 10) || 1;
-      const locCode = `${ROW_LETTERS[targetRow] || 'A'}-${String(targetBay + 1).padStart(2, '0')}-${targetLvl}F`;
-
-      const isAfter = State.twinMode === 'after';
-      const selectedItem = State.items.find(i => i.lpn === State.selectedLpn);
-
-      let projectedWeight = 0;
-      let projectedUnits = 0;
-
-      State.items.forEach(it => {
-        if (selectedItem && it.lpn === selectedItem.lpn) return;
-        const r = isAfter ? it.afterRow : it.beforeRow;
-        const b = isAfter ? it.afterBay : it.beforeBay;
-        const l = isAfter ? it.afterLevel : it.beforeLevel;
-        if (r === targetRow && b === targetBay && l === targetLvl) {
-          projectedWeight += it.weight * it.visualUnits;
-          projectedUnits += it.visualUnits;
-        }
-      });
-
-      if (selectedItem) {
-        projectedWeight += selectedItem.weight * selectedItem.visualUnits;
-        projectedUnits += selectedItem.visualUnits;
-      }
-
-      const maxSlotUnits = 16;
-      const weightPct = Math.round((projectedWeight / Math.max(1, wh.maxKg)) * 100);
-      const volPct = Math.min(100, Math.round((projectedUnits / maxSlotUnits) * 100));
-      const isWeightOver = projectedWeight > wh.maxKg;
-      const isVolOver = projectedUnits > maxSlotUnits;
-
-      const locTag = document.getElementById('insp-target-loc-tag');
-      const statusPill = document.getElementById('insp-slot-status-pill');
-      const wtText = document.getElementById('insp-slot-weight-text');
-      const wtBar = document.getElementById('insp-slot-weight-bar');
-      const volText = document.getElementById('insp-slot-vol-text');
-      const volBar = document.getElementById('insp-slot-vol-bar');
-
-      if (locTag) locTag.textContent = locCode;
-      if (wtText) {
-        wtText.textContent = `${Math.round(projectedWeight).toLocaleString()} / ${wh.maxKg.toLocaleString()} kg (${weightPct}%)`;
-        wtText.className = isWeightOver ? 'font-extrabold text-[#C0392B]' : 'font-bold text-[#1D1D1F]';
-      }
-      if (wtBar) {
-        wtBar.style.width = `${Math.min(100, weightPct)}%`;
-        wtBar.className = `h-full rounded-full transition-all duration-200 ${
-          isWeightOver ? 'bg-[#DC2626]' : (weightPct >= 80 ? 'bg-[#F59E0B]' : 'bg-[#0071E3]')
-        }`;
-      }
-      if (volText) {
-        volText.textContent = `${volPct}% (${projectedUnits}/${maxSlotUnits} 유닛)`;
-        volText.className = isVolOver ? 'font-extrabold text-[#C0392B]' : 'font-bold text-[#1D1D1F]';
-      }
-      if (volBar) {
-        volBar.style.width = `${volPct}%`;
-        volBar.className = `h-full rounded-full transition-all duration-200 ${
-          isVolOver ? 'bg-[#DC2626]' : (volPct >= 85 ? 'bg-[#F59E0B]' : 'bg-[#10B981]')
-        }`;
-      }
-      if (statusPill) {
-        if (isWeightOver || isVolOver) {
-          statusPill.className = 'px-1.5 py-0.5 rounded bg-[#FDEDEC] text-[#C0392B] text-[10px] font-extrabold';
-          statusPill.textContent = isWeightOver ? '하중 초과' : '공간 포화';
-        } else if (weightPct >= 80 || volPct >= 85) {
-          statusPill.className = 'px-1.5 py-0.5 rounded bg-[#FEF5E7] text-[#B9770E] text-[10px] font-extrabold';
-          statusPill.textContent = '주의';
-        } else {
-          statusPill.className = 'px-1.5 py-0.5 rounded bg-[#E8F8EE] text-[#1D8348] text-[10px] font-extrabold';
-          statusPill.textContent = '적정';
-        }
-      }
-    }
-
-    function renderTwinInspector() {
-      const card = document.getElementById('twin-inspector-card');
-      const skuSel = document.getElementById('insp-sku-select');
-      const lockedBadge = document.getElementById('insp-locked-badge');
-      if (!card) return;
-
-      if (skuSel && State.items.length > 0) {
-        skuSel.innerHTML = State.items.map(it =>
-          `<option value="${it.lpn}" ${it.lpn === State.selectedLpn ? 'selected' : ''}>${it.locked ? '[수동] ' : ''}[${it.lpn}] ${it.sku}</option>`
-        ).join('');
-      }
-
-      const item = State.items.find(i => i.lpn === State.selectedLpn) || State.items[0];
-      if (!item) {
-        card.innerHTML = `<div class="text-[#86868B] py-4 text-center">3D 뷰포트에서 박스를 클릭하면 상세 제원이 표시됩니다.</div>`;
-        return;
-      }
-      State.selectedLpn = item.lpn;
-      if (skuSel) skuSel.value = item.lpn;
-      if (lockedBadge) lockedBadge.classList.toggle('hidden', !item.locked);
-
-      const isAfter = State.twinMode === 'after';
-      const curRow = isAfter ? item.afterRow : item.beforeRow;
-      const curBay = isAfter ? item.afterBay : item.beforeBay;
-      const curLvl = isAfter ? item.afterLevel : item.beforeLevel;
-      const locCode = `${ROW_LETTERS[curRow] || 'A'}-${String(curBay + 1).padStart(2, '0')}-${curLvl}F`;
-      const isHazard = item.weight >= 12 && curLvl >= 3;
-
-      const rowSel = document.getElementById('insp-row-sel');
-      const baySel = document.getElementById('insp-bay-sel');
-      const lvlSel = document.getElementById('insp-lvl-sel');
-      const noteInput = document.getElementById('insp-manual-note');
-      if (rowSel) rowSel.value = String(curRow);
-      if (baySel) baySel.value = String(curBay);
-      if (lvlSel) lvlSel.value = String(curLvl);
-      if (noteInput) noteInput.value = item.manualNote || '';
-      updateTargetSlotTelemetry();
-
-      card.innerHTML = `
-        <div class="flex items-center justify-between border-b border-black/[0.06] pb-2">
-          <div>
-            <span class="font-mono text-[11px] font-bold text-[#0071E3]">${item.lpn}</span>
-            <div class="text-sm font-extrabold text-[#1D1D1F]">${item.sku}</div>
-          </div>
-          <span class="px-2.5 py-1 rounded-xl ${isHazard ? 'bg-[#FDEDEC] text-[#C0392B]' : (item.locked ? 'bg-[#0071E3] text-white' : 'bg-[#1D1D1F] text-white')} font-mono font-extrabold">
-            ${locCode}
-          </span>
-        </div>
-        <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11.5px]">
-          <div class="text-[#6E6E73]">규격(W×D×H): <strong class="text-[#1D1D1F]">${item.w}×${item.d}×${item.h}cm</strong></div>
-          <div class="text-[#6E6E73]">개당 중량: <strong class="text-[#1D1D1F]">${item.weight} kg</strong></div>
-          <div class="text-[#6E6E73]">실재고 수량: <strong class="text-[#1D1D1F]">${item.realBoxes.toLocaleString()} Box</strong></div>
-          <div class="text-[#6E6E73]">출고빈도: <strong class="text-[#0071E3]">${item.turnover} (${item.attr})</strong></div>
-        </div>
-        <div class="p-2.5 rounded-xl ${isHazard ? 'bg-[#FDEDEC] text-[#C0392B]' : 'bg-white text-[#0071E3]'} text-[11px] font-bold">
-          ${isHazard ? `경고: ${item.weight}kg 고중량 화물이 ${curLvl}층 상단에 배치되었습니다. 1층으로 하향 이동을 권장합니다.` : `✓ ${item.reason || 'AI 최적 슬롯 배정 완료'}`}
-        </div>
-      `;
-    }
-
-    function selectInspectorItemByLpn(lpn) {
-      State.selectedLpn = lpn;
-      renderTwinInspector();
-      highlightSelectedTwinBoxes();
-    }
-
-    function applyManualSlotMove() {
-      const item = State.items.find(i => i.lpn === State.selectedLpn);
-      if (!item) return;
-      const newRow = parseInt(document.getElementById('insp-row-sel').value, 10);
-      const newBay = parseInt(document.getElementById('insp-bay-sel').value, 10);
-      const newLvl = parseInt(document.getElementById('insp-lvl-sel').value, 10);
-      const note = (document.getElementById('insp-manual-note')?.value || '').trim();
-      const newLoc = `${ROW_LETTERS[newRow]}-${String(newBay + 1).padStart(2, '0')}-${newLvl}F`;
-
-      if (State.twinMode === 'after') {
-        item.afterRow = newRow;
-        item.afterBay = newBay;
-        item.afterLevel = newLvl;
-        item.locked = true;
-        item.manualNote = note;
-        item.reason = note ? `관리자 수동 지정 (${newLoc} · ${note})` : `관리자 수동 지정 (${newLoc})`;
-      } else {
-        item.beforeRow = newRow;
-        item.beforeBay = newBay;
-        item.beforeLevel = newLvl;
-      }
-
-      rebuildTwinCargoAndPath();
-      renderTwinInspector();
-      renderWorkOrderTable();
-      updateStep3SafetyAlerts();
-
-      if (item.weight >= 12 && newLvl >= 3) {
-        showToast(`주의: 중량물(${item.weight}kg)이 ${newLvl}층 상단에 배치되어 하중 경고가 발생했습니다.`);
-      } else {
-        showToast(`${item.sku} 위치가 ${newLoc}(으)로 수동 변경되었습니다.`);
-      }
-    }
-
-    function resetSingleManualMove() {
-      const item = State.items.find(i => i.lpn === State.selectedLpn);
-      if (!item) return;
-      item.locked = false;
-      item.manualNote = '';
-      computeWarehouseSlotAssignments();
-      rebuildTwinCargoAndPath();
-      renderTwinInspector();
-      renderWorkOrderTable();
-      updateStep3SafetyAlerts();
-      showToast(`${item.sku} 배치가 AI 추천 위치로 복원되었습니다.`);
-    }
-
-    function resetAllManualMoves() {
-      State.items.forEach(it => {
-        it.locked = false;
-        it.manualNote = '';
-      });
-      computeWarehouseSlotAssignments();
-      rebuildTwinCargoAndPath();
-      renderTwinInspector();
-      renderWorkOrderTable();
-      updateStep3SafetyAlerts();
-      showToast('모든 수동 조정 내역이 초기화되고 AI 추천 배치가 재계산되었습니다.');
-    }
-
-    function updateWorkOrderInlineSlot(lpn, part, val) {
-      const item = State.items.find(i => i.lpn === lpn);
-      if (!item) return;
-      const num = parseInt(val, 10);
-      if (part === 'row') item.afterRow = num;
-      if (part === 'bay') item.afterBay = num;
-      if (part === 'lvl') item.afterLevel = num;
-
-      const loc = `${ROW_LETTERS[item.afterRow]}-${String(item.afterBay + 1).padStart(2, '0')}-${item.afterLevel}F`;
-      item.locked = true;
-      item.reason = item.manualNote ? `관리자 수동 지정 (${loc} · ${item.manualNote})` : `관리자 수동 지정 (${loc})`;
-
-      State.selectedLpn = lpn;
-      State.twinMode = 'after';
-      const woLbl = document.getElementById('wo-3d-selected-label');
-      if (woLbl) woLbl.textContent = `${item.sku} → ${loc}`;
-
-      rebuildTwinCargoAndPath();
-      renderTwinInspector();
-      renderWorkOrderTable();
-      updateStep3SafetyAlerts();
-
-      if (item.weight >= 12 && item.afterLevel >= 3) {
-        showToast(`주의: ${item.sku}(${item.weight}kg)가 ${item.afterLevel}층 상단에 배치되었습니다.`);
-      } else {
-        showToast(`${item.sku} 작업지시 로케이션이 ${loc}(으)로 변경되었습니다.`);
-      }
-    }
-
-    // =========================================================================
-    // MODULE 2: FIELD WORK ORDER TABLE, FILTER, PRINT & EXCEL EXPORT
-    // =========================================================================
-    function setWorkOrderFilter(filterKey, btn) {
-      State.woFilter = filterKey;
-      document.querySelectorAll('.wo-filter-btn').forEach(b => {
-        b.className = 'wo-filter-btn px-3 py-1.5 rounded-xl bg-white text-[#1D1D1F] font-semibold';
-      });
-      if (btn) {
-        btn.className = 'wo-filter-btn px-3 py-1.5 rounded-xl bg-[#1D1D1F] text-white font-bold';
-      }
-      renderWorkOrderTable();
-    }
-
-    function toggleWorkOrderComplete(lpn) {
-      const it = State.items.find(i => i.lpn === lpn);
-      if (it) {
-        it.completed = !it.completed;
-        renderWorkOrderTable();
-      }
-    }
-
-    function renderWorkOrderTable() {
-      const tbody = document.getElementById('wo-table-body');
-      if (!tbody) return;
-      const wh = State.warehouse;
-
-      const sub = document.getElementById('print-wh-subtitle');
-      if (sub) {
-        sub.textContent = `거점: ${wh.name} · 출력일시: ${new Date().toLocaleString('ko-KR')}`;
-      }
-
-      const filtered = State.items.filter(it => {
-        if (State.woFilter === 'manual') return Boolean(it.locked);
-        if (State.woFilter === 'heavy') return it.weight >= 12 || it.attr === '중량물';
-        if (State.woFilter === 'golden') return it.turnover === '상';
-        if (State.woFilter === 'fragile') return it.attr === '파손주의' || it.attr === '적층금지';
-        return true;
-      });
-
-      const doneCount = State.items.filter(i => i.completed).length;
-      const totalCount = Math.max(1, State.items.length);
-      const pct = Math.round((doneCount / totalCount) * 100);
-      const progBadge = document.getElementById('wo-progress-badge');
-      if (progBadge) {
-        progBadge.textContent = `${doneCount} / ${State.items.length} 완료 (${pct}%)`;
-      }
-
-      tbody.innerHTML = filtered.map((it, idx) => {
-        const beforeLoc = `${ROW_LETTERS[it.beforeRow] || 'C'}-${String(it.beforeBay + 1).padStart(2, '0')}-${it.beforeLevel}F`;
-        const rowOpts = Array.from({ length: wh.rows }, (_, r) =>
-          `<option value="${r}" ${it.afterRow === r ? 'selected' : ''}>${ROW_LETTERS[r]}열</option>`
-        ).join('');
-        const bayOpts = Array.from({ length: wh.bays }, (_, b) =>
-          `<option value="${b}" ${it.afterBay === b ? 'selected' : ''}>${String(b + 1).padStart(2, '0')}베이</option>`
-        ).join('');
-        const lvlOpts = Array.from({ length: wh.levels }, (_, l) =>
-          `<option value="${l + 1}" ${it.afterLevel === l + 1 ? 'selected' : ''}>${l + 1}F</option>`
-        ).join('');
-
-        return `
-          <tr onclick="focusWorkOrder3DItem('${it.lpn}')" class="cursor-pointer ${it.completed ? 'bg-[#F8FAFC] opacity-60' : (it.lpn === State.selectedLpn ? 'bg-[#EBF5FB]/80' : (it.locked ? 'bg-[#F8FBFF]' : 'hover:bg-[#F5F5F7]/60'))}">
-            <td class="py-2.5 px-2.5 font-mono font-bold text-[#6E6E73]">WO-${String(idx + 1).padStart(3, '0')}</td>
-            <td class="py-2.5 px-2.5 font-bold text-[#1D1D1F]">
-              <div>${it.sku} ${it.locked ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-[#FEF5E7] text-[#B9770E] text-[10px] font-extrabold">수동</span>' : ''}</div>
-              <div class="font-mono text-[10.5px] text-[#0071E3]">${it.lpn}</div>
-            </td>
-            <td class="py-2.5 px-2.5">${it.realBoxes.toLocaleString()}Box · <strong>${it.weight}kg</strong></td>
-            <td class="py-2.5 px-2.5 font-mono text-[#86868B] line-through">${beforeLoc}</td>
-            <td class="py-2.5 px-2.5" onclick="event.stopPropagation()">
-              <div class="inline-flex items-center gap-1 bg-[#EBF5FB] px-2 py-1 rounded-xl border border-[#0071E3]/20">
-                <select onchange="updateWorkOrderInlineSlot('${it.lpn}', 'row', this.value)"
-                  class="bg-transparent font-mono font-extrabold text-[#0071E3] focus:outline-none cursor-pointer">${rowOpts}</select>
-                <span class="text-[#0071E3]/50">-</span>
-                <select onchange="updateWorkOrderInlineSlot('${it.lpn}', 'bay', this.value)"
-                  class="bg-transparent font-mono font-extrabold text-[#0071E3] focus:outline-none cursor-pointer">${bayOpts}</select>
-                <span class="text-[#0071E3]/50">-</span>
-                <select onchange="updateWorkOrderInlineSlot('${it.lpn}', 'lvl', this.value)"
-                  class="bg-transparent font-mono font-extrabold text-[#0071E3] focus:outline-none cursor-pointer">${lvlOpts}</select>
-              </div>
-            </td>
-            <td class="py-2.5 px-2.5 text-[#6E6E73]">${it.reason || it.attr}</td>
-            <td class="py-2.5 px-2.5 text-center" onclick="event.stopPropagation()">
-              <input type="checkbox" ${it.completed ? 'checked' : ''} onchange="toggleWorkOrderComplete('${it.lpn}')"
-                class="w-4 h-4 accent-[#0071E3] cursor-pointer" />
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function focusWorkOrder3DItem(lpn) {
-      State.selectedLpn = lpn;
-      const it = State.items.find(i => i.lpn === lpn);
-      const woLbl = document.getElementById('wo-3d-selected-label');
-      if (it && woLbl) {
-        const loc = `${ROW_LETTERS[it.afterRow]}-${String(it.afterBay + 1).padStart(2, '0')}-${it.afterLevel}F`;
-        woLbl.textContent = `${it.sku} (${loc})`;
-      }
-      highlightSelectedTwinBoxes();
-      renderWorkOrderTable();
-    }
-
-    function mountTwinCanvasTo(targetContainerId) {
-      ensureTwinEngine();
-      const target = document.getElementById(targetContainerId);
-      if (!target || !twinRenderer) return;
-      if (twinRenderer.domElement.parentElement !== target) {
-        target.appendChild(twinRenderer.domElement);
-      }
-      const w = target.clientWidth || 520;
-      const h = target.clientHeight || 380;
-      if (w > 0 && h > 0) {
-        twinCamera.aspect = w / h;
-        twinCamera.updateProjectionMatrix();
-        twinRenderer.setSize(w, h);
-      }
-    }
-
-    function exportWorkOrderXlsx() {
-      if (!State.items || State.items.length === 0) {
-        showToast('내보낼 재고 배치 데이터가 없습니다.');
-        return;
-      }
-      const rows = State.items.map((it, idx) => ({
-        '지시번호': `WO-${String(idx + 1).padStart(3, '0')}`,
-        'LPN코드': it.lpn,
-        '품목명': it.sku,
-        '규격(cm)': `${it.w}x${it.d}x${it.h}`,
-        '개당중량(kg)': it.weight,
-        '재고수량(Box)': it.realBoxes,
-        '기존위치(Before)': `${ROW_LETTERS[it.beforeRow] || 'C'}-${String(it.beforeBay + 1).padStart(2, '0')}-${it.beforeLevel}F`,
-        'AI추천로케이션(After)': `${ROW_LETTERS[it.afterRow] || 'A'}-${String(it.afterBay + 1).padStart(2, '0')}-${it.afterLevel}F`,
-        '취급속성': it.attr,
-        'AI배치근거': it.reason,
-        '기대동선단축': it.distReduction,
-        '작업완료여부': it.completed ? '완료' : '대기'
-      }));
-      const ws = XLSX.utils.json_to_sheet(rows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, '현장작업지시서');
-      XLSX.writeFile(wb, `StackWise_현장작업지시서_${new Date().toISOString().slice(0, 10)}.xlsx`);
-      showToast('현장 로케이션 재배치 작업지시서(.xlsx)가 다운로드되었습니다.');
-    }
-
-    function printFieldWorkOrder() {
-      switchS3Module('tab-workorder');
-      setTimeout(() => window.print(), 150);
-    }
-
-    // =========================================================================
-    // SIDEBAR MODULE SWITCHING & INIT
-    // =========================================================================
-    function toggleLeftSidebar() {
-      document.getElementById('s3-sidebar').classList.toggle('hidden');
-      setTimeout(() => {
-        if (!document.getElementById('tab-twin').classList.contains('hidden')) {
-          mountTwinCanvasTo('three-viewport');
-        } else if (!document.getElementById('tab-workorder').classList.contains('hidden')) {
-          mountTwinCanvasTo('wo-three-host');
-        }
-        resizeCartonCanvas();
-      }, 60);
-    }
-
-    function switchS3Module(modId) {
-      if (modId !== 'tab-ar') stopArCameraStream();
-
-      const targetPanel = document.getElementById(modId);
-      if (!targetPanel) return;
-
-      document.querySelectorAll('.s3-mod-panel').forEach(p => p.classList.add('hidden'));
-      targetPanel.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mod === modId);
-      });
-
-      if (modId === 'tab-twin') {
-        setTimeout(() => mountTwinCanvasTo('three-viewport'), 50);
-      }
-      if (modId === 'tab-workorder') {
-        State.twinMode = 'after';
-        rebuildTwinCargoAndPath();
-        renderWorkOrderTable();
-        setTimeout(() => mountTwinCanvasTo('wo-three-host'), 50);
-      }
-      if (modId === 'tab-carton') {
-        populateCartonAddSkuDropdown();
-        evaluateCartonizationAllBoxes();
-        setTimeout(resizeCartonCanvas, 50);
-      }
-      if (modId === 'tab-ar') {
-        renderAllArMounts();
-        renderSkuMasterDbTable();
-      }
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    function handleStep2File(e) {
-      const f = e.target.files?.[0];
-      if (f) parseUploadedInventoryFile(f);
-    }
-
-    let toastTimer;
     function showToast(msg) {
       const box = document.getElementById('toast-box');
-      document.getElementById('toast-msg').textContent = msg;
+      const txt = document.getElementById('toast-msg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
       box.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.add('opacity-0', 'translate-y-2'), 3200);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      State.skuMasterDb = {};
       applyVisionScenario('lshape_backroom');
       initStep2Dropzone();
       if (window.lucide) window.lucide.createIcons();
